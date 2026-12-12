@@ -15,7 +15,15 @@ updated: 2024-10-16
 
 A vector can be represented by an arrow that is pointing from the origin
 
-![vector_1.png](/images/notes/vectors/vector_1.png)
+![vector_1.png|50%](/images/notes/vectors/vector_1.png)
+
+<details>
+<summary>Solving the characteristic equation</summary>
+
+The hidden derivation, written in Markdown and $$maths$$ as usual.
+
+</details>
+
 
 An arrow vector has two properties
 
