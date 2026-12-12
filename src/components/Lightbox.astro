@@ -1,0 +1,31 @@
+<dialog class="lightbox" aria-label="Enlarged figure">
+  <button type="button" data-close>Close ✕</button>
+  <img alt="" />
+  <p hidden></p>
+</dialog>
+<script>
+  // Opens a figure full screen when its picture or enlarge button is clicked.
+  const box = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  if (box) {
+    const big = box.querySelector('img')!;
+    const cap = box.querySelector('p')!;
+    const open = (fig: Element) => {
+      const img = fig.querySelector('img');
+      if (!img) return;
+      big.src = img.currentSrc || img.src;
+      // show small diagrams up to twice their size, never wider than the screen
+      big.style.width = `${Math.min(window.innerWidth * 0.9 - 24, Math.max(img.naturalWidth * 2, 480), 1100)}px`;
+      big.alt = img.alt;
+      const text = fig.querySelector('figcaption')?.textContent ?? '';
+      cap.textContent = text;
+      cap.hidden = !text;
+      box.showModal();
+    };
+    document.querySelectorAll('.fig').forEach((fig) => {
+      fig.querySelector('.fig-zoom')?.addEventListener('click', () => open(fig));
+      fig.querySelector('img')?.addEventListener('click', () => open(fig));
+    });
+    box.querySelector('[data-close]')?.addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  }
+</script>
