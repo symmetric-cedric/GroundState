@@ -12,7 +12,7 @@ const pads: Record<number, number> = { 5: 22, 4: 26, 3: 32, 2: 40, 1: 52 };
 // A level is drawn as a numbered chain when each note builds on the one before it.
 const isChain = (n: number) => {
   const ns = g.inLevel(n);
-  return ns.length > 1 && ns.every((x, i) => i === 0 || x.data.buildsOn.includes(ns[i - 1].id));
+  return ns.length > 1 && ns.every((x, i) => i === 0 || x.data.prerequisites.includes(ns[i - 1].id));
 };
 const levelsTopDown = [...LEVELS].reverse();
 const initials = site.author.name.split(' ').map((w) => w[0]).join('');

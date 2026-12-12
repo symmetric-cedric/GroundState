@@ -2,7 +2,6 @@
 title: The postulates of quantum mechanics
 level: 2
 order: 1
-buildsOn:
+prerequisites:
   - inner-products
-status: planned
 ---

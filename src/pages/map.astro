@@ -44,7 +44,7 @@ for (const b of bands) {
 const edges: { d: string; color: string; dashed: boolean; label: string }[] = [];
 for (const note of g.notes) {
   const t = pos.get(note.id)!;
-  for (const ref of note.data.buildsOn) {
+  for (const ref of note.data.prerequisites) {
     const s = pos.get(ref)!;
     const src = g.byId.get(ref)!;
     let d: string;

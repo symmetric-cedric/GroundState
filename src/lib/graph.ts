@@ -31,15 +31,15 @@ export async function getGraph(): Promise<Graph> {
   // Catch typos early: every reference must point at a real note.
   const problems: string[] = [];
   for (const n of notes)
-    for (const ref of n.data.buildsOn)
-      if (!byId.has(ref)) problems.push(`notes/${n.id}.md builds on "${ref}", but there is no notes/${ref}.md`);
+    for (const ref of n.data.prerequisites)
+      if (!byId.has(ref)) problems.push(`notes/${n.id}.md lists "${ref}" as a prerequisite, but there is no notes/${ref}.md`);
   for (const t of topics)
     for (const ref of t.data.drawsOn)
       if (!byId.has(ref)) problems.push(`topics/${t.id}.md draws on "${ref}", but there is no notes/${ref}.md`);
   if (problems.length) throw new Error('Broken links between notes:\n  ' + problems.join('\n  '));
 
   const leadsTo = new Map<string, Note[]>(notes.map((n) => [n.id, []]));
-  for (const n of notes) for (const ref of n.data.buildsOn) leadsTo.get(ref)!.push(n);
+  for (const n of notes) for (const ref of n.data.prerequisites) leadsTo.get(ref)!.push(n);
   const usedBy = new Map<string, Topic[]>(notes.map((n) => [n.id, []]));
   for (const t of topics) for (const ref of t.data.drawsOn) usedBy.get(ref)!.push(t);
 
@@ -52,7 +52,7 @@ export async function getGraph(): Promise<Graph> {
     if (visiting.has(id)) throw new Error(`Notes build on each other in a loop around "${id}"`);
     visiting.add(id);
     const n = byId.get(id)!;
-    const same = n.data.buildsOn.map((r) => byId.get(r)!).filter((r) => r.data.level === n.data.level);
+    const same = n.data.prerequisites.map((r) => byId.get(r)!).filter((r) => r.data.level === n.data.level);
     const v = n.data.v ?? (same.length ? 1 + Math.max(...same.map((r) => computeV(r.id))) : 0);
     visiting.delete(id);
     vOf.set(id, v);
@@ -78,5 +78,6 @@ export async function getGraph(): Promise<Graph> {
 
 export const noteUrl = (id: string) => `/notes/${id}/`;
 export const topicUrl = (id: string) => `/topics/${id}/`;
-export const isWritten = (n: Note) => n.data.status === 'written';
+// A note counts as written once it has any text below its frontmatter.
+export const isWritten = (n: Note) => Boolean(n.body?.trim());
 export const pad = (n: number) => String(n).padStart(2, '0');

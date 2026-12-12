@@ -2,7 +2,6 @@
 title: Thermodynamics
 level: 4
 order: 3
-buildsOn:
+prerequisites:
   - statistical-mechanics
-status: planned
 ---

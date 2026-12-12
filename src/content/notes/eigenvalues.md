@@ -2,7 +2,6 @@
 title: Eigenvalues
 level: 1
 order: 3
-buildsOn:
+prerequisites:
   - matrices-as-maps
-status: planned
 ---

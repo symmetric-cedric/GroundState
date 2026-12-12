@@ -2,7 +2,6 @@
 title: Catalysis
 level: 5
 order: 3
-buildsOn:
+prerequisites:
   - kinetics
-status: planned
 ---

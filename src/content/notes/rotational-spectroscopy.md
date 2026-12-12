@@ -2,8 +2,7 @@
 title: Rotational spectroscopy
 level: 4
 order: 1
-buildsOn:
+prerequisites:
   - rotation
   - diatomic-molecules
-status: planned
 ---

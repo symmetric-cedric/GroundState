@@ -22,16 +22,11 @@ address: `rotation.md` becomes `/notes/rotation/`.
 ```markdown
 ---
 title: Rotation
-subtitle: A particle moving on a ring, then on a sphere.
 level: 2            # 1 S₀ linear algebra · 2 S₁ QM · 3 T₁ MO theory · 4 Sₙ phys & inorganic · 5 continuum
 order: 4            # position within its level
-buildsOn:           # ids of the notes it uses (file names without .md)
+prerequisites:      # ids of the notes a reader should know first (file names without .md)
   - particle-in-a-box
   - harmonic-oscillator
-assumptions:        # approximations this note introduces (optional)
-  - "Rigid rotor: the radius <i>r</i> is fixed"
-status: written     # or "planned": shows on the map, but no page yet
-updated: 2023-01-27 # optional
 ---
 
 Text in Markdown. Inline maths $E = \hbar\omega$, display maths:
@@ -45,12 +40,12 @@ $$
 ```
 
 **Vibrational levels (v):** inside each electronic level, notes sit on a ladder v = 0, 1, 2…
-You don't number them. A note's v is worked out from `buildsOn`: v = 0 if nothing on its own level
+You don't number them. A note's v is worked out from `prerequisites`: v = 0 if nothing on its own level
 comes before it, otherwise one more than the highest v it builds on there. Notes on the same level
 that don't depend on each other share a v. To force a value, add `v: 2` to the frontmatter.
 
 Everything else is worked out for you: the "Leads to" list, previous and next, the level gauge,
-the map, the home page and search. If a `buildsOn` id has a typo, the build stops and tells you
+the map, the home page and search. If a prerequisite id has a typo, the build stops and tells you
 which file and which id, so a broken link never goes live.
 
 **Images:** put them in `public/images/notes/<note-id>/` and write
@@ -72,8 +67,9 @@ Markdown and $$maths$$ as usual…
 It becomes a "Derivation" card with a Show button. Clicking it slides the derivation open, and the electron in the card's
 icon jumps up a level. Cards can sit inside each other.
 
-The other notes in `src/content/notes/` are `planned` placeholders taken from the design. Rename,
-delete or rewrite them to match your real curriculum.
+A note file with nothing below its frontmatter counts as "not written yet": it appears dashed on the
+map and home page but gets no page. The empty notes in `src/content/notes/` are placeholders from the
+design; rename, delete or fill them in to match your real curriculum.
 
 ## Convert a page from the old Wiki.js site
 
@@ -83,7 +79,7 @@ python3 tools/convert_wikijs.py path/to/Saved-Page.html note-id --level 2 --orde
 ```
 
 It writes `src/content/notes/note-id.md` with the LaTeX recovered from the rendered equations, and
-lists the images to copy across. Then fill in `subtitle`, `buildsOn` and `assumptions`.
+lists the images to copy across. Then fill in `prerequisites`.
 
 ## Add a topic ("Spectral lines")
 

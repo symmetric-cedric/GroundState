@@ -1,17 +1,10 @@
 ---
 title: Rotation
-subtitle: A particle moving on a ring, then on a sphere. The route to the hydrogen atom.
 level: 2
 order: 4
-buildsOn:
+prerequisites:
   - particle-in-a-box
   - harmonic-oscillator
-assumptions:
-  - "Rigid rotor: the radius <i>r</i> is fixed"
-  - "Zero potential on the path, infinite off it"
-author: Raphael Samson
-status: written
-updated: 2023-01-27
 ---
 
 In this chapter, we will discuss the quantum mechanical description of rotational motion

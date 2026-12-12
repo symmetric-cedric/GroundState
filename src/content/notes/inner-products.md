@@ -2,7 +2,6 @@
 title: Inner products
 level: 1
 order: 4
-buildsOn:
+prerequisites:
   - eigenvalues
-status: planned
 ---

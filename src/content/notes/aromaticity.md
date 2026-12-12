@@ -2,8 +2,7 @@
 title: Aromaticity
 level: 5
 order: 2
-buildsOn:
+prerequisites:
   - huckel-theory
   - group-theory
-status: planned
 ---

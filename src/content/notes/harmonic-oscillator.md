@@ -2,7 +2,6 @@
 title: Harmonic oscillator
 level: 2
 order: 3
-buildsOn:
+prerequisites:
   - particle-in-a-box
-status: planned
 ---

@@ -2,7 +2,6 @@
 title: Multi-electron atoms
 level: 3
 order: 1
-buildsOn:
+prerequisites:
   - hydrogen-atom
-status: planned
 ---

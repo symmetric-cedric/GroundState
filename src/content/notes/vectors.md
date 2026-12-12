@@ -1,14 +1,8 @@
 ---
 title: Vectors
-subtitle: Arrows, the two operations that define them, and the dot product.
 level: 1
 order: 1
-buildsOn: []
-assumptions:
-  - "When no basis is stated, it is taken to be orthonormal"
-author: Cedric Poon
-status: written
-updated: 2024-10-16
+prerequisites: []
 ---
 
 ## Fundamentals of Vectors

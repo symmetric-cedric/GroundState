@@ -2,7 +2,6 @@
 title: Diatomic molecules
 level: 3
 order: 3
-buildsOn:
+prerequisites:
   - lcao
-status: planned
 ---

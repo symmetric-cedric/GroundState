@@ -175,23 +175,17 @@ def main():
     soup = BeautifulSoup(s[i + len('<template slot="contents">'): j], "html.parser")
     meta = BeautifulSoup(s[s.find("<page "): s.find(">", s.find("<page ")) + 1], "html.parser").find("page")
     title = re.sub(r"^\d+\.\s*", "", meta.get("title", a.note_id)) if meta else a.note_id
-    updated = (meta.get("updated-at", "") if meta else "")[:10]
 
     images: list[str] = []
     body = "\n\n".join(block(soup, images, a.note_id))
     front = [
         "---",
         f"title: {title}",
-        "subtitle: ",
         f"level: {a.level}",
         f"order: {a.order}",
-        "buildsOn: []",
-        "assumptions: []",
-        "status: written",
+        "prerequisites: []",
+        "---",
     ]
-    if updated:
-        front.append(f"updated: {updated}")
-    front.append("---")
     os.makedirs(a.out_dir, exist_ok=True)
     out = os.path.join(a.out_dir, f"{a.note_id}.md")
     with open(out, "w", encoding="utf-8") as f:

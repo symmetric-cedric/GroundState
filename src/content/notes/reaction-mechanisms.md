@@ -2,8 +2,7 @@
 title: Reaction mechanisms
 level: 5
 order: 1
-buildsOn:
+prerequisites:
   - thermodynamics
   - kinetics
-status: planned
 ---

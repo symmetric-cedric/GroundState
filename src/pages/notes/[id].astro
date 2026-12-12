@@ -19,7 +19,7 @@ const lv = level(d.level);
 const v = g.v(note.id);
 const vName = d.level === 1 && v === 0 ? 'Vibronic ground state' : lv.state;
 const vTag = (n: Note) => `${level(n.data.level).symbol} · v=${g.v(n.id)}`;
-const buildsOn = d.buildsOn.map((id) => g.byId.get(id)!);
+const prereqs = d.prerequisites.map((id) => g.byId.get(id)!);
 const leadsTo = g.leadsTo.get(note.id) ?? [];
 const topics = g.usedBy.get(note.id) ?? [];
 const prev = g.prev(note.id);
@@ -31,10 +31,9 @@ const ladder = Array.from({ length: g.maxV(d.level) + 1 }, (_, k) => g.maxV(d.le
   v: k,
   notes: g.inLevel(d.level).filter((n) => g.v(n.id) === k),
 }));
-const fmt = (dt?: Date) => dt?.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const tag = vTag;
 ---
-<Base title={d.title} description={d.subtitle} active="levels" accent={lv.color}>
+<Base title={d.title} description={`${d.title}: ${lv.subject}, derived from first principles.`} active="levels" accent={lv.color}>
   <div class="page">
     <aside class="rail" aria-label="This note's level" data-pagefind-ignore>
       <p class="eyebrow">Your level</p>
@@ -70,31 +69,18 @@ const tag = vTag;
     <article class="article">
       <p class="crumb" data-pagefind-ignore><a href="/#levels">The levels</a> / {lv.symbol} · {lv.subject} / v = {v}</p>
       <h1 class="display title">{d.title}</h1>
-      {d.subtitle && <p class="subtitle">{d.subtitle}</p>}
-      <p class="meta" data-pagefind-ignore>{lv.symbol}, v = {v} · {vName}{d.author && ` · By ${d.author}`}{d.updated && ` · Last edited ${fmt(d.updated)}`}</p>
-
-      {(buildsOn.length > 0 || d.assumptions.length > 0) && (
-        <div class="panels" data-pagefind-ignore>
-          {buildsOn.length > 0 && (
-            <div class="panel builds">
-              <p class="eyebrow" style="color: var(--accent)">↓ Builds on</p>
-              <div class="chips">
-                {buildsOn.map((n) => isWritten(n)
-                  ? <a class="chip" href={noteUrl(n.id)}>{n.data.title}</a>
-                  : <span class="chip planned" title="Not written yet">{n.data.title}</span>)}
-              </div>
-            </div>
-          )}
-          {d.assumptions.length > 0 && (
-            <div class="panel assume">
-              <p class="eyebrow" style={`color: ${VIOLET}`}>Assumptions introduced</p>
-              <ul>{d.assumptions.map((a) => <li set:html={a} />)}</ul>
-            </div>
-          )}
-        </div>
+      {prereqs.length > 0 && (
+        <nav class="prereqs" aria-label="Prerequisites" data-pagefind-ignore>
+          <span class="pr-label">Prerequisites</span>
+          {prereqs.map((n) => isWritten(n) ? (
+            <a class="bubble" href={noteUrl(n.id)} style={`--c: ${level(n.data.level).color}`}><span class="dot" />{n.data.title}</a>
+          ) : (
+            <span class="bubble planned" title="Not written yet" style={`--c: ${level(n.data.level).color}`}><span class="dot" />{n.data.title}</span>
+          ))}
+        </nav>
       )}
 
-      <div class="prose"><Content /></div>
+      <div class="prose body"><Content /></div>
 
       <section class="after" aria-labelledby="leads" data-pagefind-ignore>
         {(leadsTo.length > 0 || topics.length > 0) && (
@@ -168,14 +154,18 @@ const tag = vTag;
   .article { flex: 999 1 600px; min-width: 0; max-width: 760px; }
   .crumb { margin: 0 0 14px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
   .title { margin: 0; font-weight: 800; font-size: clamp(40px, 6vw, 60px); line-height: 1.05; letter-spacing: -1.5px; }
-  .subtitle { margin: 14px 0 0; font-size: 20px; line-height: 1.5; color: var(--text-2); }
-  .meta { margin: 14px 0 0; font-family: var(--mono); font-size: 13px; color: var(--muted); }
-  .panels { margin: 32px 0 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-  .panel { padding: 20px; border-radius: 14px; }
-  .panel .eyebrow { margin-bottom: 12px; }
-  .builds { background: color-mix(in srgb, var(--accent) 7%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
-  .assume { background: rgba(180, 151, 255, 0.07); border: 1px solid rgba(180, 151, 255, 0.35); }
-  .assume ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; }
+  .prereqs { margin: 22px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pr-label { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+  .bubble {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border-radius: 999px;
+    font-size: 14px; color: var(--text); background: color-mix(in srgb, var(--c) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.2s, border-color 0.2s;
+  }
+  a.bubble:hover { color: var(--text); transform: translateY(-2px); background: color-mix(in srgb, var(--c) 20%, transparent); border-color: var(--c); }
+  .bubble .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+  .bubble.planned { border-style: dashed; color: var(--muted); background: transparent; }
+  .body { margin-top: 40px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .after { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
   .after .eyebrow { margin-bottom: 12px; }

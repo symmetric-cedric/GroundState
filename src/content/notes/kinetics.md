@@ -2,7 +2,6 @@
 title: Kinetics
 level: 4
 order: 5
-buildsOn:
+prerequisites:
   - thermodynamics
-status: planned
 ---

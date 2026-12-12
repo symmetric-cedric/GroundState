@@ -2,7 +2,6 @@
 title: Hydrogen atom
 level: 2
 order: 5
-buildsOn:
+prerequisites:
   - rotation
-status: planned
 ---
