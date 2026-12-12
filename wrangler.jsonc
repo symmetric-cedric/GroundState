@@ -1,6 +1,6 @@
 // Tells Cloudflare how to publish the site: serve the built files in ./dist.
 {
-  "name": "ground-state",
+  "name": "ground-state-chemistry",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
