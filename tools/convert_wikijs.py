@@ -16,6 +16,45 @@ import sys
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 
+NAMED = {"red": "#FF0000", "green": "#008000", "blue": "#0000FF", "purple": "#800080", "orange": "#FFA500",
+         "magenta": "#FF00FF", "brown": "#A52A2A", "gray": "#808080", "grey": "#808080", "teal": "#008080",
+         "navy": "#000080", "maroon": "#800000", "olive": "#808000", "violet": "#EE82EE", "pink": "#FFC0CB"}
+BG = (0x0E, 0x14, 0x24)  # the site's equation background
+
+
+def _lum(rgb):
+    def ch(c):
+        c = c / 255
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (ch(c) for c in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _readable(colour: str) -> str:
+    """Old notes were coloured for a white page. Lighten any colour too dark to read on the dark site."""
+    c = colour.strip()
+    if c.lower() in ("black", "#000", "#000000"):
+        return "currentcolor"
+    hexv = NAMED.get(c.lower(), c)
+    if not re.fullmatch(r"#?[0-9a-fA-F]{6}", hexv):
+        return c
+    hexv = hexv.lstrip("#")
+    rgb = [int(hexv[i:i + 2], 16) for i in (0, 2, 4)]
+    lb = _lum(BG)
+    for _ in range(20):
+        if (_lum(rgb) + 0.05) / (lb + 0.05) >= 4.5:
+            break
+        rgb = [round(v + (255 - v) * 0.15) for v in rgb]
+    return "#" + "".join(f"{v:02X}" for v in rgb)
+
+
+def fix_tex(tex: str) -> str:
+    tex = tex.replace("\u200e", "")
+    tex = re.sub(r"\\color\{([^}]*)\}", lambda m: "\\color{" + _readable(m.group(1)) + "}", tex)
+    tex = tex.replace("•", "\\bullet ")
+    return tex.strip()
+
+
 def tex_of(katex: Tag) -> str:
     """KaTeX keeps the original LaTeX as the last text inside its <math> element."""
     math = katex.find("math")
@@ -23,9 +62,9 @@ def tex_of(katex: Tag) -> str:
         return katex.get_text()
     texts = [c for c in math.children if isinstance(c, NavigableString) and c.strip()]
     if texts:
-        return str(texts[-1]).replace("\u200e", "").strip()
+        return fix_tex(str(texts[-1]))
     ann = math.find("annotation")
-    return ann.get_text().strip() if ann else math.get_text().strip()
+    return fix_tex(ann.get_text() if ann else math.get_text())
 
 
 def inline(node, images, note_id) -> str:
@@ -97,8 +136,9 @@ def block(node, images, note_id, depth=0) -> list[str]:
 
 def lst(node, images, note_id, indent) -> str:
     lines = []
+    start = int(node.get("start", 1)) if node.name == "ol" else 1
     for i, li in enumerate(node.find_all("li", recursive=False)):
-        marker = f"{i + 1}." if node.name == "ol" else "-"
+        marker = f"{start + i}." if node.name == "ol" else "-"
         head, subs = [], []
         for c in li.children:
             if isinstance(c, Tag) and c.name in ("ul", "ol"):

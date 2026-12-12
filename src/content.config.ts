@@ -16,6 +16,8 @@ const notes = defineCollection({
     // approximations this note introduces
     assumptions: z.array(z.string()).default([]),
     // "planned" notes show on the map and home page but get no page yet
+    // who wrote the note (optional)
+    author: z.string().optional(),
     status: z.enum(['written', 'planned']).default('written'),
     updated: z.coerce.date().optional(),
   }),

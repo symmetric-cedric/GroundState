@@ -51,7 +51,7 @@ const tag = (n: Note) => `${level(n.data.level).symbol} · ${pad(n.data.order)}`
       <p class="crumb" data-pagefind-ignore><a href="/#levels">The levels</a> / {lv.symbol} · {lv.subject} / {pad(d.order)}</p>
       <h1 class="display title">{d.title}</h1>
       {d.subtitle && <p class="subtitle">{d.subtitle}</p>}
-      <p class="meta" data-pagefind-ignore>{lv.symbol} · {lv.state}{d.updated && ` · Last edited ${fmt(d.updated)}`}</p>
+      <p class="meta" data-pagefind-ignore>{lv.symbol} · {lv.state}{d.author && ` · By ${d.author}`}{d.updated && ` · Last edited ${fmt(d.updated)}`}</p>
 
       {(buildsOn.length > 0 || d.assumptions.length > 0) && (
         <div class="panels" data-pagefind-ignore>

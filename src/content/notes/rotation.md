@@ -9,6 +9,7 @@ buildsOn:
 assumptions:
   - "Rigid rotor: the radius <i>r</i> is fixed"
   - "Zero potential on the path, infinite off it"
+author: Raphael Samson
 status: written
 updated: 2023-01-27
 ---
