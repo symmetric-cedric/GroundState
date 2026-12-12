@@ -11,6 +11,8 @@ const notes = defineCollection({
     level: z.number().int().min(1).max(5),
     // Position within its level: 1, 2, 3 …
     order: z.number(),
+    // Vibrational sublevel within the level. Worked out automatically; set it only to override.
+    v: z.number().int().min(0).optional(),
     // ids (file names without .md) of the notes this one uses
     buildsOn: z.array(z.string()).default([]),
     // approximations this note introduces

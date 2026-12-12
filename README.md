@@ -44,6 +44,11 @@ $$
 > A highlighted result box. Also [!note], [!assumption] and [!warning].
 ```
 
+**Vibrational levels (v):** inside each electronic level, notes sit on a ladder v = 0, 1, 2…
+You don't number them. A note's v is worked out from `buildsOn`: v = 0 if nothing on its own level
+comes before it, otherwise one more than the highest v it builds on there. Notes on the same level
+that don't depend on each other share a v. To force a value, add `v: 2` to the frontmatter.
+
 Everything else is worked out for you: the "Leads to" list, previous and next, the level gauge,
 the map, the home page and search. If a `buildsOn` id has a typo, the build stops and tells you
 which file and which id, so a broken link never goes live.
@@ -77,12 +82,10 @@ and optionally `draft: true` to hide it from the live site. See `microwave-heati
 ## Publish on Cloudflare (free)
 
 1. Put this folder in a new GitHub repository.
-2. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**, and pick the repository.
-3. Framework preset **Astro** (or none), build command `npm run build`, output directory `dist`.
-4. Save and deploy. Every push to GitHub republishes the site.
-
-The Node.js version comes from `.nvmrc`. If a build ever complains about Node, add a build
-variable `NODE_VERSION` = `22.23.4`.
+2. In Cloudflare: **Workers & Pages → Create application → Import a repository**, and pick it.
+3. Build command `npm run build`, deploy command `npx wrangler deploy` (it reads `wrangler.jsonc`,
+   which points Cloudflare at the built `dist` folder), path `/`.
+4. Add a build variable `NODE_VERSION` = `22.23.4`, then **Deploy**. Every push to GitHub republishes the site.
 
 Keep `katex` at the same version `rehype-katex` uses (0.16.x), or boxed equations and roots
 draw wrongly.

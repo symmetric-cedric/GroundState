@@ -12,6 +12,8 @@ export interface Graph {
   prev: (id: string) => Note | undefined;
   next: (id: string) => Note | undefined;
   inLevel: (n: number) => Note[];
+  v: (id: string) => number; // vibrational sublevel within the electronic level
+  maxV: (level: number) => number;
 }
 
 let cached: Graph | undefined;
@@ -41,6 +43,23 @@ export async function getGraph(): Promise<Graph> {
   const usedBy = new Map<string, Topic[]>(notes.map((n) => [n.id, []]));
   for (const t of topics) for (const ref of t.data.drawsOn) usedBy.get(ref)!.push(t);
 
+  // v = how many steps up the ladder a note sits within its own level:
+  // 0 if nothing on the same level comes before it, else 1 + the highest v it builds on there.
+  const vOf = new Map<string, number>();
+  const visiting = new Set<string>();
+  const computeV = (id: string): number => {
+    if (vOf.has(id)) return vOf.get(id)!;
+    if (visiting.has(id)) throw new Error(`Notes build on each other in a loop around "${id}"`);
+    visiting.add(id);
+    const n = byId.get(id)!;
+    const same = n.data.buildsOn.map((r) => byId.get(r)!).filter((r) => r.data.level === n.data.level);
+    const v = n.data.v ?? (same.length ? 1 + Math.max(...same.map((r) => computeV(r.id))) : 0);
+    visiting.delete(id);
+    vOf.set(id, v);
+    return v;
+  };
+  notes.forEach((n) => computeV(n.id));
+
   const index = new Map(notes.map((n, i) => [n.id, i]));
   cached = {
     notes,
@@ -51,6 +70,8 @@ export async function getGraph(): Promise<Graph> {
     prev: (id) => notes[(index.get(id) ?? 0) - 1],
     next: (id) => notes[(index.get(id) ?? notes.length) + 1],
     inLevel: (lv) => notes.filter((n) => n.data.level === lv),
+    v: (id) => vOf.get(id) ?? 0,
+    maxV: (lv) => Math.max(0, ...notes.filter((n) => n.data.level === lv).map((n) => vOf.get(n.id) ?? 0)),
   };
   return cached;
 }

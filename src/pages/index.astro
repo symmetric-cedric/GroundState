@@ -4,7 +4,7 @@ import Electron from '../components/Electron.astro';
 import TopicCard from '../components/TopicCard.astro';
 import { LEVELS, VIOLET } from '../data/levels';
 import { site } from '../data/site';
-import { getGraph, noteUrl, isWritten, pad } from '../lib/graph';
+import { getGraph, noteUrl, isWritten } from '../lib/graph';
 
 const g = await getGraph();
 const firstNote = g.notes.find(isWritten);
@@ -30,7 +30,7 @@ const initials = site.author.name.split(' ').map((w) => w[0]).join('');
 
   <section id="levels" class="wrap levels" aria-labelledby="levels-h">
     <h2 id="levels-h" class="display h2">The levels</h2>
-    <p class="sub">Higher levels build on everything beneath them, so read from the bottom up. Each step is an excitation, and the electron gets more excited the higher you climb.</p>
+    <p class="sub">Higher levels build on everything beneath them, so read from the bottom up. Each level is an electronic state with its own ladder of vibrational states, v = 0, 1, 2… Each step up is an excitation, and the electron gets more excited the higher you climb.</p>
 
     {levelsTopDown.map((lv) => {
       const notes = g.inLevel(lv.n);
@@ -53,9 +53,9 @@ const initials = site.author.name.split(' ').map((w) => w[0]).join('');
                   <>
                     {chain && i > 0 && <span class="arr" aria-hidden="true">→</span>}
                     {isWritten(n) ? (
-                      <a class="chip" href={noteUrl(n.id)}>{chain && <span class="num" style="color: var(--c)">{pad(n.data.order)}</span>}{n.data.title}</a>
+                      <a class="chip" href={noteUrl(n.id)}><span class="num" style="color: var(--c)">v={g.v(n.id)}</span>{n.data.title}</a>
                     ) : (
-                      <span class="chip planned" title="Not written yet">{chain && <span class="num" style="color: var(--c)">{pad(n.data.order)}</span>}{n.data.title}</span>
+                      <span class="chip planned" title="Not written yet"><span class="num" style="color: var(--c)">v={g.v(n.id)}</span>{n.data.title}</span>
                     )}
                   </>
                 ))}

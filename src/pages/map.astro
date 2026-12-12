@@ -6,29 +6,38 @@ import { getGraph, noteUrl, isWritten } from '../lib/graph';
 
 const g = await getGraph();
 
-// ---- Layout: levels stacked bottom-up, notes in rows of up to PER_ROW ----
-const W = 1240, LEFT = 216, CW = 168, CH = 52, GAPX = 34, ROWH = 104, PADY = 56, TOP = 36;
-const PER_ROW = Math.floor((W - LEFT - 20 + GAPX) / (CW + GAPX));
-type Pos = { x: number; y: number; row: number; col: number };
+// ---- Layout: electronic levels stacked bottom-up; inside each, one row per vibrational level v ----
+const LEFT = 216, CW = 168, CH = 52, GAPX = 34, ROWH = 80, PADY = 44, TOP = 36;
+const PER_ROW = 5;
+type Pos = { x: number; y: number; v: number; col: number; level: number };
 const pos = new Map<string, Pos>();
-const bands: { n: number; top: number; bottom: number }[] = [];
+const bands: { n: number; top: number; bottom: number; nV: number }[] = [];
+let W = LEFT + PER_ROW * (CW + GAPX) + 30;
 
-// measure band heights first (top-down = level 5 first)
-const rowsOf = (n: number) => Math.max(1, Math.ceil(g.inLevel(n).length / PER_ROW));
 let y = TOP;
 for (const lv of [...LEVELS].reverse()) {
-  const h = rowsOf(lv.n) * ROWH + PADY;
-  bands.push({ n: lv.n, top: y, bottom: y + h });
+  const nV = g.maxV(lv.n) + 1;
+  const h = nV * ROWH + PADY;
+  bands.push({ n: lv.n, top: y, bottom: y + h, nV });
   y += h;
 }
 const H = y + 24;
+const rowY = (b: { bottom: number }, v: number) => b.bottom - 22 - CH / 2 - v * ROWH;
 for (const b of bands) {
-  const notes = g.inLevel(b.n);
-  notes.forEach((note, i) => {
-    const row = Math.floor(i / PER_ROW), col = i % PER_ROW;
-    // first row sits at the bottom of the band, the next rows above it
-    pos.set(note.id, { x: LEFT + col * (CW + GAPX) + CW / 2, y: b.bottom - PADY / 2 - ROWH / 2 - row * ROWH + 4, row, col });
-  });
+  const byV = new Map<number, typeof g.notes>();
+  for (const note of g.inLevel(b.n)) {
+    const v = g.v(note.id);
+    byV.set(v, [...(byV.get(v) ?? []), note]);
+  }
+  for (const [v, row] of byV) {
+    // climb like a staircase: each v starts one column further right, as far as the row allows
+    const start = Math.max(0, Math.min(v, PER_ROW - row.length));
+    row.forEach((note, i) => {
+      const col = start + i;
+      W = Math.max(W, LEFT + (col + 1) * (CW + GAPX) + 30);
+      pos.set(note.id, { x: LEFT + col * (CW + GAPX) + CW / 2, y: rowY(b, v), v, col, level: b.n });
+    });
+  }
 }
 
 // ---- Edges: from each prerequisite to the note that builds on it ----
@@ -43,8 +52,13 @@ for (const note of g.notes) {
       const dir = Math.sign(t.x - s.x);
       d = `M ${s.x + (dir * CW) / 2} ${s.y} L ${t.x - (dir * CW) / 2 - dir * 4} ${t.y}`;
     } else if (s.y === t.y) {
-      const lift = 34;
+      const lift = 30;
       d = `M ${s.x} ${s.y - CH / 2} C ${s.x} ${s.y - CH / 2 - lift}, ${t.x} ${t.y - CH / 2 - lift}, ${t.x} ${t.y - CH / 2 - 4}`;
+    } else if (t.y < s.y && s.level === t.level && Math.abs(t.x - s.x) >= CW) {
+      // one step up the vibrational ladder: out of the side, then up into the next rung
+      const dir = Math.sign(t.x - s.x);
+      const sx = s.x + (dir * CW) / 2;
+      d = `M ${sx} ${s.y} L ${t.x - dir * 14} ${s.y} Q ${t.x} ${s.y}, ${t.x} ${s.y - 14} L ${t.x} ${t.y + CH / 2 + 4}`;
     } else if (t.y < s.y) {
       const k = Math.max(28, (s.y - t.y - CH) / 2);
       d = `M ${s.x} ${s.y - CH / 2} C ${s.x} ${s.y - CH / 2 - k}, ${t.x} ${t.y + CH / 2 + k}, ${t.x} ${t.y + CH / 2 + 4}`;
@@ -61,7 +75,7 @@ const written = g.notes.filter(isWritten).length;
   <div class="wrap head">
     <div>
       <h1 class="display">The map</h1>
-      <p>Every note and what it builds on. {written} written so far, {g.notes.length - written} still to come.</p>
+      <p>Every note and what it builds on. Each band is an electronic state; inside it, notes climb a ladder of vibrational states, v = 0, 1, 2… {written} written so far, {g.notes.length - written} still to come.</p>
     </div>
   </div>
 
@@ -83,6 +97,12 @@ const written = g.notes.filter(isWritten).length;
               : <line x1="0" y1={b.bottom} x2={W} y2={b.bottom} stroke={level(b.n).color} stroke-width="2" />}
           </>
         ))}
+        {bands.flatMap((b) => Array.from({ length: b.nV }, (_, v) => v).map((v) => (
+          <>
+            {v > 0 && <line x1={LEFT - 24} y1={rowY(b, v) + CH / 2 + 10} x2={W - 24} y2={rowY(b, v) + CH / 2 + 10} stroke={level(b.n).color} stroke-width="1" opacity="0.28" />}
+            <text x={W - 24} y={rowY(b, v) + CH / 2 + 4} text-anchor="end" fill={level(b.n).color} opacity="0.75" font-family="JetBrains Mono, monospace" font-size="11">v={v}</text>
+          </>
+        )))}
         {edges.map((e) => {
           const n = LEVELS.find((l) => l.color === e.color)!.n;
           return <path d={e.d} fill="none" stroke={e.color} stroke-width="2" opacity={e.dashed ? 0.55 : 0.9} stroke-dasharray={e.dashed ? '5 5' : undefined} marker-end={`url(#ah-${n})`}><title>{e.label}</title></path>;
@@ -97,7 +117,7 @@ const written = g.notes.filter(isWritten).length;
           </div>
         );
       })}
-      <div class="ionl" style={`top: ${bands[0].bottom - 20}px; color: ${VIOLET}`}>E = 0 · ionisation limit</div>
+      <div class="ionl" style={`top: ${bands[0].bottom + 6}px; color: ${VIOLET}`}>E = 0 · ionisation limit</div>
 
       {g.notes.map((note) => {
         const p = pos.get(note.id)!;

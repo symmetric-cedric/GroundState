@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Electron from '../../components/Electron.astro';
 import { LEVELS, level, VIOLET } from '../../data/levels';
 import { site } from '../../data/site';
-import { getGraph, noteUrl, topicUrl, isWritten, pad, type Note } from '../../lib/graph';
+import { getGraph, noteUrl, topicUrl, isWritten, type Note } from '../../lib/graph';
 
 export async function getStaticPaths() {
   const g = await getGraph();
@@ -16,7 +16,9 @@ const note = g.byId.get(Astro.props.id)!;
 const { Content, headings } = await render(note);
 const d = note.data;
 const lv = level(d.level);
-const total = g.inLevel(d.level).length;
+const v = g.v(note.id);
+const vName = d.level === 1 && v === 0 ? 'Vibronic ground state' : lv.state;
+const vTag = (n: Note) => `${level(n.data.level).symbol} · v=${g.v(n.id)}`;
 const buildsOn = d.buildsOn.map((id) => g.byId.get(id)!);
 const leadsTo = g.leadsTo.get(note.id) ?? [];
 const topics = g.usedBy.get(note.id) ?? [];
@@ -24,8 +26,13 @@ const prev = g.prev(note.id);
 const next = g.next(note.id);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const railY: Record<number, number> = { 1: 250, 2: 160, 3: 100, 4: 62, 5: 40 };
+// the ladder of vibrational states in this electronic level, top (highest v) first
+const ladder = Array.from({ length: g.maxV(d.level) + 1 }, (_, k) => g.maxV(d.level) - k).map((k) => ({
+  v: k,
+  notes: g.inLevel(d.level).filter((n) => g.v(n.id) === k),
+}));
 const fmt = (dt?: Date) => dt?.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-const tag = (n: Note) => `${level(n.data.level).symbol} · ${pad(n.data.order)}`;
+const tag = vTag;
 ---
 <Base title={d.title} description={d.subtitle} active="levels" accent={lv.color}>
   <div class="page">
@@ -42,16 +49,29 @@ const tag = (n: Note) => `${level(n.data.level).symbol} · ${pad(n.data.order)}`
             </>
           ))}
         </svg>
-        <div class="rail-e" style={`top: ${railY[d.level]}px`}><Electron n={d.level} size={54} /></div>
+        <div class="rail-e" style={`top: ${railY[d.level]}px`}><Electron n={d.level} size={40} /></div>
       </div>
-      <p class="rail-cap"><span style={`color: ${lv.color}`}>{lv.symbol} · {lv.state.toLowerCase()}</span><br />{lv.subject}, note {d.order} of {total}</p>
+      <p class="rail-cap"><span style={`color: ${lv.color}`}>{lv.symbol}, v = {v}</span><br />{vName}</p>
+      <p class="eyebrow ladder-h">{lv.symbol} ladder</p>
+      <ol class="ladder" style={`--c: ${lv.color}`}>
+        {ladder.map((rung) => (
+          <li class={rung.v === v ? 'rung on' : 'rung'}>
+            <span class="vlab">v={rung.v}</span>
+            <span class="rnotes">
+              {rung.notes.map((n) => n.id === note.id
+                ? <span class="here" aria-current="page">{n.data.title}</span>
+                : isWritten(n) ? <a href={noteUrl(n.id)}>{n.data.title}</a> : <span class="todo" title="Not written yet">{n.data.title}</span>)}
+            </span>
+          </li>
+        ))}
+      </ol>
     </aside>
 
     <article class="article">
-      <p class="crumb" data-pagefind-ignore><a href="/#levels">The levels</a> / {lv.symbol} · {lv.subject} / {pad(d.order)}</p>
+      <p class="crumb" data-pagefind-ignore><a href="/#levels">The levels</a> / {lv.symbol} · {lv.subject} / v = {v}</p>
       <h1 class="display title">{d.title}</h1>
       {d.subtitle && <p class="subtitle">{d.subtitle}</p>}
-      <p class="meta" data-pagefind-ignore>{lv.symbol} · {lv.state}{d.author && ` · By ${d.author}`}{d.updated && ` · Last edited ${fmt(d.updated)}`}</p>
+      <p class="meta" data-pagefind-ignore>{lv.symbol}, v = {v} · {vName}{d.author && ` · By ${d.author}`}{d.updated && ` · Last edited ${fmt(d.updated)}`}</p>
 
       {(buildsOn.length > 0 || d.assumptions.length > 0) && (
         <div class="panels" data-pagefind-ignore>
@@ -94,7 +114,7 @@ const tag = (n: Note) => `${level(n.data.level).symbol} · ${pad(n.data.order)}`
         )}
         <nav class="pn" aria-label="Previous and next">
           {prev ? (isWritten(prev)
-            ? <a class="btn btn-ghost" href={noteUrl(prev.id)}>↓ {pad(prev.data.order)} · {prev.data.title}</a>
+            ? <a class="btn btn-ghost" href={noteUrl(prev.id)}>↓ {vTag(prev)} · {prev.data.title}</a>
             : <span class="btn btn-ghost off">↓ {prev.data.title} (not written yet)</span>) : <span />}
           {next && (isWritten(next)
             ? <a class="btn btn-primary" href={noteUrl(next.id)}>Next · {next.data.title} ↑</a>
@@ -122,9 +142,20 @@ const tag = (n: Note) => `${level(n.data.level).symbol} · ${pad(n.data.order)}`
 
 <style>
   .page { max-width: 1320px; margin: 0 auto; padding: 48px 40px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
-  .rail { flex: 0 0 150px; position: sticky; top: 24px; }
+  .rail { flex: 0 0 170px; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
   .gauge { position: relative; width: 150px; height: 262px; margin-top: 12px; }
   .rail-e { position: absolute; left: 46px; transform: translate(-50%, -100%); }
+  .ladder-h { margin-top: 28px; }
+  .ladder { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .rung { display: flex; gap: 10px; align-items: flex-start; padding-bottom: 6px; border-bottom: 1px solid color-mix(in srgb, var(--c) 30%, transparent); font-size: 13px; line-height: 1.35; }
+  .rung:last-child { border-bottom: 2px solid var(--c); }
+  .vlab { flex: none; width: 30px; font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 1px; }
+  .rung.on .vlab { color: var(--c); }
+  .rnotes { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .rnotes a { color: var(--text-2); }
+  .rnotes a:hover { color: var(--c); }
+  .rnotes .here { color: var(--c); font-weight: 600; }
+  .rnotes .todo { color: var(--muted); opacity: 0.7; }
   .rail-cap { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
   .article { flex: 999 1 600px; min-width: 0; max-width: 760px; }
   .crumb { margin: 0 0 14px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
