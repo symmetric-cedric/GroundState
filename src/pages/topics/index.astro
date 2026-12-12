@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import TopicCard from '../../components/TopicCard.astro';
+import { getGraph } from '../../lib/graph';
+const g = await getGraph();
+---
+<Base title="Spectral lines" description="Topic reads outside the derivation chain." active="topics">
+  <div class="wrap top">
+    <h1 class="display">Spectral lines</h1>
+    <p>Topic reads outside the derivation chain: things you can observe, explained by the levels beneath them.</p>
+    {g.topics.length > 0
+      ? <div class="cards">{g.topics.map((t) => <TopicCard topic={t} />)}</div>
+      : <p class="empty">The first topics are on their way.</p>}
+  </div>
+</Base>
+<style>
+  .top { padding-top: 56px; padding-bottom: 80px; }
+  h1 { margin: 0; font-weight: 800; font-size: 48px; letter-spacing: -1px; }
+  .top > p { margin: 10px 0 32px; font-size: 17px; color: var(--text-2); max-width: 640px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .empty { color: var(--muted); }
+</style>

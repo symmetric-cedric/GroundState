@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+import Electron from '../components/Electron.astro';
+import { LEVELS, level, VIOLET } from '../data/levels';
+import { getGraph, noteUrl, isWritten } from '../lib/graph';
+
+const g = await getGraph();
+
+// ---- Layout: levels stacked bottom-up, notes in rows of up to PER_ROW ----
+const W = 1240, LEFT = 216, CW = 168, CH = 52, GAPX = 34, ROWH = 104, PADY = 56, TOP = 36;
+const PER_ROW = Math.floor((W - LEFT - 20 + GAPX) / (CW + GAPX));
+type Pos = { x: number; y: number; row: number; col: number };
+const pos = new Map<string, Pos>();
+const bands: { n: number; top: number; bottom: number }[] = [];
+
+// measure band heights first (top-down = level 5 first)
+const rowsOf = (n: number) => Math.max(1, Math.ceil(g.inLevel(n).length / PER_ROW));
+let y = TOP;
+for (const lv of [...LEVELS].reverse()) {
+  const h = rowsOf(lv.n) * ROWH + PADY;
+  bands.push({ n: lv.n, top: y, bottom: y + h });
+  y += h;
+}
+const H = y + 24;
+for (const b of bands) {
+  const notes = g.inLevel(b.n);
+  notes.forEach((note, i) => {
+    const row = Math.floor(i / PER_ROW), col = i % PER_ROW;
+    // first row sits at the bottom of the band, the next rows above it
+    pos.set(note.id, { x: LEFT + col * (CW + GAPX) + CW / 2, y: b.bottom - PADY / 2 - ROWH / 2 - row * ROWH + 4, row, col });
+  });
+}
+
+// ---- Edges: from each prerequisite to the note that builds on it ----
+const edges: { d: string; color: string; dashed: boolean; label: string }[] = [];
+for (const note of g.notes) {
+  const t = pos.get(note.id)!;
+  for (const ref of note.data.buildsOn) {
+    const s = pos.get(ref)!;
+    const src = g.byId.get(ref)!;
+    let d: string;
+    if (s.y === t.y && Math.abs(s.col - t.col) === 1) {
+      const dir = Math.sign(t.x - s.x);
+      d = `M ${s.x + (dir * CW) / 2} ${s.y} L ${t.x - (dir * CW) / 2 - dir * 4} ${t.y}`;
+    } else if (s.y === t.y) {
+      const lift = 34;
+      d = `M ${s.x} ${s.y - CH / 2} C ${s.x} ${s.y - CH / 2 - lift}, ${t.x} ${t.y - CH / 2 - lift}, ${t.x} ${t.y - CH / 2 - 4}`;
+    } else if (t.y < s.y) {
+      const k = Math.max(28, (s.y - t.y - CH) / 2);
+      d = `M ${s.x} ${s.y - CH / 2} C ${s.x} ${s.y - CH / 2 - k}, ${t.x} ${t.y + CH / 2 + k}, ${t.x} ${t.y + CH / 2 + 4}`;
+    } else {
+      const k = Math.max(28, (t.y - s.y - CH) / 2);
+      d = `M ${s.x} ${s.y + CH / 2} C ${s.x} ${s.y + CH / 2 + k}, ${t.x} ${t.y - CH / 2 - k}, ${t.x} ${t.y - CH / 2 - 4}`;
+    }
+    edges.push({ d, color: level(note.data.level).color, dashed: !isWritten(note), label: `${src.data.title} leads to ${note.data.title}` });
+  }
+}
+const written = g.notes.filter(isWritten).length;
+---
+<Base title="The map" description="Every note on Ground State and what it builds on." active="map">
+  <div class="wrap head">
+    <div>
+      <h1 class="display">The map</h1>
+      <p>Every note and what it builds on. {written} written so far, {g.notes.length - written} still to come.</p>
+    </div>
+  </div>
+
+  <div class="scroller">
+    <div class="map" style={`width: ${W}px; height: ${H}px`}>
+      <svg class="layer" width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Arrows from each note to the notes that build on it">
+        <defs>
+          {LEVELS.map((l) => (
+            <marker id={`ah-${l.n}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 Z" fill={l.color} />
+            </marker>
+          ))}
+        </defs>
+        {bands.map((b, i) => (
+          <>
+            <rect x="0" y={b.top} width={W} height={b.bottom - b.top} fill={i % 2 ? '#0A0E1A' : 'transparent'} />
+            {b.n === 5
+              ? <line x1="0" y1={b.bottom} x2={W} y2={b.bottom} stroke={VIOLET} stroke-width="2" stroke-dasharray="6 6" />
+              : <line x1="0" y1={b.bottom} x2={W} y2={b.bottom} stroke={level(b.n).color} stroke-width="2" />}
+          </>
+        ))}
+        {edges.map((e) => {
+          const n = LEVELS.find((l) => l.color === e.color)!.n;
+          return <path d={e.d} fill="none" stroke={e.color} stroke-width="2" opacity={e.dashed ? 0.55 : 0.9} stroke-dasharray={e.dashed ? '5 5' : undefined} marker-end={`url(#ah-${n})`}><title>{e.label}</title></path>;
+        })}
+      </svg>
+
+      {bands.map((b) => {
+        const l = level(b.n);
+        return (
+          <div class="blabel" style={`top: ${b.top + 16}px`}>
+            <span style={`color: ${l.color}; font-size: 16px`}>{l.symbol}</span> <span style={`color: ${l.color}`}>{l.state}</span><br />{l.short}
+          </div>
+        );
+      })}
+      <div class="ionl" style={`top: ${bands[0].bottom - 20}px; color: ${VIOLET}`}>E = 0 · ionisation limit</div>
+
+      {g.notes.map((note) => {
+        const p = pos.get(note.id)!;
+        const c = level(note.data.level).color;
+        const style = `left: ${p.x - CW / 2}px; top: ${p.y - CH / 2}px; --c: ${c}`;
+        return isWritten(note)
+          ? <a class="node" href={noteUrl(note.id)} style={style} data-id={note.id} data-n={note.data.level}>{note.data.title}</a>
+          : <span class="node planned" style={style} data-id={note.id} data-n={note.data.level} title="Not written yet">{note.data.title}</span>;
+      })}
+      <div class="you" hidden>{LEVELS.map((l) => <span data-n={l.n} hidden><Electron n={l.n} size={44} label="The electron, on the note you read last" /></span>)}</div>
+    </div>
+  </div>
+
+  <div class="wrap legend">
+    <span><i class="k done"></i>Written</span>
+    <span><i class="k todo"></i>Not written yet</span>
+    <span><i class="k here"></i>Last read</span>
+    <span>Arrows run from a note to the notes that build on it.</span>
+  </div>
+</Base>
+
+<script>
+  // Mark the note the reader opened last, and sit the electron on it.
+  try {
+    const id = localStorage.getItem('gs:last');
+    const node = id && document.querySelector<HTMLElement>(`.node[data-id="${CSS.escape(id)}"]`);
+    const you = document.querySelector<HTMLElement>('.you');
+    if (node && you) {
+      node.classList.add('here');
+      you.style.left = `${node.offsetLeft + node.offsetWidth - 30}px`;
+      you.style.top = `${node.offsetTop - 44}px`;
+      you.querySelector<HTMLElement>(`[data-n="${node.dataset.n}"]`)?.removeAttribute('hidden');
+      you.hidden = false;
+    }
+  } catch {}
+</script>
+
+<style>
+  .head { padding-top: 40px; padding-bottom: 24px; }
+  .head h1 { margin: 0; font-weight: 800; font-size: 48px; letter-spacing: -1px; }
+  .head p { margin: 8px 0 0; font-size: 17px; color: var(--text-2); }
+  .scroller { overflow-x: auto; padding: 0 20px; }
+  .map { position: relative; margin: 0 auto; border-radius: 16px; border: 1px solid rgba(238, 242, 248, 0.08); overflow: hidden; }
+  .layer { position: absolute; inset: 0; }
+  .blabel { position: absolute; left: 24px; width: 180px; font-family: var(--mono); font-size: 12px; line-height: 18px; color: var(--muted); }
+  .ionl { position: absolute; right: 20px; font-family: var(--mono); font-size: 11px; }
+  .node {
+    position: absolute; width: 168px; height: 52px; padding: 6px 10px; display: flex; align-items: center; justify-content: center;
+    text-align: center; border-radius: 10px; font-size: 14px; line-height: 18px;
+    background: var(--surface); border: 1px solid rgba(238, 242, 248, 0.2); border-bottom: 3px solid var(--c); color: var(--text);
+  }
+  a.node:hover { color: var(--text); border-color: var(--c); }
+  .node.planned { background: var(--bg); border: 1px dashed rgba(167, 179, 198, 0.6); border-bottom: 3px dashed var(--c); color: var(--muted); }
+  .node.here { border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 14%, var(--bg)); font-weight: 600; }
+  .you { position: absolute; pointer-events: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; padding-top: 20px; padding-bottom: 64px; font-size: 14px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .k { display: inline-block; width: 24px; height: 14px; border-radius: 4px; }
+  .k.done { border: 1px solid rgba(238, 242, 248, 0.4); border-bottom: 3px solid var(--l2); background: var(--surface); }
+  .k.todo { border: 1px dashed var(--muted); border-bottom: 3px dashed var(--l2); }
+  .k.here { border: 2px solid var(--l2); }
+</style>

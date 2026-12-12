@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Convert a page saved from the old Wiki.js site into a Ground State note.
+
+Usage:
+    python3 tools/convert_wikijs.py SAVED_PAGE.html NOTE_ID [--level N] [--order N]
+
+It writes src/content/notes/NOTE_ID.md with the equations turned back into
+LaTeX ($...$ and $$...$$), and lists the images you need to copy into
+public/images/notes/NOTE_ID/.  Needs: pip install beautifulsoup4
+"""
+import argparse
+import os
+import re
+import sys
+
+from bs4 import BeautifulSoup, NavigableString, Tag
+
+
+def tex_of(katex: Tag) -> str:
+    """KaTeX keeps the original LaTeX as the last text inside its <math> element."""
+    math = katex.find("math")
+    if math is None:
+        return katex.get_text()
+    texts = [c for c in math.children if isinstance(c, NavigableString) and c.strip()]
+    if texts:
+        return str(texts[-1]).replace("\u200e", "").strip()
+    ann = math.find("annotation")
+    return ann.get_text().strip() if ann else math.get_text().strip()
+
+
+def inline(node, images, note_id) -> str:
+    out = []
+    for c in node.children:
+        if isinstance(c, NavigableString):
+            out.append(re.sub(r"\s+", " ", str(c)))
+            continue
+        if not isinstance(c, Tag):
+            continue
+        cls = c.get("class") or []
+        if "katex-display" in cls:
+            out.append(f"\n\n$$\n{tex_of(c)}\n$$\n\n")
+        elif "katex" in cls:
+            out.append(f"${tex_of(c)}$")
+        elif c.name in ("strong", "b"):
+            out.append(f"**{inline(c, images, note_id).strip()}**")
+        elif c.name in ("em", "i"):
+            out.append(f"*{inline(c, images, note_id).strip()}*")
+        elif c.name == "code":
+            out.append(f"`{c.get_text()}`")
+        elif c.name == "br":
+            out.append("\n")
+        elif c.name == "img":
+            name = os.path.basename(c.get("src", ""))
+            images.append(name)
+            alt = c.get("alt", "") or name
+            out.append(f"\n\n![{alt}](/images/notes/{note_id}/{name})\n\n")
+        elif c.name == "a":
+            if "toc-anchor" in cls:
+                continue
+            out.append(f"[{inline(c, images, note_id).strip()}]({c.get('href', '')})")
+        else:
+            out.append(inline(c, images, note_id))
+    return "".join(out)
+
+
+def clean(text: str) -> str:
+    text = re.sub(r"[ \t]+\n", "\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
+
+
+def block(node, images, note_id, depth=0) -> list[str]:
+    parts = []
+    for c in node.children:
+        if isinstance(c, NavigableString):
+            if c.strip():
+                parts.append(clean(str(c)))
+            continue
+        if not isinstance(c, Tag):
+            continue
+        if c.name in ("h1", "h2", "h3", "h4"):
+            level = {"h1": 2, "h2": 3, "h3": 4, "h4": 5}[c.name]  # the page title is the only h1
+            parts.append("#" * level + " " + clean(inline(c, images, note_id)).replace("¶", "").strip())
+        elif c.name == "p":
+            parts.append(clean(inline(c, images, note_id)))
+        elif c.name in ("ul", "ol"):
+            parts.append(lst(c, images, note_id, 0))
+        elif c.name in ("blockquote", "div", "section"):
+            # Wiki.js wrapped every paragraph in a blockquote for styling: unwrap it.
+            parts.extend(block(c, images, note_id, depth))
+        elif "katex-display" in (c.get("class") or []):
+            parts.append(f"$$\n{tex_of(c)}\n$$")
+        else:
+            parts.append(clean(inline(c, images, note_id)))
+    return [p for p in parts if p]
+
+
+def lst(node, images, note_id, indent) -> str:
+    lines = []
+    for i, li in enumerate(node.find_all("li", recursive=False)):
+        marker = f"{i + 1}." if node.name == "ol" else "-"
+        head, subs = [], []
+        for c in li.children:
+            if isinstance(c, Tag) and c.name in ("ul", "ol"):
+                subs.append(lst(c, images, note_id, indent + 1))
+            else:
+                wrapper = BeautifulSoup("<span></span>", "html.parser").span
+                wrapper.append(c.__copy__() if isinstance(c, Tag) else NavigableString(str(c)))
+                head.append(inline(wrapper, images, note_id))
+        text = clean("".join(head))
+        pad = "  " * indent
+        # display maths inside a list item has to be indented to stay in the item
+        text = text.replace("\n", "\n" + pad + "  ")
+        lines.append(f"{pad}{marker} {text}")
+        lines.extend(subs)
+    return "\n".join(lines)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("html")
+    ap.add_argument("note_id")
+    ap.add_argument("--level", type=int, default=2)
+    ap.add_argument("--order", type=int, default=1)
+    ap.add_argument("--out-dir", default="src/content/notes")
+    a = ap.parse_args()
+
+    s = open(a.html, encoding="utf-8").read()
+    i = s.find('<template slot="contents">')
+    j = s.find("</template>", i)
+    if i < 0:
+        sys.exit("This doesn't look like a saved Wiki.js page (no page contents found).")
+    soup = BeautifulSoup(s[i + len('<template slot="contents">'): j], "html.parser")
+    meta = BeautifulSoup(s[s.find("<page "): s.find(">", s.find("<page ")) + 1], "html.parser").find("page")
+    title = re.sub(r"^\d+\.\s*", "", meta.get("title", a.note_id)) if meta else a.note_id
+    updated = (meta.get("updated-at", "") if meta else "")[:10]
+
+    images: list[str] = []
+    body = "\n\n".join(block(soup, images, a.note_id))
+    front = [
+        "---",
+        f"title: {title}",
+        "subtitle: ",
+        f"level: {a.level}",
+        f"order: {a.order}",
+        "buildsOn: []",
+        "assumptions: []",
+        "status: written",
+    ]
+    if updated:
+        front.append(f"updated: {updated}")
+    front.append("---")
+    os.makedirs(a.out_dir, exist_ok=True)
+    out = os.path.join(a.out_dir, f"{a.note_id}.md")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("\n".join(front) + "\n\n" + body + "\n")
+    print(f"Wrote {out}")
+    if images:
+        print(f"Copy these images into public/images/notes/{a.note_id}/:")
+        for im in images:
+            print("  ", im)
+
+
+if __name__ == "__main__":
+    main()

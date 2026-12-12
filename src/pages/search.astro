@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" description="Search every note on Ground State.">
+  <div class="wrap s">
+    <h1 class="display">Search</h1>
+    <div id="search"></div>
+    <noscript><p>Search needs JavaScript turned on.</p></noscript>
+  </div>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.PagefindUI) {
+        document.getElementById('search').innerHTML = '<p style="color: var(--muted)">Search is built when the site is published. Run <code>npm run build</code> then <code>npm run preview</code> to try it locally.</p>';
+        return;
+      }
+      const ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false, resetStyles: false });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    });
+  </script>
+</Base>
+<style is:global>
+  .s { padding-top: 48px; padding-bottom: 80px; max-width: 840px; }
+  .s h1 { margin: 0 0 24px; font-weight: 800; font-size: 48px; letter-spacing: -1px; }
+  #search {
+    --pagefind-ui-primary: #ff6b5b;
+    --pagefind-ui-text: #eef2f8;
+    --pagefind-ui-background: #0e1424;
+    --pagefind-ui-border: rgba(238, 242, 248, 0.2);
+    --pagefind-ui-tag: #0e1424;
+    --pagefind-ui-border-radius: 12px;
+    --pagefind-ui-font: 'Inter Variable', system-ui, sans-serif;
+  }
+  #search mark { background: rgba(255, 107, 91, 0.3); color: inherit; }
+</style>

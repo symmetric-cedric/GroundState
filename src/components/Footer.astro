@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+---
+<footer data-pagefind-ignore>
+  <div class="wrap ft">
+    <p>{site.name} · Notes by {site.author.name} · Free to read</p>
+    <p class="links">
+      <a href="/#author">About the author</a>
+      {site.repoUrl && <a href={`${site.repoUrl}/issues`}>Report a mistake</a>}
+      {site.repoUrl && <a href={site.repoUrl}>GitHub</a>}
+    </p>
+  </div>
+</footer>
+<style>
+  footer { border-top: 1px solid rgba(238, 242, 248, 0.08); }
+  .ft { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-block: 32px 48px; font-size: 14px; color: var(--muted); }
+  .ft p { margin: 0; }
+  .links { display: flex; gap: 20px; }
+</style>

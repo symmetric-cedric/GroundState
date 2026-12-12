@@ -1,1 +1,88 @@
-# GroundState
+# Ground State
+
+Deriving chemistry from first principles. A static site built with [Astro](https://astro.build),
+with maths rendered by KaTeX and search by Pagefind. It costs nothing to host on Cloudflare.
+
+## Run it on your computer
+
+You need Node.js 22.23 or newer.
+
+```bash
+npm install        # once
+npm run dev        # live preview at http://localhost:4321, updates as you edit
+npm run build      # build the real site into dist/ (also builds search)
+npm run preview    # look at the built site, search included
+```
+
+## Add a note
+
+Every note is one Markdown file in `src/content/notes/`. The file name is the note's id and its
+address: `rotation.md` becomes `/notes/rotation/`.
+
+```markdown
+---
+title: Rotation
+subtitle: A particle moving on a ring, then on a sphere.
+level: 2            # 1 S₀ linear algebra · 2 S₁ QM · 3 T₁ MO theory · 4 Sₙ phys & inorganic · 5 continuum
+order: 4            # position within its level
+buildsOn:           # ids of the notes it uses (file names without .md)
+  - particle-in-a-box
+  - harmonic-oscillator
+assumptions:        # approximations this note introduces (optional)
+  - "Rigid rotor: the radius <i>r</i> is fixed"
+status: written     # or "planned": shows on the map, but no page yet
+updated: 2023-01-27 # optional
+---
+
+Text in Markdown. Inline maths $E = \hbar\omega$, display maths:
+
+$$
+\hat{H}\psi = E\psi
+$$
+
+> [!result]
+> A highlighted result box. Also [!note], [!assumption] and [!warning].
+```
+
+Everything else is worked out for you: the "Leads to" list, previous and next, the level gauge,
+the map, the home page and search. If a `buildsOn` id has a typo, the build stops and tells you
+which file and which id, so a broken link never goes live.
+
+**Images:** put them in `public/images/notes/<note-id>/` and write
+`![Caption](/images/notes/<note-id>/picture.png)`.
+
+The other notes in `src/content/notes/` are `planned` placeholders taken from the design. Rename,
+delete or rewrite them to match your real curriculum.
+
+## Convert a page from the old Wiki.js site
+
+```bash
+pip install beautifulsoup4
+python3 tools/convert_wikijs.py path/to/Saved-Page.html note-id --level 2 --order 4
+```
+
+It writes `src/content/notes/note-id.md` with the LaTeX recovered from the rendered equations, and
+lists the images to copy across. Then fill in `subtitle`, `buildsOn` and `assumptions`.
+
+## Add a topic ("Spectral lines")
+
+One Markdown file per topic in `src/content/topics/`, with `title`, `teaser`, `drawsOn` (note ids)
+and optionally `draft: true` to hide it from the live site. See `microwave-heating.md`.
+
+## Change site details
+
+`src/data/site.ts`: your name, ORCID, bio, photo, email and GitHub link.
+`src/data/levels.ts`: level names, colours and blurbs.
+
+## Publish on Cloudflare (free)
+
+1. Put this folder in a new GitHub repository.
+2. In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**, and pick the repository.
+3. Framework preset **Astro** (or none), build command `npm run build`, output directory `dist`.
+4. Save and deploy. Every push to GitHub republishes the site.
+
+The Node.js version comes from `.nvmrc`. If a build ever complains about Node, add a build
+variable `NODE_VERSION` = `22.23.4`.
+
+Keep `katex` at the same version `rehype-katex` uses (0.16.x), or boxed equations and roots
+draw wrongly.

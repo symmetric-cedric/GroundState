@@ -1,0 +1,28 @@
+---
+import { getGraph, topicUrl, type Topic } from '../lib/graph';
+import { level } from '../data/levels';
+interface Props { topic: Topic }
+const { topic } = Astro.props;
+const g = await getGraph();
+const uses = topic.data.drawsOn.map((id) => g.byId.get(id)!).filter(Boolean);
+const lvls = [...new Set(uses.map((n) => n.data.level))].sort();
+---
+<a class="tcard" href={topicUrl(topic.id)}>
+  <h3 class="display">{topic.data.title}</h3>
+  <p class="teaser">{topic.data.teaser}</p>
+  {uses.length > 0 && (
+    <p class="uses">
+      <span class="bars" aria-hidden="true">{lvls.map((n) => <span style={`background: ${level(n).color}`} />)}</span>
+      Draws on · {uses.map((n) => n.data.title).join(' · ')}
+    </p>
+  )}
+</a>
+<style>
+  .tcard { display: block; padding: 24px; border-radius: 16px; background: var(--surface); border: 1px solid rgba(238, 242, 248, 0.12); color: var(--text); }
+  .tcard:hover { color: var(--text); border-color: rgba(238, 242, 248, 0.4); }
+  h3 { margin: 0 0 8px; font-size: 22px; font-weight: 700; }
+  .teaser { margin: 0 0 18px; font-size: 15px; line-height: 1.55; color: var(--text-2); }
+  .uses { margin: 0; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--muted); }
+  .bars { display: inline-flex; gap: 4px; margin-right: 8px; vertical-align: middle; }
+  .bars span { width: 4px; height: 16px; border-radius: 2px; }
+</style>

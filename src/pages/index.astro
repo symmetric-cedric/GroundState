@@ -1,0 +1,159 @@
+---
+import Base from '../layouts/Base.astro';
+import Electron from '../components/Electron.astro';
+import TopicCard from '../components/TopicCard.astro';
+import { LEVELS, VIOLET } from '../data/levels';
+import { site } from '../data/site';
+import { getGraph, noteUrl, isWritten, pad } from '../lib/graph';
+
+const g = await getGraph();
+const firstNote = g.notes.find(isWritten);
+const pads: Record<number, number> = { 5: 22, 4: 26, 3: 32, 2: 40, 1: 52 };
+// A level is drawn as a numbered chain when each note builds on the one before it.
+const isChain = (n: number) => {
+  const ns = g.inLevel(n);
+  return ns.length > 1 && ns.every((x, i) => i === 0 || x.data.buildsOn.includes(ns[i - 1].id));
+};
+const levelsTopDown = [...LEVELS].reverse();
+const initials = site.author.name.split(' ').map((w) => w[0]).join('');
+---
+<Base>
+  <section class="hero wrap">
+    <h1 class="sr-only">{site.name}: {site.tagline.toLowerCase()}</h1>
+    <p class="eyebrow hero-eyebrow">{site.tagline}</p>
+    <p class="hero-lead">{site.description}</p>
+    <div class="ctas">
+      {firstNote && <a class="btn btn-primary" href={noteUrl(firstNote.id)}>{firstNote.data.level === 1 ? 'Start at the ground state' : `Start reading: ${firstNote.data.title}`}</a>}
+      <a class="btn btn-ghost" href="/map/">See the map</a>
+    </div>
+  </section>
+
+  <section id="levels" class="wrap levels" aria-labelledby="levels-h">
+    <h2 id="levels-h" class="display h2">The levels</h2>
+    <p class="sub">Higher levels build on everything beneath them, so read from the bottom up. Each step is an excitation, and the electron gets more excited the higher you climb.</p>
+
+    {levelsTopDown.map((lv) => {
+      const notes = g.inLevel(lv.n);
+      const chain = isChain(lv.n);
+      const p = pads[lv.n];
+      return (
+        <>
+          <div class={`level ${lv.n === 5 ? 'continuum' : ''}`} style={`--c: ${lv.color}; --p: ${p}px`}>
+            <div class="lv-left">
+              <Electron n={lv.n} size={64} />
+              <span class="sym">{lv.symbol}</span>
+            </div>
+            <div class="lv-body">
+              <p class="eyebrow" style="color: var(--c)">{lv.state}</p>
+              <h3 class="display">{lv.subject}</h3>
+              <p class="blurb">{lv.blurb}</p>
+              <div class="chips">
+                {notes.length === 0 && <span class="chip planned">Notes coming soon</span>}
+                {notes.map((n, i) => (
+                  <>
+                    {chain && i > 0 && <span class="arr" aria-hidden="true">→</span>}
+                    {isWritten(n) ? (
+                      <a class="chip" href={noteUrl(n.id)}>{chain && <span class="num" style="color: var(--c)">{pad(n.data.order)}</span>}{n.data.title}</a>
+                    ) : (
+                      <span class="chip planned" title="Not written yet">{chain && <span class="num" style="color: var(--c)">{pad(n.data.order)}</span>}{n.data.title}</span>
+                    )}
+                  </>
+                ))}
+              </div>
+              {lv.n === 1 && firstNote?.data.level === 1 && (
+                <a class="btn btn-primary start" href={noteUrl(firstNote.id)}>Start here: the first note</a>
+              )}
+            </div>
+          </div>
+          {lv.n === 5 && <p class="ion" style={`color: ${VIOLET}`}>E = 0 · ionisation limit</p>}
+        </>
+      );
+    })}
+  </section>
+
+  <section id="spectral" class="spectral" aria-labelledby="spectral-h">
+    <div class="wrap">
+      <div class="strip" aria-hidden="true">
+        {[8, 14, 21, 23, 33, 38, 41, 52, 57, 61, 66, 72, 75, 81, 86, 90, 94, 97].map((x, i) => (
+          <span style={`left: ${x}%; width: ${[2, 3, 2, 4][i % 4]}px; background: ${['#FF6B5B', '#FFA64D', '#F2DE5C', '#6EE6A0', '#6CB8FF', '#B497FF'][(i * 5) % 6]}; opacity: ${[1, 0.6, 0.8][i % 3]}`} />
+        ))}
+      </div>
+      <div class="sp-head">
+        <div>
+          <h2 id="spectral-h" class="display h2">Spectral lines</h2>
+          <p class="sub">Topic reads outside the derivation chain: things you can observe, explained by the levels beneath them.</p>
+        </div>
+        {g.topics.length > 0 && <a href="/topics/" class="more">All topics →</a>}
+      </div>
+      {g.topics.length > 0 ? (
+        <div class="cards">{g.topics.slice(0, 3).map((t) => <TopicCard topic={t} />)}</div>
+      ) : (
+        <p class="empty">The first topics are on their way.</p>
+      )}
+    </div>
+  </section>
+
+  <section id="author" class="author" aria-labelledby="author-h">
+    <div class="wrap author-in">
+      {site.author.photo ? (
+        <img class="avatar" src={site.author.photo} alt={site.author.name} width="160" height="160" />
+      ) : (
+        <div class="avatar initials" aria-hidden="true">{initials}</div>
+      )}
+      <div class="author-body">
+        <p class="eyebrow">About the author</p>
+        <h2 id="author-h" class="display">{site.author.name}</h2>
+        {site.author.bio && <p class="bio">{site.author.bio}</p>}
+        <div class="author-links">
+          <a class="orcid" href={`https://orcid.org/${site.author.orcid}`}>
+            <svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="ORCID iD"><circle cx="12" cy="12" r="12" fill="#A6CE39" /><text x="12" y="16.5" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="700" font-size="11">iD</text></svg>
+            <span>https://orcid.org/{site.author.orcid}</span>
+          </a>
+          {site.author.email && <a class="btn btn-ghost" href={`mailto:${site.author.email}`}>Get in touch</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: 96px; padding-bottom: 88px; }
+  .hero-eyebrow { font-size: 13px; letter-spacing: 2px; margin-bottom: 18px; }
+  .hero-lead { margin: 0; font-size: 20px; line-height: 1.55; color: var(--text-2); max-width: 600px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+
+  .h2 { margin: 0; font-weight: 700; font-size: 40px; letter-spacing: -0.8px; }
+  .sub { margin: 10px 0 28px; font-size: 17px; color: var(--text-2); max-width: 640px; }
+  .levels { padding-top: 24px; padding-bottom: 80px; }
+  .level { display: flex; flex-wrap: wrap; align-items: flex-end; border-bottom: 3px solid var(--c); }
+  .level.continuum { border-bottom: 2px dashed var(--violet); }
+  .lv-left { flex: 0 0 200px; padding: var(--p) 0 14px; display: flex; align-items: flex-end; gap: 12px; }
+  .sym { font-family: var(--mono); font-size: 22px; font-weight: 500; color: var(--c); padding-bottom: 6px; white-space: nowrap; }
+  .lv-body { flex: 999 1 480px; min-width: 0; padding: var(--p) 0 max(calc(var(--p) - 6px), 18px) 24px; }
+  .lv-body h3 { margin: 4px 0 0; font-size: 28px; font-weight: 700; }
+  .blurb { margin: 6px 0 16px; font-size: 16px; color: var(--text-2); }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .start { margin-top: 22px; --accent: var(--c); }
+  .ion { margin: 6px 0 0; text-align: right; font-family: var(--mono); font-size: 12px; }
+  @media (max-width: 720px) { .lv-left { flex-basis: 100%; padding-bottom: 0; } .lv-body { padding-left: 0; } }
+
+  .spectral { border-top: 1px solid rgba(238, 242, 248, 0.08); padding: 72px 0 80px; }
+  .strip { position: relative; height: 44px; border-radius: 10px; background: #03050b; overflow: hidden; margin-bottom: 28px; }
+  .strip span { position: absolute; top: 0; bottom: 0; }
+  .sp-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+  .more { font-weight: 600; font-size: 15px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .empty { margin: 0; color: var(--muted); }
+
+  .author { border-top: 1px solid rgba(238, 242, 248, 0.08); }
+  .author-in { padding-block: 72px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .avatar { flex: none; width: 160px; height: 160px; border-radius: 50%; border: 3px solid var(--l1); object-fit: cover; }
+  .initials { display: flex; align-items: center; justify-content: center; background: var(--surface); font-family: var(--display); font-weight: 800; font-size: 48px; color: var(--l1); }
+  .author-body { flex: 999 1 480px; min-width: 0; }
+  .author-body h2 { margin: 8px 0 0; font-weight: 800; font-size: 40px; letter-spacing: -0.8px; }
+  .bio { margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: var(--text-2); max-width: 640px; }
+  .author-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .orcid { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border-radius: 12px; background: var(--surface); border: 1px solid rgba(238, 242, 248, 0.2); color: var(--text); font-size: 15px; }
+  .orcid span { font-family: var(--mono); }
+  .orcid:hover { color: var(--text); border-color: #a6ce39; }
+</style>

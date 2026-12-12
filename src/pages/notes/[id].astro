@@ -1,0 +1,163 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Electron from '../../components/Electron.astro';
+import { LEVELS, level, VIOLET } from '../../data/levels';
+import { site } from '../../data/site';
+import { getGraph, noteUrl, topicUrl, isWritten, pad, type Note } from '../../lib/graph';
+
+export async function getStaticPaths() {
+  const g = await getGraph();
+  return g.notes.filter(isWritten).map((note) => ({ params: { id: note.id }, props: { id: note.id } }));
+}
+
+const g = await getGraph();
+const note = g.byId.get(Astro.props.id)!;
+const { Content, headings } = await render(note);
+const d = note.data;
+const lv = level(d.level);
+const total = g.inLevel(d.level).length;
+const buildsOn = d.buildsOn.map((id) => g.byId.get(id)!);
+const leadsTo = g.leadsTo.get(note.id) ?? [];
+const topics = g.usedBy.get(note.id) ?? [];
+const prev = g.prev(note.id);
+const next = g.next(note.id);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const railY: Record<number, number> = { 1: 250, 2: 160, 3: 100, 4: 62, 5: 40 };
+const fmt = (dt?: Date) => dt?.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const tag = (n: Note) => `${level(n.data.level).symbol} · ${pad(n.data.order)}`;
+---
+<Base title={d.title} description={d.subtitle} active="levels" accent={lv.color}>
+  <div class="page">
+    <aside class="rail" aria-label="This note's level" data-pagefind-ignore>
+      <p class="eyebrow">Your level</p>
+      <div class="gauge">
+        <svg width="150" height="262" viewBox="0 0 150 262" aria-hidden="true">
+          {LEVELS.map((l) => (
+            <>
+              <line x1="0" y1={railY[l.n]} x2="92" y2={railY[l.n]} stroke={l.n === 5 ? VIOLET : l.color}
+                stroke-width={l.n === d.level ? 4 : 2.5} stroke-linecap="round" opacity={l.n <= d.level ? 1 : 0.5}
+                stroke-dasharray={l.n === 5 ? '4 4' : undefined} />
+              <text x="102" y={railY[l.n] + 4} fill={l.n === d.level ? l.color : 'var(--muted)'} font-family="JetBrains Mono, monospace" font-size="11">{l.n === 5 ? 'E>0' : l.symbol}</text>
+            </>
+          ))}
+        </svg>
+        <div class="rail-e" style={`top: ${railY[d.level]}px`}><Electron n={d.level} size={54} /></div>
+      </div>
+      <p class="rail-cap"><span style={`color: ${lv.color}`}>{lv.symbol} · {lv.state.toLowerCase()}</span><br />{lv.subject}, note {d.order} of {total}</p>
+    </aside>
+
+    <article class="article">
+      <p class="crumb" data-pagefind-ignore><a href="/#levels">The levels</a> / {lv.symbol} · {lv.subject} / {pad(d.order)}</p>
+      <h1 class="display title">{d.title}</h1>
+      {d.subtitle && <p class="subtitle">{d.subtitle}</p>}
+      <p class="meta" data-pagefind-ignore>{lv.symbol} · {lv.state}{d.updated && ` · Last edited ${fmt(d.updated)}`}</p>
+
+      {(buildsOn.length > 0 || d.assumptions.length > 0) && (
+        <div class="panels" data-pagefind-ignore>
+          {buildsOn.length > 0 && (
+            <div class="panel builds">
+              <p class="eyebrow" style="color: var(--accent)">↓ Builds on</p>
+              <div class="chips">
+                {buildsOn.map((n) => isWritten(n)
+                  ? <a class="chip" href={noteUrl(n.id)}>{n.data.title}</a>
+                  : <span class="chip planned" title="Not written yet">{n.data.title}</span>)}
+              </div>
+            </div>
+          )}
+          {d.assumptions.length > 0 && (
+            <div class="panel assume">
+              <p class="eyebrow" style={`color: ${VIOLET}`}>Assumptions introduced</p>
+              <ul>{d.assumptions.map((a) => <li set:html={a} />)}</ul>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div class="prose"><Content /></div>
+
+      <section class="after" aria-labelledby="leads" data-pagefind-ignore>
+        {(leadsTo.length > 0 || topics.length > 0) && (
+          <>
+            <p id="leads" class="eyebrow" style="color: var(--accent)">↑ Leads to</p>
+            <div class="leads">
+              {leadsTo.map((n) => isWritten(n) ? (
+                <a class="lcard" href={noteUrl(n.id)}><span class="ltag">{tag(n)}</span><span class="lt">{n.data.title}</span></a>
+              ) : (
+                <div class="lcard planned"><span class="ltag">{tag(n)} · not written yet</span><span class="lt">{n.data.title}</span></div>
+              ))}
+              {topics.map((t) => (
+                <a class="lcard" href={topicUrl(t.id)}><span class="ltag">Spectral line</span><span class="lt">{t.data.title}</span></a>
+              ))}
+            </div>
+          </>
+        )}
+        <nav class="pn" aria-label="Previous and next">
+          {prev ? (isWritten(prev)
+            ? <a class="btn btn-ghost" href={noteUrl(prev.id)}>↓ {pad(prev.data.order)} · {prev.data.title}</a>
+            : <span class="btn btn-ghost off">↓ {prev.data.title} (not written yet)</span>) : <span />}
+          {next && (isWritten(next)
+            ? <a class="btn btn-primary" href={noteUrl(next.id)}>Next · {next.data.title} ↑</a>
+            : <span class="btn btn-ghost off">Next · {next.data.title} (not written yet)</span>)}
+        </nav>
+      </section>
+    </article>
+
+    <aside class="toc" aria-label="On this page" data-pagefind-ignore>
+      {toc.length > 0 && (
+        <>
+          <p class="eyebrow">On this page</p>
+          <ul>
+            {toc.map((h) => <li class={`d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          </ul>
+        </>
+      )}
+      {site.repoUrl && <p class="fix">Spotted a mistake? <a href={`${site.repoUrl}/issues/new?title=${encodeURIComponent('Mistake in ' + d.title)}`}>Tell me</a></p>}
+    </aside>
+  </div>
+  <script is:inline define:vars={{ id: note.id }}>
+    try { localStorage.setItem('gs:last', id); } catch (e) {}
+  </script>
+</Base>
+
+<style>
+  .page { max-width: 1320px; margin: 0 auto; padding: 48px 40px 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .rail { flex: 0 0 150px; position: sticky; top: 24px; }
+  .gauge { position: relative; width: 150px; height: 262px; margin-top: 12px; }
+  .rail-e { position: absolute; left: 46px; transform: translate(-50%, -100%); }
+  .rail-cap { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  .article { flex: 999 1 600px; min-width: 0; max-width: 760px; }
+  .crumb { margin: 0 0 14px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .title { margin: 0; font-weight: 800; font-size: clamp(40px, 6vw, 60px); line-height: 1.05; letter-spacing: -1.5px; }
+  .subtitle { margin: 14px 0 0; font-size: 20px; line-height: 1.5; color: var(--text-2); }
+  .meta { margin: 14px 0 0; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .panels { margin: 32px 0 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .panel { padding: 20px; border-radius: 14px; }
+  .panel .eyebrow { margin-bottom: 12px; }
+  .builds { background: color-mix(in srgb, var(--accent) 7%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+  .assume { background: rgba(180, 151, 255, 0.07); border: 1px solid rgba(180, 151, 255, 0.35); }
+  .assume ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.6; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .after { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+  .after .eyebrow { margin-bottom: 12px; }
+  .leads { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .lcard { display: block; padding: 18px; border-radius: 14px; background: rgba(238, 242, 248, 0.04); border: 1px solid rgba(238, 242, 248, 0.14); color: var(--text); }
+  a.lcard:hover { color: var(--text); border-color: var(--accent); }
+  .lcard.planned { border-style: dashed; color: var(--muted); background: transparent; }
+  .ltag { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; }
+  .lt { font-weight: 600; font-size: 16px; }
+  .pn { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  .off { color: var(--muted); border-style: dashed; cursor: default; }
+  .toc { flex: 0 0 220px; position: sticky; top: 24px; }
+  .toc ul { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; gap: 8px; }
+  .toc .d2 a { color: var(--text); font-weight: 600; }
+  .toc .d3 { padding-left: 14px; border-left: 2px solid rgba(238, 242, 248, 0.12); }
+  .toc .d3 a { color: var(--muted); }
+  .toc a:hover { color: var(--accent) !important; }
+  .fix { margin: 28px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  @media (max-width: 1100px) { .toc { display: none; } }
+  @media (max-width: 860px) {
+    .page { padding: 32px 20px 64px; gap: 24px; }
+    .rail { position: static; flex-basis: 100%; display: none; }
+  }
+</style>
