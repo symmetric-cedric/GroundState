@@ -137,6 +137,14 @@ const tag = vTag;
   </div>
   <script is:inline define:vars={{ id: note.id }}>
     try { localStorage.setItem('gs:last', id); } catch (e) {}
+    // If a link points inside a collapsed derivation, open it so the reader lands on the right spot.
+    const openTarget = () => {
+      const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      for (let el = t; el; el = el.parentElement) if (el.tagName === 'DETAILS') el.open = true;
+      if (t) t.scrollIntoView();
+    };
+    window.addEventListener('hashchange', openTarget);
+    document.addEventListener('DOMContentLoaded', openTarget);
   </script>
 </Base>
 

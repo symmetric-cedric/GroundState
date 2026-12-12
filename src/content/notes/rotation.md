@@ -27,7 +27,7 @@ Studying rotation in the microscopic world has a lot of important implication
 
 Let us consider a particle constrained to move in a circular path with a fixed radius
 
-![quantum_rotation_1.png](/images/notes/rotation/quantum_rotation_1.png)
+![quantum_rotation_1.png|300](/images/notes/rotation/quantum_rotation_1.png)
 
 - By convention, the particle is rotating in the xy-plane
 - The situation is similar to that of a particle in a box. The particle is free to move around the ring at the fixed radius ( r ) since the potential energy is 0 along the path, but it cannot escape the ring as the potential energy outside is infinite
@@ -197,14 +197,14 @@ The wavefunction shows that the particle will have a standing wave-like behavior
 
 - The linear representation will be as such
 
-![quantum_rotation_2.png](/images/notes/rotation/quantum_rotation_2.png)
+![quantum_rotation_2.png|420](/images/notes/rotation/quantum_rotation_2.png)
 
 - The cyclic representation will be as such
   
-  ![quantum_rotation_3.png](/images/notes/rotation/quantum_rotation_3.png)
+  ![quantum_rotation_3.png|420](/images/notes/rotation/quantum_rotation_3.png)
 - If we are only concern with the relative sign of the wavefunction, we can represent it as such
   
-  ![quantum_rotation_4.png](/images/notes/rotation/quantum_rotation_4.png)
+  ![quantum_rotation_4.png|420](/images/notes/rotation/quantum_rotation_4.png)
 
 ### Energy of The Particle
 
@@ -306,7 +306,7 @@ There are some new implication now that we related angular momentum and m_
 
 Let us consider a particle constrained to move anywhere on the surface of a sphere with a fixed radius
 
-![quantum_rotation_5.png](/images/notes/rotation/quantum_rotation_5.png)
+![quantum_rotation_5.png|330](/images/notes/rotation/quantum_rotation_5.png)
 
 - The sphere can be thought of as a three-dimensional stacking of rings
 - The situation is similar to that of a particle in a box. The particle is free to move on the surface of the sphere since the potential energy is 0 along the path, but it cannot escape the sphere as the potential energy outside is infinite
@@ -634,7 +634,7 @@ The spherical harmonics shows that the particle will have a standing wave-like b
 
 - If we only focus on the relative position of the nodes, we will notice that the number of nodes of the wavefunction increases with the value of $ℓ$
   
-  ![quantum_rotation_6.png](/images/notes/rotation/quantum_rotation_6.png)
+  ![quantum_rotation_6.png|470](/images/notes/rotation/quantum_rotation_6.png)
 - Wavefunctions with the same absolute value of $m_ℓ$ yields wavefunction of the same shape, but they are different because they are "pointing" in different directions
 
 Although the spherical harmonics seem to have wildly different shapes, it is important to bear in mind that they are really nothing but spherical wavefunctions

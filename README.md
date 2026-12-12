@@ -54,7 +54,23 @@ the map, the home page and search. If a `buildsOn` id has a typo, the build stop
 which file and which id, so a broken link never goes live.
 
 **Images:** put them in `public/images/notes/<note-id>/` and write
-`![Caption](/images/notes/<note-id>/picture.png)`.
+`![Caption](/images/notes/<note-id>/picture.png)`. To set the size, end the caption with `|` and a
+width: `![Caption|300](...)` for 300 pixels, or `![Caption|60%](...)` for 60% of the text column.
+GIFs work the same way.
+
+**Collapsed derivations:** wrap any part of a note like this (keep the empty lines):
+
+```markdown
+<details>
+<summary>Solving the characteristic equation</summary>
+
+Markdown and $$maths$$ as usual…
+
+</details>
+```
+
+It becomes a "Derivation" card with a Show button. Clicking it slides the derivation open, and the electron in the card's
+icon jumps up a level. Cards can sit inside each other.
 
 The other notes in `src/content/notes/` are `planned` placeholders taken from the design. Rename,
 delete or rewrite them to match your real curriculum.

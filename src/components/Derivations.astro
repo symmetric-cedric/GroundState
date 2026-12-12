@@ -1,0 +1,48 @@
+<script>
+  // Animates derivation cards open and closed. Without JavaScript they still work as plain <details>.
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function setup(card: HTMLDetailsElement) {
+    const summary = card.querySelector(':scope > summary') as HTMLElement | null;
+    const body = card.querySelector(':scope > .dv-body') as HTMLElement | null;
+    if (!summary || !body) return;
+    let anim: Animation | null = null;
+    const mark = (open: boolean) => card.toggleAttribute('data-open', open);
+    mark(card.open);
+    card.addEventListener('toggle', () => { if (!anim) mark(card.open); });
+
+    summary.addEventListener('click', (e) => {
+      if (reduce.matches) return; // let the browser open it instantly
+      e.preventDefault();
+      anim?.cancel();
+      const opening = !card.hasAttribute('data-open');
+      mark(opening);
+      if (opening) {
+        card.open = true;
+        card.classList.add('flash');
+        setTimeout(() => card.classList.remove('flash'), 450);
+        const h = body.scrollHeight;
+        anim = body.animate(
+          [{ height: '0px', opacity: 0, transform: 'translateY(-10px)' }, { height: `${h}px`, opacity: 1, transform: 'none' }],
+          { duration: Math.min(650, 280 + h / 4), easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+        );
+      } else {
+        const h = body.offsetHeight;
+        anim = body.animate(
+          [{ height: `${h}px`, opacity: 1 }, { height: '0px', opacity: 0 }],
+          { duration: Math.min(450, 220 + h / 6), easing: 'cubic-bezier(0.4, 0, 0.6, 1)' },
+        );
+      }
+      const a = anim;
+      a.onfinish = () => { if (!opening) card.open = false; anim = null; };
+      a.oncancel = () => { anim = null; };
+    });
+  }
+
+  document.querySelectorAll<HTMLDetailsElement>('details.derivation').forEach(setup);
+
+  // Print every derivation in full.
+  window.addEventListener('beforeprint', () => {
+    document.querySelectorAll<HTMLDetailsElement>('details.derivation').forEach((d) => { d.open = true; d.setAttribute('data-open', ''); });
+  });
+</script>

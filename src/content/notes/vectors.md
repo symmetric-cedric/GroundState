@@ -15,15 +15,7 @@ updated: 2024-10-16
 
 A vector can be represented by an arrow that is pointing from the origin
 
-![vector_1.png|50%](/images/notes/vectors/vector_1.png)
-
-<details>
-<summary>Solving the characteristic equation</summary>
-
-The hidden derivation, written in Markdown and $$maths$$ as usual.
-
-</details>
-
+![vector_1.png|300](/images/notes/vectors/vector_1.png)
 
 An arrow vector has two properties
 
@@ -61,7 +53,7 @@ Geometrically, we can use the head-to-tail method to determine the vector sum
 
 - To add two arbitrary vectors, place the tail of one vector at the head of the other and draw an arrow from the tail of the first vector to the head of the last.
   
-  ![vector_2.gif](/images/notes/vectors/vector_2.gif)
+  ![vector_2.gif|300](/images/notes/vectors/vector_2.gif)
 
 One way to conceptualize vector addition like this is to view each vector as representing the length and direction of a step that needs to be taken.
 
@@ -69,7 +61,7 @@ One way to conceptualize vector addition like this is to view each vector as rep
 
 It is not hard to show that which vector's tail is touching which vector's head is irrelevant
 
-![vector_3.gif](/images/notes/vectors/vector_3.gif)
+![vector_3.gif|300](/images/notes/vectors/vector_3.gif)
 
 - In other words, vector addition is commutative
 
@@ -83,13 +75,13 @@ $$
 
 To find the scaled vector, multiply its original length by the scaling factor to produce a new vector with the same orientation but a different length.
 
-![vector_4.gif](/images/notes/vectors/vector_4.gif)
+![vector_4.gif|300](/images/notes/vectors/vector_4.gif)
 
 - Multiplying a vector by a number scales the vector, so these numbers are called scalars.
 
 There are two aspects to scalar multiplication
 
-![vector_5.gif](/images/notes/vectors/vector_5.gif)
+![vector_5.gif|300](/images/notes/vectors/vector_5.gif)
 
 - The sign of the scalar determines the direction of the new vector: positive scalars keep the direction unchanged, while negative scalars reverse it
 
@@ -102,14 +94,14 @@ We can reach every point on this line through scalar multiplication alone, but a
 
 Suppose we have a set of known vectors and want to express an arbitrary vector in terms of these vectors.
 
-![vector_6.png](/images/notes/vectors/vector_6.png)
+![vector_6.png|450](/images/notes/vectors/vector_6.png)
 
 - Vector addition and scalar multiplication allow us to express vectors in terms of others, but neither operation alone is usually sufficient to fully represent an arbitrary vector
   
-  ![vector_7.gif](/images/notes/vectors/vector_7.gif)
+  ![vector_7.gif|450](/images/notes/vectors/vector_7.gif)
 - However, by combining both operations—adding vectors and multiplying them by scalars—we gain the flexibility needed to express the arbitrary vector in terms of the given set.
 
-![vector_8.gif](/images/notes/vectors/vector_8.gif)
+![vector_8.gif|300](/images/notes/vectors/vector_8.gif)
 
 Formally, a linear combination creates new vectors by simultaneously applying vector addition and scalar multiplication:
 
@@ -156,7 +148,7 @@ With the introduction of basis vectors, performing vector operations becomes mor
 
 Previously, we defined vector addition geometrically using the tip-to-tail method. We can now observe that the result is consistent when each vector is expressed as a linear combination of basis vectors.
 
-![vector_9.gif](/images/notes/vectors/vector_9.gif)
+![vector_9.gif|450](/images/notes/vectors/vector_9.gif)
 
 Mathematically, this means vector addition can be simplified to adding the corresponding components of the vectors together
 
@@ -180,7 +172,7 @@ $$
 
 Previously, we defined scalar multiplication as changing a vector's length while maintaining its orientation. When using a linear combination of basis vectors, all basis vectors are scaled equally to preserve this orientation.
 
-![vector_10.gif](/images/notes/vectors/vector_10.gif)
+![vector_10.gif|300](/images/notes/vectors/vector_10.gif)
 
 Mathematically, this means scalar multiplication can be simplified to multiplying each of the component by the scalar
 
@@ -230,32 +222,32 @@ To understand how we can apply the dot product in the general cases, we start by
 
 - When the two vectors are scalar multiples of each other and are pointing in the same direction
   
-  ![geometric_vectors_19.png](/images/notes/vectors/geometric_vectors_19.png)
+  ![geometric_vectors_19.png|340](/images/notes/vectors/geometric_vectors_19.png)
 - When the two vectors are scalar multiples of each other and are pointing in the opposite direction
   
-  ![geometric_vectors_20.png](/images/notes/vectors/geometric_vectors_20.png)
+  ![geometric_vectors_20.png|340](/images/notes/vectors/geometric_vectors_20.png)
 - When the two vectors are perpendicular to each other
   
-  ![geometric_vectors_21.png](/images/notes/vectors/geometric_vectors_21.png)
+  ![geometric_vectors_21.png|340](/images/notes/vectors/geometric_vectors_21.png)
 
 Having established the three special cases, we can find the dot product of any two vectors by simply relating them back to those three cases
 
 - Most of the time, vectors are not completely aligned or perpendicular to each other
   
-  ![geometric_vectors_22.png](/images/notes/vectors/geometric_vectors_22.png)
+  ![geometric_vectors_22.png|340](/images/notes/vectors/geometric_vectors_22.png)
 - In these situations, we can split one of the vector into a sum of two vectors, where one of the vector is aligned with the vector we are dotting, and the other vector is perpendicular to the vector we are dotting with
   
-  ![geometric_vectors_23.png](/images/notes/vectors/geometric_vectors_23.png)
+  ![geometric_vectors_23.png|440](/images/notes/vectors/geometric_vectors_23.png)
 - We then distribute the dot product
 
-![geometric_vectors_24.png](/images/notes/vectors/geometric_vectors_24.png)
+![geometric_vectors_24.png|340](/images/notes/vectors/geometric_vectors_24.png)
 
 - This simplifies the situation into the two of the three special cases
   
-  ![geometric_vectors_25.png](/images/notes/vectors/geometric_vectors_25.png)
+  ![geometric_vectors_25.png|420](/images/notes/vectors/geometric_vectors_25.png)
 - Since the dot product between the pairs of perpendicular vectors is zero, the overall dot product is just given by the dot product of the pairs of parallel vectors
   
-  ![geometric_vectors_26.png](/images/notes/vectors/geometric_vectors_26.png)
+  ![geometric_vectors_26.png|420](/images/notes/vectors/geometric_vectors_26.png)
 - This means that the dot product can be found by multiplying the length of one vector by the length of the projection of the other vector on itself
 
 One interesting property arises when we compute the dot product of the same vector
@@ -299,11 +291,16 @@ $$
 
 - Distributing the dot product will give us
 
+<details>
+<summary>All n² terms of the expansion</summary>
+
 $$
 \scriptsize u_{1}w_{1}(\overrightarrow{\scriptsize\text{ basis 1 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 1 }})+u_{1}w_{2}(\overrightarrow{\scriptsize\text{ basis 1 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 2 }})+u_{1}w_{3}(\overrightarrow{\scriptsize\text{ basis 1 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 3 }})+\cdots+u_{1}w_{n}(\overrightarrow{\scriptsize\text{ basis 1 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis n }})
 \\ + \\ \scriptsize u_{2}w_{1}(\overrightarrow{\scriptsize\text{ basis 2 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 1 }})+u_{2}w_{2}(\overrightarrow{\scriptsize\text{ basis 2 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 2 }})+u_{2}w_{3}(\overrightarrow{\scriptsize\text{ basis 2 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 3 }})+\cdots+u_{2}w_{n}(\overrightarrow{\scriptsize\text{ basis 2 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis n }}) \\ + \\ \scriptsize u_{3}w_{1}(\overrightarrow{\scriptsize\text{ basis 3 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 1 }})+u_{3}w_{2}(\overrightarrow{\scriptsize\text{ basis 3 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 2 }})+u_{3}w_{3}(\overrightarrow{\scriptsize\text{ basis 3 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 3 }})+\cdots+u_{3}w_{n}(\overrightarrow{\scriptsize\text{ basis 3 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis n }}) \\ + \\ : \\ + \\
 \scriptsize u_{n}w_{1}(\overrightarrow{\scriptsize\text{ basis n }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 1 }})+u_{n}w_{2}(\overrightarrow{\scriptsize\text{ basis n }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 2 }})+u_{n}w_{3}(\overrightarrow{\scriptsize\text{ basis n }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 3 }})+\cdots+u_{n}w_{n}(\overrightarrow{\scriptsize\text{ basis n }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis n }})
 $$
+
+</details>
 
 - Our expansion complicated the situation from determining the dot product of two vectors to determining the dot product between the n basis vectors
 
@@ -312,10 +309,10 @@ The issue with our initial attempt is that we tried to express the dot product i
 - We can improve the expansion if we choose a basis where the dot products between the basis vectors can be known without doing any calculation
 - Any two basis vectors in this chosen basis set must fall into one of the three special cases of dot product
   
-  ![geometric_vectors_27.png](/images/notes/vectors/geometric_vectors_27.png)
+  ![geometric_vectors_27.png|420](/images/notes/vectors/geometric_vectors_27.png)
 - By definition, a basis set must be linearly independent, so no two basis vectors can be pointing in the same or opposite direction
   
-  ![geometric_vectors_28.png](/images/notes/vectors/geometric_vectors_28.png)
+  ![geometric_vectors_28.png|420](/images/notes/vectors/geometric_vectors_28.png)
 - This leaves us with choosing a basis set where all the basis vectors are perpendicular to each other
 
 A basis set where all the vectors are perpendicular to each other is called an orthogonal basis

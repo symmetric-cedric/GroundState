@@ -21,6 +21,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -108,3 +109,55 @@ a.chip:hover { color: var(--text); border-color: var(--text); }
 .callout-assumption .callout-label, .callout-warning .callout-label { color: var(--violet); }
 .callout-note { border-color: var(--line); background: var(--surface); }
 .callout-note .callout-label { color: var(--muted); }
+
+/* ---------- Derivation cards (written as <details><summary>…</summary> … </details>) ---------- */
+.derivation {
+  --dv: var(--accent);
+  margin: 28px 0; border-radius: 16px; background: color-mix(in srgb, var(--dv) 5%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--dv) 28%, transparent);
+  transition: border-color 0.25s, box-shadow 0.5s;
+}
+.derivation:hover { border-color: color-mix(in srgb, var(--dv) 55%, transparent); }
+.derivation > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 16px 18px;
+  border-radius: 16px; user-select: none;
+}
+.derivation > summary::-webkit-details-marker { display: none; }
+.derivation > summary:focus-visible { outline: 2px solid var(--dv); outline-offset: 2px; }
+
+/* the little energy diagram: the dot is excited to the upper line when the card opens */
+.dv-icon { position: relative; flex: none; width: 34px; height: 34px; border-radius: 10px; background: color-mix(in srgb, var(--dv) 12%, transparent); }
+.dv-l1, .dv-l2 { position: absolute; left: 7px; right: 7px; height: 2px; border-radius: 2px; background: var(--dv); }
+.dv-l2 { top: 10px; opacity: 0.45; }
+.dv-l1 { bottom: 9px; }
+.dv-dot {
+  position: absolute; left: 50%; top: 18px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%;
+  background: var(--dv); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dv) 25%, transparent);
+  transition: transform 0.5s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+.derivation > summary:hover .dv-dot { transform: translateY(-2px); }
+.derivation[data-open] .dv-dot { transform: translateY(-10px); }
+.derivation[data-open] .dv-l2 { opacity: 1; }
+
+.dv-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dv-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dv); }
+.dv-title { font-weight: 600; font-size: 16px; line-height: 1.35; color: var(--text); }
+.dv-meta { flex: none; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.dv-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--dv); color: var(--dv); font-family: var(--mono); font-size: 12px; font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.derivation > summary:hover .dv-btn { background: var(--dv); color: var(--dark); }
+.dv-chev { display: inline-block; transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.derivation[data-open] .dv-chev { transform: rotate(180deg); }
+.dv-hide, .derivation[data-open] .dv-show { display: none; }
+.derivation[data-open] .dv-hide { display: inline; }
+
+.dv-body { overflow: hidden; }
+.dv-inner { padding: 4px 22px 22px; border-top: 1px dashed color-mix(in srgb, var(--dv) 35%, transparent); margin: 0 18px; padding-left: 4px; padding-right: 4px; }
+.dv-inner > :first-child { margin-top: 18px; }
+.dv-inner > :last-child { margin-bottom: 0; }
+.dv-inner .katex-display { background: var(--bg); }
+.derivation.flash { box-shadow: 0 0 0 6px color-mix(in srgb, var(--dv) 16%, transparent); }
+@media (max-width: 600px) { .dv-meta { display: none; } .derivation > summary { gap: 12px; padding: 14px; } }

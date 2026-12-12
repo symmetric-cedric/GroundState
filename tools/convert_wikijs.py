@@ -92,7 +92,9 @@ def inline(node, images, note_id) -> str:
             name = os.path.basename(c.get("src", ""))
             images.append(name)
             alt = c.get("alt", "") or name
-            out.append(f"\n\n![{alt}](/images/notes/{note_id}/{name})\n\n")
+            width = c.get("width", "")
+            size = f"|{width}" if width.isdigit() else ""
+            out.append(f"\n\n![{alt}{size}](/images/notes/{note_id}/{name})\n\n")
         elif c.name == "a":
             if "toc-anchor" in cls:
                 continue
