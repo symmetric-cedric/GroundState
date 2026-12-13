@@ -178,6 +178,10 @@ def main():
 
     images: list[str] = []
     body = "\n\n".join(block(soup, images, a.note_id))
+    # Pages with no top-level (h1) heading: move every heading up one level, so the page's main
+    # sections become ## sections in the note (the sidebar lists ## and opens up ### under them).
+    if not soup.find("h1"):
+        body = re.sub(r"^#(#+) ", r"\1 ", body, flags=re.M)
     front = [
         "---",
         f"title: {title}",
