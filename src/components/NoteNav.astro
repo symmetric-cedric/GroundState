@@ -109,6 +109,27 @@ for (const h of headings) {
     document.querySelectorAll<HTMLAnchorElement>('[data-h]').forEach((a) => a.classList.toggle('active', a.dataset.h === active?.id));
     if (cur && section) cur.textContent = section.textContent ?? '';
 
+    // Desktop line: runs from the first dot down to the current section's dot, then on towards the next
+    // dot in proportion to how far through the section you are. Measured from the dots themselves after
+    // the subsections have opened or closed, so it never jumps when the list changes length.
+    const rail = document.querySelector<HTMLElement>('.nn .nn-rail');
+    const fill = rail?.querySelector<HTMLElement>('.nn-fill');
+    const items = [...document.querySelectorAll<HTMLElement>('.nn .nn-sec')];
+    if (rail && fill && items.length) {
+      const h2s = heads.filter((h) => h.tagName === 'H2');
+      const i = Math.max(0, h2s.findIndex((h) => h.id === secId));
+      const pageY = (el: Element) => el.getBoundingClientRect().top + window.scrollY;
+      const start = h2s[i] ? pageY(h2s[i]) : 0;
+      const end = h2s[i + 1] ? pageY(h2s[i + 1]) : article ? pageY(article) + article.offsetHeight - window.innerHeight * 0.4 : start + 1;
+      const frac = Math.min(1, Math.max(0, (line - start) / Math.max(1, end - start)));
+      const railTop = rail.offsetTop;
+      const dotY = (li: HTMLElement) => li.offsetTop + 10 - railTop; // centre of the dot, in rail coordinates
+      const from = dotY(items[i]);
+      const to = items[i + 1] ? dotY(items[i + 1]) : rail.offsetHeight;
+      const beforeFirst = !h2s[0] || line < pageY(h2s[0]);
+      fill.style.height = `${beforeFirst ? 0 : from + frac * (to - from)}px`;
+    }
+
     if (article) {
       const top = article.getBoundingClientRect().top + window.scrollY;
       const span = Math.max(1, article.offsetHeight - window.innerHeight * 0.7);
@@ -156,7 +177,7 @@ for (const h of headings) {
   .nn-pct { font-family: var(--mono); font-size: 11px; color: #6b7790; }
   .nn-track { position: relative; padding-left: 26px; }
   .nn-rail { position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: #1e2638; }
-  .nn-fill { display: block; width: 100%; height: calc(var(--progress, 0) * 100%); background: var(--accent); border-radius: 2px; transition: height 0.15s linear; }
+  .nn-fill { display: block; width: 100%; height: 0; background: var(--accent); border-radius: 2px; }
   .nn-list { list-style: none; margin: 0; padding: 0; }
   .nn-sec { position: relative; margin: 0 0 12px; }
   .nn-sec > a { display: block; font-size: 14px; line-height: 1.4; color: var(--muted); }
@@ -210,5 +231,5 @@ for (const h of headings) {
     :global(body) { padding-bottom: 80px; }
   }
   @keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .nn-sheet[open] { animation: none; } .nn-fill { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .nn-sheet[open] { animation: none; } }
 </style>

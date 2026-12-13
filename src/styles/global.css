@@ -92,7 +92,7 @@ a.chip:hover { color: var(--text); border-color: var(--text); }
   margin: 28px auto; max-width: 100%; width: fit-content; padding: 12px; border-radius: 18px;
   background: var(--frame); border: 1px solid rgba(238, 242, 248, 0.1);
 }
-.fig-img { position: relative; border-radius: 11px; overflow: hidden; background: #fff; line-height: 0; }
+.fig-img { position: relative; border-radius: 11px; overflow: hidden; line-height: 0; }
 .fig-img img { display: block; width: 100%; height: auto; border-radius: 0; cursor: zoom-in; }
 .fig[style] .fig-img img { width: 100%; }
 .fig:not([style]) .fig-img img { width: auto; max-width: 100%; }
@@ -110,7 +110,7 @@ a.chip:hover { color: var(--text); border-color: var(--text); }
 .lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
 .lightbox::backdrop { background: rgba(3, 5, 11, 0.88); backdrop-filter: blur(4px); }
 .lightbox[open] { display: flex; flex-direction: column; align-items: center; gap: 12px; animation: lb-in 0.22s ease-out; }
-.lightbox img { max-width: 96vw; max-height: 82vh; width: auto; height: auto; border-radius: 14px; background: #fff; padding: 12px; }
+.lightbox img { max-width: 96vw; max-height: 82vh; width: auto; height: auto; border-radius: 14px; background: var(--frame); padding: 12px; border: 1px solid rgba(238, 242, 248, 0.1); }
 .lightbox p { margin: 0; color: var(--text-2); font-size: 15px; text-align: center; max-width: 70ch; }
 .lightbox button {
   align-self: flex-end; min-height: 40px; padding: 0 14px; border-radius: 10px; cursor: pointer;
