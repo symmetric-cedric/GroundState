@@ -25,11 +25,6 @@ $$
 - This style of notation is only relevant when we want to emphasize that the vector should be treated as arrows
 - As you progress further, you will encounter a broader understanding of vectors that goes beyond the concept of arrows. Consequently, a more generalized notation will be employed.
 
-Vectors are typically considered as one-dimensional entities.
-
-- However, it is important to note that vectors can reside in spaces of any dimension.
-- It is worth mentioning that vectors can only interact or operate with other vectors of the same dimension.
-
 All vectors can undergo two basic arithmetic operations
 
 1. Vector Addition
@@ -43,21 +38,16 @@ $$
 \color{#FF0000}\overrightarrow{\text{vector}}\color{currentcolor}+\color{#1BB7EA}\overrightarrow{\text{vector}}\color{currentcolor}=\color{#269326}\overrightarrow{\text{ vector sum}}
 $$
 
-Geometrically, we can use the head-to-tail method to determine the vector sum
-
-- To add two arbitrary vectors, place the tail of one vector at the head of the other and draw an arrow from the tail of the first vector to the head of the last.
+Geometrically, we can use the head-to-tail method to determine the vector sum. To add two arbitrary vectors, place the tail of one vector at the head of the other and draw an arrow from the tail of the first vector to the head of the last.
   
   ![vector-2.svg|400](/images/notes/vectors/vector-2.svg)
 
-One way to conceptualize vector addition like this is to view each vector as representing the length and direction of a step that needs to be taken.
+One way to conceptualize vector addition like this is to view each vector as representing the length and direction of a step that needs to be taken. By adding the vectors together, we obtain a new vector that represents the cumulative effect of following the steps described by each individual vector.
 
-- By adding the vectors together, we obtain a new vector that represents the cumulative effect of following the steps described by each individual vector.
-
-It is not hard to show that which vector's tail is touching which vector's head is irrelevant
+It is not hard to show that which vector's tail is touching which vector's head is irrelevant. In other words, vector addition is commutative
 
 ![vector-3.svg|400](/images/notes/vectors/vector-3.svg)
-
-- In other words, vector addition is commutative
+ 
 
 ### Scalar Multiplication
 
@@ -77,12 +67,10 @@ There are two aspects to scalar multiplication
 
 ![vector-5.svg|400](/images/notes/vectors/vector-5.svg)
 
-- The sign of the scalar determines the direction of the new vector: positive scalars keep the direction unchanged, while negative scalars reverse it
-
-- The magnitude of the scalar affects the vector's length: $|\lambda| > 1$ stretches the vector, $0 < |\lambda| < 1$ squishes it, and $|\lambda| = 1$ leaves the length unchanged
-- It should be noted that although scalar multiplication can change the direction and length of the vector, the vector will always remain on the same line
-
-We can reach every point on this line through scalar multiplication alone, but anywhere beyond the line is unreachable simply by scaling the vector
+1. The sign of the scalar determines the direction of the new vector: positive scalars keep the direction unchanged, while negative scalars reverse it
+2. The magnitude of the scalar affects the vector's length: $|\lambda| > 1$ stretches the vector, $0 < |\lambda| < 1$ squishes it, and $|\lambda| = 1$ leaves the length unchanged
+   
+It should be noted that although scalar multiplication can change the direction and length of the vector, the vector will always remain on the same line. We can reach every point on this line through scalar multiplication alone, but anywhere beyond the line is unreachable simply by scaling the vector
 
 ## Linear Combination and Basis Vectors
 
@@ -90,10 +78,10 @@ Suppose we have a set of known vectors and want to express an arbitrary vector i
 
 ![vector-6.svg|450](/images/notes/vectors/vector-6.svg)
 
-- Vector addition and scalar multiplication allow us to express vectors in terms of others, but neither operation alone is usually sufficient to fully represent an arbitrary vector
+Vector addition and scalar multiplication allow us to express vectors in terms of others, but neither operation alone is usually sufficient to fully represent an arbitrary vector
   
   ![vector-7.svg|450](/images/notes/vectors/vector-7.svg)
-- However, by combining both operations—adding vectors and multiplying them by scalars—we gain the flexibility needed to express the arbitrary vector in terms of the given set.
+However, by combining both operations, we gain the flexibility needed to express the arbitrary vector in terms of the given set.
 
 ![vector-8.svg|400](/images/notes/vectors/vector-8.svg)
 
@@ -109,15 +97,14 @@ $$
 
 However, if the vectors are linearly dependent, some vectors can be written as combinations of other members of the set, reducing the number of vectors needed to span the entire space.
 
-- This redundancy occurs when the vectors do not contribute to new dimensions. For example, in a set of two vectors, the vectors are linearly dependent if they lie along the same line.
-- In a set of three vectors, the set is linearly dependent if all three vectors lie in the same plane or if any two of them lie along the same line.
+- This redundancy occurs when the vectors do not contribute to new dimensions. For example, in a set of two vectors, the vectors are linearly dependent if they lie along the same line. In a set of three vectors, the set is linearly dependent if all three vectors lie in the same plane or if any two of them lie along the same line.
 
 This concept of linear combinations directly ties into the idea of basis vectors.
 
 - In any $n$-dimensional space, a set of $n$ linearly independent vectors forms a basis.
 - The basis serves as a framework for representing any vector in that space.
-- Once a basis is chosen, any vector can be expressed as a linear combination of the basis vectors:
 
+Once a basis is chosen, any vector can be expressed as a linear combination of the basis vectors:
 $$
 \overrightarrow{V}=v_1 \overrightarrow{\footnotesize\text{ basis 1 }}+v_2 \overrightarrow{\footnotesize\text{ basis 2 }}+v_3 \overrightarrow{\footnotesize\text{ basis 3 }}+\cdots+ v_n \overrightarrow{\footnotesize\text{ basis n }}
 $$
@@ -156,7 +143,7 @@ $$
 \end{array}
 $$
 
-- If the choice of basis is implicit, then we can write it as
+If the choice of basis is implicit, then we can write it as
 
 $$
 \overrightarrow{U}+\overrightarrow{W}=\begin{bmatrix} u_1 \\ u_2 \\  u_3 \\ : \\ u_n \end{bmatrix}+\begin{bmatrix} w_1 \\ w_2 \\  w_3 \\ : \\ w_n \end{bmatrix} =\begin{bmatrix} u_1+w_1 \\ u_2+w_2 \\  u_3+w_3 \\ : \\ u_n+w_n \end{bmatrix}
@@ -179,7 +166,7 @@ $$
 \end{array}
 $$
 
-- If the choice of basis is implicit, then we can write it as
+If the choice of basis is implicit, then we can write it as
 
 $$
 \lambda \overrightarrow{V}=\lambda\begin{bmatrix} v_1 \\ v_2 \\  v_3 \\ : \\v_n \end{bmatrix}=\begin{bmatrix} \lambda\cdot v_1 \\\lambda\cdot  v_2 \\  \lambda\cdot v_3 \\ : \\\lambda\cdot v_n \end{bmatrix}
@@ -187,15 +174,13 @@ $$
 
 ## Dot Product
 
-Having introduced the two fundamental vector operations, we now proceed to explore an operation that is not fundamental, but extremely useful
-
-- This operation is called the "Dot product" and it is a vector operation that takes in two vectors and output a scalar
+Having introduced the two fundamental vector operations, we now proceed to explore an operation that is not fundamental, but extremely useful. This operation is called the "Dot product" and it is a vector operation that takes in two vectors and output a scalar
 
 $$
 \color{#FF0000}\overrightarrow{\text{vector}}\color{currentcolor} \ \ \bullet  \ \ \color{#1BB7EA}\overrightarrow{\text{vector}}\color{currentcolor}=\lambda
 $$
 
-The dot product tells us how much two vectors point in the same direction and there are two factors that will affect the value of the dot product
+Intuitively, the dot product tells us how much two vectors point in the same direction and there are two factors that will affect the value of the dot product
 
 1. The longer the two vectors are, the larger the magnitude of the dot product is
 
@@ -214,44 +199,34 @@ $$
 
 To understand how we can apply the dot product in the general cases, we start by looking at three special cases
 
+![vector-11.svg|500](/images/notes/vectors/vector-11.svg)
+
 - When the two vectors are scalar multiples of each other and are pointing in the same direction
 - When the two vectors are scalar multiples of each other and are pointing in the opposite direction
 - When the two vectors are perpendicular to each other
 
-![vector-11.svg|500](/images/notes/vectors/vector-11.svg)
-
 Having established the three special cases, we can find the dot product of any two vectors by simply relating them back to those three cases
 
-- Most of the time, vectors are not completely aligned or perpendicular to each other
-- In these situations, we can split one of the vector into a sum of two vectors, where one of the vector is aligned with the vector we are dotting, and the other vector is perpendicular to the vector we are dotting with
-- We then distribute the dot product
-- This simplifies the situation into the two of the three special cases
-- Since the dot product between the pairs of perpendicular vectors is zero, the overall dot product is just given by the dot product of the pairs of parallel vectors
+Most of the time, vectors are not completely aligned or perpendicular to each other. In these situations, we can split one of the vector into a sum of two vectors, where one of the vector is aligned with the vector we are dotting, and the other vector is perpendicular to the vector we are dotting with. We then distribute the dot product
 
 ![vector-12.svg|500](/images/notes/vectors/vector-12.svg)
 
-- This means that the dot product can be found by multiplying the length of one vector by the length of the projection of the other vector onto it, with a minus sign when the projection points the opposite way
+This simplifies the situation into the two of the three special cases. Since the dot product between the pairs of perpendicular vectors is zero, the overall dot product is just given by the dot product of the pairs of parallel vectors. This means that the dot product can be found by multiplying the length of one vector by the length of the projection of the other vector onto it, with a minus sign when the projection points the opposite way
 
-One interesting property arises when we compute the dot product of the same vector
-
+<details>
+<summary>In fact, given the dot product, we can find the corresponding length of the vector</summary>
 $$
 \overrightarrow{\text{vector}} \ \ \bullet  \ \ \overrightarrow{\text{vector}}
 $$
-
-- Since a vector must be pointing in the same direction with itself, the dot product of the same vector amounts to squaring the length of said vector
-
+Since a vector must be pointing in the same direction with itself, the dot product of the same vector amounts to squaring the length of said vector
 $$
 \overrightarrow{\text{vector}} \ \ \bullet  \ \ \overrightarrow{\text{vector}}=||\overrightarrow{\text{vector}}||\times||\overrightarrow{\text{vector}}||=||\overrightarrow{\text{vector}}||^2
 $$
-
-- In fact, given the dot product, we can find the corresponding length of the vector
-
+As such, the length of a vector can be defined in terms of its own dot product
 $$
 ||\overrightarrow{\text{vector}}||=\sqrt{\overrightarrow{\text{vector}} \ \ \bullet  \ \ \overrightarrow{\text{vector}}}
 $$
-
-> [!result]
-> The length of a vector can be defined through the dot product: $||\overrightarrow{V}|| = \sqrt{\overrightarrow{V} \bullet \overrightarrow{V}}$
+</details>
 
 ### Orthonormal Basis
 
