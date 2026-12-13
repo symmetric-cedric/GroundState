@@ -215,34 +215,22 @@ $$
 To understand how we can apply the dot product in the general cases, we start by looking at three special cases
 
 - When the two vectors are scalar multiples of each other and are pointing in the same direction
-  
-  ![geometric_vectors_19.png|340](/images/notes/vectors/geometric_vectors_19.png)
 - When the two vectors are scalar multiples of each other and are pointing in the opposite direction
-  
-  ![geometric_vectors_20.png|340](/images/notes/vectors/geometric_vectors_20.png)
 - When the two vectors are perpendicular to each other
-  
-  ![geometric_vectors_21.png|340](/images/notes/vectors/geometric_vectors_21.png)
+
+![vector-11.svg|500](/images/notes/vectors/vector-11.svg)
 
 Having established the three special cases, we can find the dot product of any two vectors by simply relating them back to those three cases
 
 - Most of the time, vectors are not completely aligned or perpendicular to each other
-  
-  ![geometric_vectors_22.png|340](/images/notes/vectors/geometric_vectors_22.png)
 - In these situations, we can split one of the vector into a sum of two vectors, where one of the vector is aligned with the vector we are dotting, and the other vector is perpendicular to the vector we are dotting with
-  
-  ![geometric_vectors_23.png|440](/images/notes/vectors/geometric_vectors_23.png)
 - We then distribute the dot product
-
-![geometric_vectors_24.png|340](/images/notes/vectors/geometric_vectors_24.png)
-
 - This simplifies the situation into the two of the three special cases
-  
-  ![geometric_vectors_25.png|420](/images/notes/vectors/geometric_vectors_25.png)
 - Since the dot product between the pairs of perpendicular vectors is zero, the overall dot product is just given by the dot product of the pairs of parallel vectors
-  
-  ![geometric_vectors_26.png|420](/images/notes/vectors/geometric_vectors_26.png)
-- This means that the dot product can be found by multiplying the length of one vector by the length of the projection of the other vector on itself
+
+![vector-12.svg|500](/images/notes/vectors/vector-12.svg)
+
+- This means that the dot product can be found by multiplying the length of one vector by the length of the projection of the other vector onto it, with a minus sign when the projection points the opposite way
 
 One interesting property arises when we compute the dot product of the same vector
 
