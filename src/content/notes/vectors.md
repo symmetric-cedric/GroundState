@@ -47,7 +47,7 @@ Geometrically, we can use the head-to-tail method to determine the vector sum
 
 - To add two arbitrary vectors, place the tail of one vector at the head of the other and draw an arrow from the tail of the first vector to the head of the last.
   
-  ![vector-2.svg|300](/images/notes/vectors/vector-2.svg)
+  ![vector-2.svg|400](/images/notes/vectors/vector-2.svg)
 
 One way to conceptualize vector addition like this is to view each vector as representing the length and direction of a step that needs to be taken.
 
@@ -55,7 +55,7 @@ One way to conceptualize vector addition like this is to view each vector as rep
 
 It is not hard to show that which vector's tail is touching which vector's head is irrelevant
 
-![vector_3.gif|300](/images/notes/vectors/vector_3.gif)
+![vector-3.svg|400](/images/notes/vectors/vector-3.svg)
 
 - In other words, vector addition is commutative
 
@@ -69,13 +69,13 @@ $$
 
 To find the scaled vector, multiply its original length by the scaling factor to produce a new vector with the same orientation but a different length.
 
-![vector_4.gif|300](/images/notes/vectors/vector_4.gif)
+![vector-4.svg|400](/images/notes/vectors/vector-4.svg)
 
 - Multiplying a vector by a number scales the vector, so these numbers are called scalars.
 
 There are two aspects to scalar multiplication
 
-![vector_5.gif|300](/images/notes/vectors/vector_5.gif)
+![vector-5.svg|400](/images/notes/vectors/vector-5.svg)
 
 - The sign of the scalar determines the direction of the new vector: positive scalars keep the direction unchanged, while negative scalars reverse it
 
@@ -92,10 +92,10 @@ Suppose we have a set of known vectors and want to express an arbitrary vector i
 
 - Vector addition and scalar multiplication allow us to express vectors in terms of others, but neither operation alone is usually sufficient to fully represent an arbitrary vector
   
-  ![vector_7.gif|450](/images/notes/vectors/vector_7.gif)
+  ![vector-7.svg|450](/images/notes/vectors/vector-7.svg)
 - However, by combining both operations—adding vectors and multiplying them by scalars—we gain the flexibility needed to express the arbitrary vector in terms of the given set.
 
-![vector_8.gif|300](/images/notes/vectors/vector_8.gif)
+![vector-8.svg|400](/images/notes/vectors/vector-8.svg)
 
 Formally, a linear combination creates new vectors by simultaneously applying vector addition and scalar multiplication:
 
@@ -142,7 +142,7 @@ With the introduction of basis vectors, performing vector operations becomes mor
 
 Previously, we defined vector addition geometrically using the tip-to-tail method. We can now observe that the result is consistent when each vector is expressed as a linear combination of basis vectors.
 
-![vector_9.gif|450](/images/notes/vectors/vector_9.gif)
+![vector-9.svg|450](/images/notes/vectors/vector-9.svg)
 
 Mathematically, this means vector addition can be simplified to adding the corresponding components of the vectors together
 
@@ -166,7 +166,7 @@ $$
 
 Previously, we defined scalar multiplication as changing a vector's length while maintaining its orientation. When using a linear combination of basis vectors, all basis vectors are scaled equally to preserve this orientation.
 
-![vector_10.gif|300](/images/notes/vectors/vector_10.gif)
+![vector-10.svg|400](/images/notes/vectors/vector-10.svg)
 
 Mathematically, this means scalar multiplication can be simplified to multiplying each of the component by the scalar
 
