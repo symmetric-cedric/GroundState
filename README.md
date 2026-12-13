@@ -51,9 +51,7 @@ which file and which id, so a broken link never goes live.
 **Images:** put them in `public/images/notes/<note-id>/` and write
 `![Caption](/images/notes/<note-id>/picture.png)`. To set the size, end the caption with `|` and a
 width: `![Caption|300](...)` for 300 pixels, or `![Caption|60%](...)` for 60% of the text column.
-GIFs work the same way. A picture on a line of its own is shown in a framed card that readers can
-click to see full screen. The words in the square brackets become its caption, so write a real one:
-`![Head-to-tail addition of two vectors|300](...)`. A file name like `vector_2.gif` is never shown as a caption.
+GIFs work the same way.
 
 **Collapsed derivations:** wrap any part of a note like this (keep the empty lines):
 
