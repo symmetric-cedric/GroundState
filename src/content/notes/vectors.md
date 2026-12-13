@@ -47,7 +47,7 @@ Geometrically, we can use the head-to-tail method to determine the vector sum
 
 - To add two arbitrary vectors, place the tail of one vector at the head of the other and draw an arrow from the tail of the first vector to the head of the last.
   
-  ![vector_2.gif|300](/images/notes/vectors/vector_2.gif)
+  ![vector-2.svg|300](/images/notes/vectors/vector-2.svg)
 
 One way to conceptualize vector addition like this is to view each vector as representing the length and direction of a step that needs to be taken.
 
