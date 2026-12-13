@@ -3,7 +3,7 @@ title: Abstract Vector Spaces
 level: 1
 order: 6
 prerequisites:
-  - eigenvalues-and-eigenvectors
+  - inverse-matrix
 ---
 
 Despite our fluency in the language of linear algebra, we have yet to truly grasp the essence of what a vector is
@@ -986,21 +986,32 @@ The solution lies in the fact that, during the transformation process, the basis
 
 ### Eigenvalues and Eigenvectors
 
-The one-dimensional subspaces that a transformation only scales are spanned by the eigenvectors we met in [Eigenvalues and Eigenvectors](/notes/eigenvalues-and-eigenvectors/)
+The one-dimensional subspaces that a transformation only scales are spanned by special vectors called eigenvectors
 
-- In the language of abstract vectors, an eigenvector of an operator $\widehat{\Omega}$ is a non-zero vector that the operator only scales
+- An eigenvector of an operator $\widehat{\Omega}$ is a non-zero vector that the operator only scales. The scaling factor is its eigenvalue
 
 $$
 \widehat{\Omega}\ket{\scriptsize\text{eigen i}}=({\scriptsize\text{ eigenvalue i }})\ket{\scriptsize\text{eigen i}}
 $$
 
-- Nothing in the derivation of the characteristic polynomial relied on vectors being arrows, so the eigenvalues are still the roots of
+- Each eigenvector spans a line that the transformation maps onto itself, which is exactly the kind of independent piece we were looking for
+
+To find the eigenvalues, we write the scaling on the right as an operator too
+
+- Scaling by a number is the same as acting with that number times the identity operator, so we can move everything to one side
+
+$$
+\Big(\widehat{\Omega}-({\scriptsize\text{ eigenvalue i }})\,\widehat{I}\Big)\ket{\scriptsize\text{eigen i}}=\ket{0}
+$$
+
+- The operator in brackets sends a non-zero vector to the null vector, so it squashes space into a lower dimension and cannot have an inverse
+- An operator has no inverse exactly when its determinant is zero, so the eigenvalues are the roots of
 
 $$
 \det\Big(\widehat{\Omega}-({\scriptsize\text{ eigenvalue }})\,\widehat{I}\Big)=0
 $$
 
-- Each eigenvector spans a line that the transformation maps onto itself, which is exactly the kind of independent piece we were looking for
+- Expanding this determinant for an $n$-dimensional operator gives a polynomial of degree $n$ in the eigenvalue, called the characteristic polynomial. Each root, substituted back into the equation above, gives the eigenvectors that belong to it
 
 ### Degeneracy and Eigenspace
 
