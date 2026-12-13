@@ -5,7 +5,7 @@ export const site = {
   description:
     'Begin in the ground state with linear algebra. Each note lifts you a step higher and builds only on what sits beneath it, until you reach the chemistry you can see.',
   author: {
-    name: 'Raphael Samson',
+    name: 'Cedric Poon',
     orcid: '0009-0003-2175-723X',
     // A short paragraph about you. Leave empty to hide it.
     bio: '',
