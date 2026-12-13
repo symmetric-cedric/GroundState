@@ -278,7 +278,7 @@ The sequence of transformations determines the final result because each step mo
 
 Not all matrix multiplications are allowed due to specific dimensional constraints imposed by the matrices involved.
 
-- Matrix multiplication can be viewed as a series of matrix-vector multiplications. Therefore, the constraints that apply to matrix-vector multiplication also apply to matrix multiplication.
+- **Matrix multiplication can be viewed as a series of matrix-vector multiplications.** Therefore, the constraints that apply to matrix-vector multiplication also apply to matrix multiplication.
 - Consequently, matrix-matrix multiplication is only possible when the number of columns in the matrix on the left is equal to the number of rows in the matrix on the right
 
 We can predict the dimension of a composite matrix by examining the dimensions of the matrices being multiplied.

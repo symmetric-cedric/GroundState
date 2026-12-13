@@ -322,7 +322,7 @@ $$
 
 $$
 u_{1}w_{1}(\overrightarrow{\scriptsize\text{ basis 1 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 1 }})+u_{1}w_{2}(0)+u_{1}w_{3}(0)+\cdots+u_{1}w_{n}(0)
-\\  \\ + \\  \\ u_{2}w_{1}(0)+u_{2}w_{2}(\overrightarrow{\scriptsize\text{ basis 2 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 2 }})+u_{2}w_{3}(0)+\cdots+u_{2}w_{n}(0) \\  \\ + \\   \\ u_{3}w_{1}(0)+u_{3}w_{2}(0)+u_{3}w_{3}(\overrightarrow{\scriptsize\text{ basis 3 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 3 }})+\cdots+u_{3}w_{n}(0) \\  \\ + \\ : \\ : \\ + \\   \\
+\\[0.9em] + \\[0.9em] u_{2}w_{1}(0)+u_{2}w_{2}(\overrightarrow{\scriptsize\text{ basis 2 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 2 }})+u_{2}w_{3}(0)+\cdots+u_{2}w_{n}(0) \\[0.9em] + \\[0.9em] u_{3}w_{1}(0)+u_{3}w_{2}(0)+u_{3}w_{3}(\overrightarrow{\scriptsize\text{ basis 3 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 3 }})+\cdots+u_{3}w_{n}(0) \\[0.9em] + \\ : \\ : \\ + \\[0.9em]
 u_{n}w_{1}(0)+u_{n}w_{2}(0)+u_{n}w_{3}(0)+\cdots+u_{n}w_{n}(\overrightarrow{\scriptsize\text{ basis n }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis n }})
 $$
 

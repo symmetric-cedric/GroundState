@@ -80,7 +80,7 @@ def inline(node, images, note_id) -> str:
             out.append(f"\n\n$$\n{tex_of(c)}\n$$\n\n")
         elif "katex" in cls:
             out.append(f"${tex_of(c)}$")
-        elif c.name in ("strong", "b"):
+        elif c.name in ("strong", "b", "mark"):  # <mark> highlights become bold
             out.append(f"**{inline(c, images, note_id).strip()}**")
         elif c.name in ("em", "i"):
             out.append(f"*{inline(c, images, note_id).strip()}*")
@@ -169,12 +169,25 @@ def main():
 
     s = open(a.html, encoding="utf-8").read()
     i = s.find('<template slot="contents">')
-    j = s.find("</template>", i)
-    if i < 0:
-        sys.exit("This doesn't look like a saved Wiki.js page (no page contents found).")
-    soup = BeautifulSoup(s[i + len('<template slot="contents">'): j], "html.parser")
-    meta = BeautifulSoup(s[s.find("<page "): s.find(">", s.find("<page ")) + 1], "html.parser").find("page")
-    title = re.sub(r"^\d+\.\s*", "", meta.get("title", a.note_id)) if meta else a.note_id
+    if i >= 0:
+        # a page saved straight from the Wiki.js site
+        j = s.find("</template>", i)
+        soup = BeautifulSoup(s[i + len('<template slot="contents">'): j], "html.parser")
+        meta = BeautifulSoup(s[s.find("<page "): s.find(">", s.find("<page ")) + 1], "html.parser").find("page")
+        title = meta.get("title", a.note_id) if meta else a.note_id
+    else:
+        # a cleaned-up export: <main><h1>Page title | Site</h1><div>…content…</div></main>
+        page = BeautifulSoup(s, "html.parser")
+        main = page.find("main")
+        if main is None:
+            sys.exit("This doesn't look like a saved Wiki.js page (no page contents found).")
+        head = main.find("h1", recursive=False)
+        if head is not None:
+            head.extract()
+        soup = main
+        t = page.find("title")
+        title = t.get_text() if t else a.note_id
+    title = re.sub(r"^\d+\.\s*", "", title.split(" | ")[0]).strip()
 
     images: list[str] = []
     body = "\n\n".join(block(soup, images, a.note_id))

@@ -49,7 +49,7 @@ $$
 
 $$
 \small \text{along the ring} \\ \boxed{\left[-\frac{\hbar^{2}}{2m}\left(\frac{1}{r^{2}}\frac{\partial^{2}}{\partial \phi^{2}}\right)+0\right]\Psi(\phi) = E \times\Psi(\phi)}
-\\   \\ \text{outside of the ring} \\ \boxed{\left[-\frac{\hbar^{2}}{2m}\left(\frac{1}{r^{2}}\frac{\partial^{2}}{\partial \phi^{2}}\right)+\infty\right]\Psi(\phi) = E \times\Psi(\phi)}
+\\[0.9em] \text{outside of the ring} \\ \boxed{\left[-\frac{\hbar^{2}}{2m}\left(\frac{1}{r^{2}}\frac{\partial^{2}}{\partial \phi^{2}}\right)+\infty\right]\Psi(\phi) = E \times\Psi(\phi)}
 $$
 
 Just like the particle in a box situation, to satisfy the Schrödinger equation outside the ring, the value of the wavefunction outside the ring must be equal to zero
@@ -328,7 +328,7 @@ $$
 
 $$
 \small \text{on the surface of the sphere} \\ \boxed{\left[\frac{-\hbar^{2}}{2mr^{2}}\left(\frac{1}{\sin^{2}(\theta)}\frac{\partial^{2}}{\partial \phi^{2}}+\frac{1}{\sin(\theta)}\frac{\partial}{\partial \theta}\sin(\theta)\frac{\partial}{\partial \theta}\right)+0\right]\Psi(\theta,\phi) = E \times\Psi(\theta,\phi)}
-\\   \\ \text{outside of the surface of the sphere} \\ \boxed{\left[\frac{-\hbar^{2}}{2mr^{2}}\left(\frac{1}{\sin^{2}(\theta)}\frac{\partial^{2}}{\partial \phi^{2}}+\frac{1}{\sin(\theta)}\frac{\partial}{\partial \theta}\sin(\theta)\frac{\partial}{\partial \theta}\right)+\infty\right]\Psi(\theta,\phi) = E \times\Psi(\theta,\phi)}
+\\[0.9em] \text{outside of the surface of the sphere} \\ \boxed{\left[\frac{-\hbar^{2}}{2mr^{2}}\left(\frac{1}{\sin^{2}(\theta)}\frac{\partial^{2}}{\partial \phi^{2}}+\frac{1}{\sin(\theta)}\frac{\partial}{\partial \theta}\sin(\theta)\frac{\partial}{\partial \theta}\right)+\infty\right]\Psi(\theta,\phi) = E \times\Psi(\theta,\phi)}
 $$
 
 - Just like before, to satisfy the Schrödinger equation outside the ring, the value of the wavefunction outside the ring must be equal to zero. Hence, we will only be focusing on solving the Schrödinger equation inside the ring
@@ -345,7 +345,7 @@ $$
 We can now solve the Schrödinger equation in terms of those two newly defined functions
 
 $$
-\frac{-\hbar^{2}}{2mr^{2}}\left(\frac{1}{\sin^{2}(\theta)}\frac{\partial^{2}\Psi(\theta,\phi)}{\partial \phi^{2}}+\frac{1}{\sin(\theta)}\frac{\partial}{\partial \theta}\sin(\theta)\frac{\partial \Psi(\theta,\phi)}{\partial \theta}\right) = E \times\Psi(\theta,\phi) \\  \\ \Downarrow \\  \\ \frac{-\hbar^{2}}{2mr^{2}}\left(\frac{1}{\sin^{2}(\theta)}\frac{\partial^{2}\Theta(\theta)\Phi(\phi)}{\partial \phi^{2}}+\frac{1}{\sin(\theta)}\frac{\partial}{\partial \theta}\sin(\theta)\frac{\partial \Theta(\theta)\Phi(\phi)}{\partial \theta}\right) = E \times\Theta(\theta)\Phi(\phi)
+\frac{-\hbar^{2}}{2mr^{2}}\left(\frac{1}{\sin^{2}(\theta)}\frac{\partial^{2}\Psi(\theta,\phi)}{\partial \phi^{2}}+\frac{1}{\sin(\theta)}\frac{\partial}{\partial \theta}\sin(\theta)\frac{\partial \Psi(\theta,\phi)}{\partial \theta}\right) = E \times\Psi(\theta,\phi) \\[0.9em] \Downarrow \\[0.9em] \frac{-\hbar^{2}}{2mr^{2}}\left(\frac{1}{\sin^{2}(\theta)}\frac{\partial^{2}\Theta(\theta)\Phi(\phi)}{\partial \phi^{2}}+\frac{1}{\sin(\theta)}\frac{\partial}{\partial \theta}\sin(\theta)\frac{\partial \Theta(\theta)\Phi(\phi)}{\partial \theta}\right) = E \times\Theta(\theta)\Phi(\phi)
 $$
 
 - Since $\Theta(\theta)$ and $\Phi(\phi)$ do not vary with $\phi$ and $\theta$ respectively, their partial derivatives with those variables will be zero. Using the product rule will give us
@@ -369,7 +369,7 @@ $$
 - By acknowledging that the two sides of the equation have the same value and are constant, we obatin two simpler ordinary differential equations
 
 $$
-\text{ Differential Equation for}\ \Phi(\phi) \\ \boxed{\frac{-\hbar^{2}}{2mr^{2}}\frac{1}{\Phi(\phi)}\frac{d^{2}\Phi(\phi)}{d \phi^{2}} = \varpi}  \\  \\  \\ \text{ Differential Equation for}\ \Theta(\theta) \\
+\text{ Differential Equation for}\ \Phi(\phi) \\ \boxed{\frac{-\hbar^{2}}{2mr^{2}}\frac{1}{\Phi(\phi)}\frac{d^{2}\Phi(\phi)}{d \phi^{2}} = \varpi}  \\[0.9em]  \\ \text{ Differential Equation for}\ \Theta(\theta) \\
 \boxed{\frac{\hbar^{2}}{2mr^{2}}\frac{\sin(\theta)}{\Theta(\theta)}\frac{d}{d \theta}\sin(\theta)\frac{d \Theta(\theta)}{d \theta} + E \times \sin^{2}(\theta) = \varpi}
 $$
 
@@ -384,19 +384,19 @@ $$
 - A simple rearrangement reveals that this differential equation is practically identical to the Schrödinger equation for a particle in a ring
 
 $$
-\boxed{\frac{-\hbar^{2}}{2mr^{2}}\frac{d^{2}\Phi(\phi)}{d \phi^{2}} = \varpi \times \Phi(\phi)} \\  \\  \boxed{\frac{-\hbar^{2}}{2mr^{2}}\frac{d^{2}\Psi_{\text{ring}}(\phi)}{d \phi^{2}}= E_{\text{ring}} \times\Psi_{\text{ring}}(\phi)}
+\boxed{\frac{-\hbar^{2}}{2mr^{2}}\frac{d^{2}\Phi(\phi)}{d \phi^{2}} = \varpi \times \Phi(\phi)} \\[0.9em]  \boxed{\frac{-\hbar^{2}}{2mr^{2}}\frac{d^{2}\Psi_{\text{ring}}(\phi)}{d \phi^{2}}= E_{\text{ring}} \times\Psi_{\text{ring}}(\phi)}
 $$
 
 - Simply by comparing terms, we can immediately know that $\Phi(\phi)$ and $\varpi$ are just the wavefunctions and energy of a particle in a ring
 
 $$
-\boxed{\Phi(\phi)=\frac{1}{\sqrt{2π}}e^{i m_{\ell}\phi}}  \\  \\ \boxed{\varpi=E_{\text{ring}}=\frac{m_{\ell}^2\hbar^2}{2mr^2}}
+\boxed{\Phi(\phi)=\frac{1}{\sqrt{2π}}e^{i m_{\ell}\phi}}  \\[0.9em] \boxed{\varpi=E_{\text{ring}}=\frac{m_{\ell}^2\hbar^2}{2mr^2}}
 $$
 
 Now that we know what $\varpi$ is, we can set up a differential equation to solve for $\Theta(\theta)$
 
 $$
-\frac{\hbar^{2}}{2mr^{2}}\frac{\sin(\theta)}{\Theta(\theta)}\frac{d}{d \theta}\sin(\theta)\frac{d \Theta(\theta)}{d \theta} + E \times \sin^{2}(\theta) = \varpi \\  \\ \Downarrow \\  \\ \frac{\hbar^{2}}{2mr^{2}}\frac{\sin(\theta)}{\Theta(\theta)}\frac{d}{d \theta}\sin(\theta)\frac{d \Theta(\theta)}{d \theta} + E \times \sin^{2}(\theta) = \frac{m_{\ell}^2\hbar^2}{2mr^2} \\  \\ \Downarrow \\  \\ \frac{\sin(\theta)}{\Theta(\theta)}\frac{d}{d \theta}\left[\sin(\theta)\frac{d \Theta(\theta)}{d \theta}\right] + \frac{2IE}{\hbar^2} \sin^{2}(\theta) - m_{\ell}^2=0
+\frac{\hbar^{2}}{2mr^{2}}\frac{\sin(\theta)}{\Theta(\theta)}\frac{d}{d \theta}\sin(\theta)\frac{d \Theta(\theta)}{d \theta} + E \times \sin^{2}(\theta) = \varpi \\[0.9em] \Downarrow \\[0.9em] \frac{\hbar^{2}}{2mr^{2}}\frac{\sin(\theta)}{\Theta(\theta)}\frac{d}{d \theta}\sin(\theta)\frac{d \Theta(\theta)}{d \theta} + E \times \sin^{2}(\theta) = \frac{m_{\ell}^2\hbar^2}{2mr^2} \\[0.9em] \Downarrow \\[0.9em] \frac{\sin(\theta)}{\Theta(\theta)}\frac{d}{d \theta}\left[\sin(\theta)\frac{d \Theta(\theta)}{d \theta}\right] + \frac{2IE}{\hbar^2} \sin^{2}(\theta) - m_{\ell}^2=0
 $$
 
 - Our task is to find physically acceptable solutions for this equation over the range of $0 ≤ \theta ≤ \pi$. For this purpose, it is mathematically convenient to change the independent variable from $\theta$ to $\sin(\theta)$ or $\cos(\theta)$
