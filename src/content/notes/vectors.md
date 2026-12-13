@@ -291,7 +291,7 @@ The issue with our initial attempt is that we tried to express the dot product i
 - We can improve the expansion if we choose a basis where the dot products between the basis vectors can be known without doing any calculation
 - Any two basis vectors in this chosen basis set must fall into one of the three special cases of dot product
   
-  ![vectors-13.svg|420](/images/notes/vectors/vectors-13.svg)
+  ![vector-13.svg|420](/images/notes/vectors/vector-13.svg)
 - By definition, a basis set must be linearly independent, so no two basis vectors can be pointing in the same or opposite direction
 - This leaves us with choosing a basis set where all the basis vectors are perpendicular to each other
 
