@@ -9,7 +9,7 @@ prerequisites: []
 
 A vector can be represented by an arrow that is pointing from the origin
 
-![vector_1.png|300](/images/notes/vectors/vector_1.png)
+![vector-1.svg|350](/images/notes/vectors/vector-1.svg)
 
 An arrow vector has two properties
 
@@ -88,7 +88,7 @@ We can reach every point on this line through scalar multiplication alone, but a
 
 Suppose we have a set of known vectors and want to express an arbitrary vector in terms of these vectors.
 
-![vector_6.png|450](/images/notes/vectors/vector_6.png)
+![vector-6.svg|450](/images/notes/vectors/vector-6.svg)
 
 - Vector addition and scalar multiplication allow us to express vectors in terms of others, but neither operation alone is usually sufficient to fully represent an arbitrary vector
   
@@ -291,10 +291,8 @@ The issue with our initial attempt is that we tried to express the dot product i
 - We can improve the expansion if we choose a basis where the dot products between the basis vectors can be known without doing any calculation
 - Any two basis vectors in this chosen basis set must fall into one of the three special cases of dot product
   
-  ![geometric_vectors_27.png|420](/images/notes/vectors/geometric_vectors_27.png)
+  ![vectors-13.svg|420](/images/notes/vectors/vectors-13.svg)
 - By definition, a basis set must be linearly independent, so no two basis vectors can be pointing in the same or opposite direction
-  
-  ![geometric_vectors_28.png|420](/images/notes/vectors/geometric_vectors_28.png)
 - This leaves us with choosing a basis set where all the basis vectors are perpendicular to each other
 
 A basis set where all the vectors are perpendicular to each other is called an orthogonal basis
