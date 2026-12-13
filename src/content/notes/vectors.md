@@ -215,6 +215,7 @@ This simplifies the situation into the two of the three special cases. Since the
 
 <details>
 <summary>In fact, given the dot product, we can find the corresponding length of the vector</summary>
+  
 $$
 \overrightarrow{\text{vector}} \ \ \bullet  \ \ \overrightarrow{\text{vector}}
 $$
@@ -226,6 +227,7 @@ As such, the length of a vector can be defined in terms of its own dot product
 $$
 ||\overrightarrow{\text{vector}}||=\sqrt{\overrightarrow{\text{vector}} \ \ \bullet  \ \ \overrightarrow{\text{vector}}}
 $$
+
 </details>
 
 ### Orthonormal Basis
