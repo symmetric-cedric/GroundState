@@ -224,7 +224,6 @@ $$
 \overrightarrow{\text{vector}} \ \ \bullet  \ \ \overrightarrow{\text{vector}}=||\overrightarrow{\text{vector}}||\times||\overrightarrow{\text{vector}}||=||\overrightarrow{\text{vector}}||^2
 $$
 As such, the length of a vector can be defined in terms of its own dot product
-$$
 
 ---
 
