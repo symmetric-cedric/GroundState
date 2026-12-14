@@ -31,6 +31,19 @@ function countMath(nodes) {
   return n;
 }
 
+// Titles may contain inline maths written as $…$; KaTeX renders it like any other inline maths.
+function titleChildren(title) {
+  const out = [];
+  let last = 0;
+  for (const m of title.matchAll(/(?<!\\)\$([^$]+)\$/g)) {
+    if (m.index > last) out.push(txt(title.slice(last, m.index).replace(/\\\$/g, '$')));
+    out.push({ type: 'element', tagName: 'code', properties: { className: ['language-math', 'math-inline'] }, children: [txt(m[1])] });
+    last = m.index + m[0].length;
+  }
+  if (last < title.length) out.push(txt(title.slice(last).replace(/\\\$/g, '$')));
+  return out;
+}
+
 function card(title, body) {
   // A top-level --- splits the steps from the always-visible result.
   const cut = body.findIndex((n) => n.type === 'thematicBreak');
@@ -38,7 +51,7 @@ function card(title, body) {
   const result = cut >= 0 ? body.slice(cut + 1) : [];
   const eqs = countMath(steps);
   const icon = el('span', 'dv-icon', [el('span', 'dv-l1'), el('span', 'dv-l2'), el('span', 'dv-dot')], { ariaHidden: 'true' });
-  const text = el('span', 'dv-text', [el('span', 'dv-kicker', [txt('Derivation')]), el('span', 'dv-title', [txt(title)])]);
+  const text = el('span', 'dv-text', [el('span', 'dv-kicker', [txt('Derivation')]), el('span', 'dv-title', titleChildren(title))]);
   const meta = el('span', 'dv-meta', eqs > 1 ? [txt(`${eqs} equation${eqs === 1 ? '' : 's'}`)] : []);
   const btn = el('span', 'dv-btn', [el('span', 'dv-show', [txt(result.length ? 'Show steps' : 'Show')]), el('span', 'dv-hide', [txt(result.length ? 'Hide steps' : 'Hide')]), el('span', 'dv-chev', [txt('▾')], { ariaHidden: 'true' })]);
   const details = {
