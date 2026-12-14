@@ -238,7 +238,7 @@ $$
 Just like the previous two vector operations, we can describe the dot product mathematically by using a basis. 
 
 <details>
-<summary>$\overrightarrow{U} \ \ \bullet  \ \ \overrightarrow{W}$</summary>
+<summary>$\overrightarrow{U} \ \ \bullet  \ \ \overrightarrow{W}=$</summary>
 
 We first expand the two vectors in terms of the same basis
 
@@ -275,8 +275,9 @@ $$
 \underbrace{\overrightarrow{\scriptsize\text{ basis i }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis j }}}_{i≠j}=0
 $$
 
+Choosing an orthogonal basis to compute dot product will therefore greatly simplify the expansion
 <details>
-<summary>Choosing an orthogonal basis to compute dot product will therefore greatly simplify the expansion</summary>
+<summary>$\overrightarrow{U} \ \ \bullet  \ \ \overrightarrow{W}=$</summary>
 
 $$
 u_{1}w_{1}(\overrightarrow{\scriptsize\text{ basis 1 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 1 }})+u_{1}w_{2}(0)+u_{1}w_{3}(0)+\cdots+u_{1}w_{n}(0)
