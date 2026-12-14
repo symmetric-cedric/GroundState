@@ -6,27 +6,24 @@ drawsOn: []
 
 ## Free Electron Theory
 
-The Free Electron Theory provides a successful and simplified departure from the traditional chemical perspective of overlapping orbitals
-
-- Several key assumptions underlie this model:
+The Free Electron Theory provides a successful and simplified departure from the traditional chemical perspective of overlapping orbitals. Several key assumptions underlie this model:
 
 1. Only valence electrons can move freely, while core electrons, deeply held by ions, remain stationary.
 2. The model disregards forces between free electrons, a simplification known as the independent electron approximation.
 3. Positive ions are smeared into a continuum of positive charge, creating an environment where electrons move freely within a constant potential
 
-Building upon these assumptions, the model employs a hypothetical "particle in a box" scenario to represent the system
-
-- We envision a cubic macroscopic metal lump with a side length $L$ that defines the size of the box
+Building upon these assumptions, the model employs a hypothetical "particle in a box" scenario to represent the system. We envision a cubic macroscopic metal lump with a side length $L$ that defines the size of the box
   
-  ![electronic_properties_of_solid_1.png|300](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_1.png)
-- The independent electron assumption enables the calculation of wavefunctions and eigenvalues for one conduction electron, treating other electrons as if absent
+  ![eps-1.svg|400](/images/topics/electronic-properties-of-solids/eps-1.svg)
+
+The independent electron assumption enables the calculation of wavefunctions and eigenvalues for one conduction electron, treating other electrons as if they were absent
 
 $$
 \small \text{inside the box} \\ \boxed{\left[-\frac{\hbar^{2}}{2m}\times\left(\frac{\partial^{2}}{\partial x^{2}}+\frac{\partial^{2}}{\partial y^{2}}+\frac{\partial^{2}}{\partial z^{2}}\right)+0\right]\Psi(x,y,z) = E \times\Psi(x,y,z)}
 \\   \\ \text{outside the box} \\ \boxed{\left[-\frac{\hbar^{2}}{2m}\times\left(\frac{\partial^{2}}{\partial x^{2}}+\frac{\partial^{2}}{\partial y^{2}}+\frac{\partial^{2}}{\partial z^{2}}\right)+\infty\right]\Psi(x,y,z) = E \times\Psi(x,y,z)}
 $$
 
-- The resulting energy levels calculated from one electron are then populated using the Pauli Exclusion Principle
+The resulting energy levels calculated from one electron are then populated using the Pauli Exclusion Principle
 
 $$
 E=\frac{h^2}{8m_{e}L^2}\left(n_x^2+n_y^2+n_z^2\right)\begin{cases}E & \footnotesize\text{Eigen Energy} \\ h & \footnotesize\text{Planck's Constant} \\ n_x,n_y,n_z & \footnotesize\text{Quantum Numbers} \\ m_e & \footnotesize\text{Mass of Electron} \\ L & \footnotesize\text{Length of Box}\end{cases}
@@ -42,79 +39,88 @@ $$
 
 - $n_x$ , $n_y$ and $n_z$ are the quantum numbers that define the system and they can only take positive integer values
 
-It is convenient to represent the different energy levels in a graphical way by thinking of each combination of quantum number ${n_x , n_y , n_z}$ as a point in a cubic lattice
+It is convenient to represent the different energy levels in a graphical way by thinking of each combination of quantum number ${n_x , n_y , n_z}$ as a point in a cubic lattice. Such a space is called the $k$-space
 
-- Such a space is called the $k$-space
+![eps-2.svg|400](/images/topics/electronic-properties-of-solids/eps-2.svg)
 
-![electronic_properties_of_solid_2.png|300](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_2.png)
-
-- If the spacing of points in the imaginary lattice is one unit, the point representing a particular state is found at a distance $R$ from the origin given by
+Suppose the spacing of points in the imaginary lattice is one unit, the point representing a particular state is found at a distance $R$ from the origin given by
 
 $$
 R^2=(n_x^2+n_y^2+n_z^2)=\Big(\frac{8m_e L^2}{h^2}\Big)\times E
 $$
 
-- Thus all points in the lattice with the same distance $R$ from the origin represents degenerate energy levels
+Thus all points in the lattice with the same distance $R$ from the origin represents degenerate energy levels
 
-![electronic_properties_of_solid_3.png|300](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_3.png)
-
-The energy of the highest occupied state is called the Fermi Energy $E_F$ and we shall derive an expression for it
+![eps-3.png|300](/images/topics/electronic-properties-of-solids/eps-3.png)
+<details>
+<summary>The energy of the highest occupied state is called the Fermi Energy $E_F$</summary>
 
 - Since only positive values of ${n_x , n_y , n_z}$ are allowed, the number of orbitals below $E_F$ can be found by counting the points inside the positive octant of a sphere of radius $R_F$
-- Since the distance between the points is 1, the number of points within the octant is simply the volume of the octant
+- Moreover, the distance between the points is 1, so the number of points within the octant is simply the volume of the octant
 
 $$
 \begin{aligned}\text{Number of Points}&=\frac{1}{8}\times \frac{4}{3}πR_F^3 \\\\ & = \frac{π}{6}\left(\frac{8m_{e}L^2}{h^2}\times E_F\right)^{\frac{3}{2}} \end{aligned}
 $$
 
-- The Pauli Exclusion Principle tells us that the total number of electrons ( $N$ ) is twice that of the orbitals
+The Pauli Exclusion Principle tells us that the total number of electrons ( $N$ ) is twice that of the orbitals
 
 $$
 \begin{aligned}N  & = 2\times \frac{π}{6}\left(\frac{8m_{e}L^2}{h^2}\times E_F\right)^{\frac{3}{2}} \\\\ & = \frac{π}{3}\left(\frac{8m_{e}L^2}{h^2}\times E_F\right)^{\frac{3}{2}} \end{aligned}
 $$
 
-- Rearranging for $E_F$
+Rearranging for $E_F$
 
 $$
 E_F=\frac{h^2}{2m_e}\times \left(\frac{3}{8π}\times\frac{N}{L^3}\right)^{\frac{2}{3}}
 $$
 
-- $L^3$ is just the volume of the box, so $\frac{N}{L^3}$ is equal to the density of electrons $\rho$
+$L^3$ is just the volume of the box, so $\frac{N}{L^3}$ is equal to the density of electrons $\rho$
+
+---
 
 $$
 \begin{aligned}E_F&=\frac{h^2}{2m_e}\times \left(\frac{3}{8π}\rho\right)^{\frac{2}{3}} \\\\ & = \frac{\hbar^2}{2m_e}\left(3π^2\rho\right)^{\frac{2}{3}}\end{aligned}
 $$
 
-- Since $E_F=\frac{\hbar^2k_F^2}{2m_e}$, the Fermi wavevector (the radius of the Fermi sphere, $k_F=\frac{\pi}{L}R_F$) is
+</details>
+
+Since $E_F=\frac{\hbar^2k_F^2}{2m_e}$, the Fermi wavevector (the radius of the Fermi sphere, $k_F=\frac{\pi}{L}R_F$) is
 
 $$
 k_F=\Big(3π^2\rho\Big)^{\frac{1}{3}}
 $$
 
-Note that since $L$ is very large, the energy difference between successive eigenvalues becomes very small
-
-- Therefore the quantization condition on $k$ is not very significant, and its main use is that it enables us to keep track of the number of eigenstates in a region of k space
+Note that since $L$ is very large, the energy difference between successive eigenvalues becomes very small. Therefore the quantization condition on $k$ is not very significant, and its main use is that it enables us to keep track of the number of eigenstates in a region of k space
 
 ### Distribution of Electrons
 
 **Density of Available States**
 
-The distribution of available orbitals in a material is not uniform across all energy levels
-
-- Some energy levels may have a concentration of more degenerate orbitals
+The distribution of available orbitals in a material is not uniform across all energy levels, some energy levels may have a concentration of more degenerate orbitals
 
 To quantitatively describe the distribution of these energy levels, we introduce the concept of the density of available states, denoted as $N(E)$
 
-- $N(E)$ represents the number of available states per unit energy at an energy of $E$, per unit volume
-- Mathematically, we can define it as
+<details>
+<summary>$N(E)$ represents the number of available states per unit energy at an energy of $E$, per unit volume</summary>
 
-$$
-\begin{aligned}N(E)&=\frac{1}{L^3}\frac{dN}{dE} \\\\ & = \frac{1}{L^3}\frac{d}{dE}\frac{π}{3}\left(\frac{8m_{e}L^2}{h^2}\times E\right)^{\frac{3}{2}} \\\\ & = 4π\left(\frac{2m_e}{h^2}\right)^{\frac{3}{2}}\times E^{\frac{1}{2}}\end{aligned}
-$$
+The density of state can be defined as the volume-normalized rate of change of the number of states with respect to energy
+$$N(E)=\frac{1}{L^3}\frac{dN}{dE}$$
 
-- Plotting this function provides insight into the distribution of energy levels
+Substituting in the expression of $N$ derived earlier
 
-![electronic_properties_of_solid_4.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_4.png)
+$$N(E)=\frac{1}{L^3}\frac{dN}{dE} = \frac{1}{L^3}\frac{d}{dE}\frac{π}{3}\left(\frac{8m_{e}L^2}{h^2}\times E\right)^{\frac{3}{2}}$$
+
+Performing the derivative gives us
+
+---
+
+$$N(E)=4π\left(\frac{2m_e}{h^2}\right)^{\frac{3}{2}}\times E^{\frac{1}{2}}$$
+
+</details>
+
+Plotting this function provides insight into the distribution of energy levels
+
+![eps-4.png|450](/images/topics/electronic-properties-of-solids/eps-4.png)
 
 **Fermi-Dirac distribution**
 
