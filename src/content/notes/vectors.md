@@ -225,6 +225,9 @@ $$
 $$
 As such, the length of a vector can be defined in terms of its own dot product
 $$
+
+---
+
 ||\overrightarrow{\text{vector}}||=\sqrt{\overrightarrow{\text{vector}} \ \ \bullet  \ \ \overrightarrow{\text{vector}}}
 $$
 
@@ -232,26 +235,20 @@ $$
 
 ### Orthonormal Basis
 
-Just like the previous two vector operations, we can describe the dot product mathematically by using a basis
+Just like the previous two vector operations, we can describe the dot product mathematically by using a basis. 
 
-- Doing so allows us to compute it without having to draw the diagrams
+<details>
+<summary>$\overrightarrow{U} \ \ \bullet  \ \ \overrightarrow{W}$</summary>
 
-We can define the dot product using basis vectors
-
-$$
-\overrightarrow{U} \ \ \bullet  \ \ \overrightarrow{W}
-$$
-
-- We first expand the two vectors in terms of the same basis
+We first expand the two vectors in terms of the same basis
 
 $$
 \scriptsize(u_1 \overrightarrow{\scriptsize\text{ basis 1 }}+u_2 \overrightarrow{\scriptsize\text{ basis 2 }}+u_3 \overrightarrow{\scriptsize\text{ basis 3 }}+\cdots+ u_n \overrightarrow{\scriptsize\text{ basis n }}) \ \bullet  \ \scriptsize(w_1 \overrightarrow{\scriptsize\text{ basis 1 }}+w_2 \overrightarrow{\scriptsize\text{ basis 2 }}+w_3 \overrightarrow{\scriptsize\text{ basis 3 }}+\cdots+ w_n \overrightarrow{\scriptsize\text{ basis n }})
 $$
 
-- Distributing the dot product will give us
+Distributing the dot product will give us
 
-<details>
-<summary>All n² terms of the expansion</summary>
+---
 
 $$
 \scriptsize u_{1}w_{1}(\overrightarrow{\scriptsize\text{ basis 1 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 1 }})+u_{1}w_{2}(\overrightarrow{\scriptsize\text{ basis 1 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 2 }})+u_{1}w_{3}(\overrightarrow{\scriptsize\text{ basis 1 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 3 }})+\cdots+u_{1}w_{n}(\overrightarrow{\scriptsize\text{ basis 1 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis n }})
@@ -261,12 +258,9 @@ $$
 
 </details>
 
-- Our expansion complicated the situation from determining the dot product of two vectors to determining the dot product between the n basis vectors
+Our expansion complicated the situation from determining the dot product of two vectors to determining the dot product between the n basis vectors The issue with our initial attempt is that we tried to express the dot product in terms of the dot product of basis vectors, but we have no idea what the dot product between the basis vectors should be
 
-The issue with our initial attempt is that we tried to express the dot product in terms of the dot product of basis vectors, but we have no idea what the dot product between the basis vectors should be
-
-- We can improve the expansion if we choose a basis where the dot products between the basis vectors can be known without doing any calculation
-- Any two basis vectors in this chosen basis set must fall into one of the three special cases of dot product
+We can improve the expansion if we choose a basis where the dot products between the basis vectors can be known without doing any calculation. Any two basis vectors in this chosen basis set must fall into one of the three special cases of dot product
   
   ![vector-13.svg|420](/images/notes/vectors/vector-13.svg)
 - By definition, a basis set must be linearly independent, so no two basis vectors can be pointing in the same or opposite direction
@@ -281,7 +275,8 @@ $$
 \underbrace{\overrightarrow{\scriptsize\text{ basis i }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis j }}}_{i≠j}=0
 $$
 
-- Choosing an orthogonal basis to compute dot product will therefore greatly simplify the expansion
+<details>
+<summary>Choosing an orthogonal basis to compute dot product will therefore greatly simplify the expansion</summary>
 
 $$
 u_{1}w_{1}(\overrightarrow{\scriptsize\text{ basis 1 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 1 }})+u_{1}w_{2}(0)+u_{1}w_{3}(0)+\cdots+u_{1}w_{n}(0)
@@ -289,44 +284,37 @@ u_{1}w_{1}(\overrightarrow{\scriptsize\text{ basis 1 }} \ \ \bullet  \ \ \overri
 u_{n}w_{1}(0)+u_{n}w_{2}(0)+u_{n}w_{3}(0)+\cdots+u_{n}w_{n}(\overrightarrow{\scriptsize\text{ basis n }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis n }})
 $$
 
-- We have effectively reduced the number of terms from $n^2$ to $n$
+We have effectively reduced the number of terms from $n^2$ to $n$
 
 $$
 \scriptsize u_{1}w_{1}(\overrightarrow{\scriptsize\text{ basis 1 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 1 }})+u_{2}w_{2}(\overrightarrow{\scriptsize\text{ basis 2 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 2 }})+u_{3}w_{3}(\overrightarrow{\scriptsize\text{ basis 3 }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis 3 }})+\cdots+u_{n}w_{n}(\overrightarrow{\scriptsize\text{ basis n }} \ \ \bullet  \ \ \overrightarrow{\scriptsize\text{ basis n }})
 $$
 
-- Since a vector must be pointing in the same direction with itself, the dot product of the same vector amounts to squaring the length of said vector
+Since a vector must be pointing in the same direction with itself, the dot product of the same vector amounts to squaring the length of said vector
+
+---
 
 $$
 u_{1}w_{1}||\overrightarrow{\scriptsize\text{ basis 1 }}||^2+u_{2}w_{2}||\overrightarrow{\scriptsize\text{ basis 2 }}||^2+u_{3}w_{3}||\overrightarrow{\scriptsize\text{ basis 3 }}||^2+\cdots+u_{n}w_{n}||\overrightarrow{\scriptsize\text{ basis n }}||^2
 $$
 
-- Hence, when the length of each basis is known, the dot product between the two vectors will also be known
+</details>
 
-We can be even more ambitious and choose a basis that simplifies the above expression even further by controlling the length of the basis vectors as well
+Hence, when the length of each basis is known, the dot product between the two vectors will also be known
 
-- To make all the $||\overrightarrow{\scriptsize\text{ basis i }}||^2$ disappear, we simply have to choose orthogonal basis vectors with a length of 1
+
+We can be even more ambitious and choose a basis that simplifies the above expression even further by controlling the length of the basis vectors as well. To make all the $||\overrightarrow{\scriptsize\text{ basis i }}||^2$ disappear, we simply have to choose orthogonal basis vectors with a length of 1
 
 $$
 u_{1}w_{1}\times 1+u_{2}w_{2}\times 1+u_{3}w_{3}\times 1+\cdots+u_{n}w_{n}\times 1
 $$
 
 - This choice simplifies the computation to one where we simply have to add and multiply the corresponding components of the two vectors
-
-$$
-u_{1}w_{1}+u_{2}w_{2}+u_{3}w_{3}+\cdots+u_{n}w_{n}
-$$
-
 - The basis set where all the basis vectors are not only orthogonal to each other, but also of a length of 1, is called an orthonormal basis
 
-An orthonormal basis is far too convenient to use, so in most situations, it is the default choice of basis
+An orthonormal basis is far too convenient to use, so in most situations, it is the default choice of basis. Hence, whenever a vector is presented in its column form without specifying the basis, we can be quite sure that the implied basis is an orthonormal one
 
-- Hence, whenever a vector is presented in its column form without specifying the basis, we can be quite sure that the implied basis is an orthonormal one
-- In fact, we usually express the dot product in an orthonormal basis using the column vectors
-
-> [!result]
-> In an orthonormal basis, the dot product is the sum of the products of matching components:
->
-> $$
-> \overrightarrow{U} \bullet \overrightarrow{W} = \begin{bmatrix} u_1 \\ u_2 \\ \vdots \\ u_n \end{bmatrix} \bullet \begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_n \end{bmatrix} = u_{1}w_{1}+u_{2}w_{2}+\cdots+u_{n}w_{n}
-> $$
+$$
+\overrightarrow{U} \bullet \overrightarrow{W} = \begin{bmatrix} u_1 \\ u_2 \\ \vdots \\ u_n \end{bmatrix} \bullet \begin{bmatrix} w_1 \\ w_2 \\ \vdots \\ w_n \end{bmatrix} = u_{1}w_{1}+u_{2}w_{2}+\cdots+u_{n}w_{n}
+$$
+- In an orthonormal basis, the dot product is the sum of the products of matching components
