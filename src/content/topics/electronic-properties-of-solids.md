@@ -223,23 +223,23 @@ So far we have yet to specify which atomic orbital is used
 
 - Suppose $\phi_j(x)$ is the $2p_z$ orbital for the $j^{th}$ atom
   
-![eps-8.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+![eps-8.svg|450](/images/topics/electronic-properties-of-solids/eps-8.svg)
 
 $k=0$ and $k=\pm \frac{nπ}{a}$ are the two extremes, and we can in fact plot out how energies vary with $k$ values
 
-![eps-9.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+![eps-9.svg|450](/images/topics/electronic-properties-of-solids/eps-9.svg)
 
-![eps-10.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+![eps-10.svg|450](/images/topics/electronic-properties-of-solids/eps-10.svg)
 
-![eps-11.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+![eps-11.svg|450](/images/topics/electronic-properties-of-solids/eps-11.svg)
 
-![eps-12.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+![eps-12.svg|450](/images/topics/electronic-properties-of-solids/eps-12.svg)
 
-![eps-13.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+![eps-13.svg|450](/images/topics/electronic-properties-of-solids/eps-13.svg)
 
-![eps-14.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+![eps-14.svg|450](/images/topics/electronic-properties-of-solids/eps-14.svg)
 
-![eps-15.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+![eps-15.svg|450](/images/topics/electronic-properties-of-solids/eps-15.svg)
 
 - Due to the periodic nature of the lattice, we only need to plot $E(k)$ in that range to obtain all the information we need. By convention, the chosen range is $[-\frac{π}{a},+\frac{π}{a}]$ and is called the **first Brillouin zone**
 - Moreover, since $k$ here is introduced as a quantum number, it is necessary to limit its value to $\frac{-π}{a}≤k<\frac{π}{a}$, so as not to duplicate crystal orbitals
