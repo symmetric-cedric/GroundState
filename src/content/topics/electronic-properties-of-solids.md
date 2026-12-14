@@ -414,7 +414,7 @@ Rearranging it gives us
 
 ---
 
-$$m=\hbar^2\cdot\left(\mathrm{d}^2E}{\mathrm{d}k^2\right)^{-1}$$
+$$m=\hbar^2\cdot\left(\frac{\mathrm{d}^2E}{\mathrm{d}k^2}\right)^{-1}$$
 
 </details>
 
@@ -485,15 +485,16 @@ $$
 The charge carrier concentration increases with temperature. One may think that simply by converting the previous expressions to logarithmic form will allow us to plot a straight line graph of $\ln(n)$ or $\ln(p)$ against $\frac{1}{T}$
 
 $$
-\ln(n)=\frac{E_f-E_g}{k_B}\times\frac{1}{T}+\frac{3}{2}\ln\left[2\left(\frac{m_e^*k_B T}{2π\hbar^2}\right)\right] \\ \ \\ \ln(p)=\frac{-E_f}{k_B}\times\frac{1}{T}+\frac{3}{2}\ln\left[2\left(\frac{m_h^*k_B T}{2π\hbar^2}\right)\right]
+\ln(n)=\frac{E_f-E_g}{k_B}\times\frac{1}{T}+\ln(N_C) \\ \ \\ \ln(p)=\frac{-E_f}{k_B}\times\frac{1}{T}+\ln(N_V)
 $$
 
+- $N_C$ and $N_V$ are $2\left(\frac{m_e^*k_B T}{2π\hbar^2}\right)^{\frac{3}{2}}$ and $2\left(\frac{m_h^*k_B T}{2π\hbar^2}\right)^{\frac{3}{2}}$ respectively
 - However, the slope in both cases depends on $E_f$, which is a function of $T$, which will in turn make the plot non-linear.
 
 To get around this, we simply have to acknowledge that $n=p$ in intrinsic semiconductors and perform some algebraic manipulation
 
 $$
-\boxed{n_i=n=p=\sqrt{np}} \\ \ \\ \Downarrow \\ \ \\ \boxed{\ln(n_i)=\frac{-E_g}{2k_B}\times \frac{1}{T}+\ln(\text{constant})}
+\boxed{n_i=n=p=\sqrt{np}} \\ \ \\ \Downarrow \\ \ \\ \boxed{\ln(n_i)=\frac{-E_g}{2k_B}\times \frac{1}{T}+\ln(\text{N_CN_V})}
 $$
 
 - When we plot it out now, the graph will be essentially linear since the exponential term dominates over the weak $T^{\frac{3}{2}}$ dependence of $N_CN_V$
@@ -606,7 +607,7 @@ $$
 
 The carrier concentration varies with temperature
 
-![eps-25.svg|450](/images/topics/electronic-properties-of-solids/eps-25.svg)
+![eps-34.svg|450](/images/topics/electronic-properties-of-solids/eps-34.svg)
 
 - In the extrinsic regime, the increase in carrier concentration is due to thermal excitation from valence band to acceptor levels
 
@@ -628,38 +629,64 @@ $$
 
 It turns out the Fermi energy also varies drastically with temperature
 
-![eps-26.svg|450](/images/topics/electronic-properties-of-solids/eps-26.svg)
-
 - In the extrinsic regime, $E_f≈\frac{E_a}{2}$, halfway between the valence band and the acceptor level
 - In the saturation regime, $E_f$ increases
 - In the intrinsic regime, $E_f = \frac{E_g}{2}+\frac{3}{4}k_B T\ln\left(\frac{m_h^*}{m_e^*}\right)$
 
 **p-n Junction**
 
-The free energy of the conduction band electrons depends on their concentration
 
-- Upon some algebraic manipulation, we will obtain
+<details>
+<summary>The free energy of the conduction band electrons depends on their concentration</summary>
+
+Recall the expression for the concentration of electron in the conduction band
 
 $$
-n=N_C e^{\frac{E_f-E_g}{k_B T}} \\ \ \\ \Downarrow \\ \ \\ \ln(n)=\ln(N_C)+\frac{E_f-E_g}{k_B T} \\ \ \\ \Downarrow \\ \ \\ E_f = E_g + k_B T \ln\left(\frac{n}{N_C}\right)
+n=N_C e^{\frac{E_f-E_g}{k_B T}}
 $$
 
-- We can then compare it to the expression of chemical potential in solution
+Rearranging it gives us
+
+$$
+\ln(n)=\ln(N_C)+\frac{E_f-E_g}{k_B T}
+$$
+
+We can thus write the Fermi level as
+
+---
+
+$$
+E_f = E_g + k_B T \ln\left(\frac{n}{N_C}\right)
+$$
+
+</details>
+
+We can then compare it to the expression of chemical potential in solution
 
 $$
 \mu=\mu^o + k_B T\ln[A]
 $$
 
-- The free energy of electrons in the conduction band is given not by $E_g$ but by $E_f$
-- **Electrical voltage is determined by difference in $E_f$ not band energies**
+- The free energy of electrons in the conduction band is given not by $E_g$ but by $E_f$. This reveals another definition of Fermi-level, it is the electrochemical potential of a system
+- Electrical voltage is determined by difference in $E_f$ not band energies
 
 An interesting phenomenon arises when we connect a p-type semiconductor to an n-type semiconductor
 
 - When they are separated, they have different Fermi energy because they clearly have different concentration of conduction band electrons
   
-  ![electronic_properties_of_solid_32.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_32.png)
+![eps-25.svg|450](/images/topics/electronic-properties-of-solids/eps-25.svg)
+
 - Upon contact, the diffusion of carriers in the junction eliminates the holes and conduction electrons in that region, leading to a depletion layer with virtually no carriers
-  
+
+
+![eps-26.svg|450](/images/topics/electronic-properties-of-solids/eps-26.svg)
+![eps-27.svg|450](/images/topics/electronic-properties-of-solids/eps-27.svg)
+![eps-28.svg|450](/images/topics/electronic-properties-of-solids/eps-28.svg)
+![eps-29.svg|450](/images/topics/electronic-properties-of-solids/eps-29.svg)
+![eps-30.svg|450](/images/topics/electronic-properties-of-solids/eps-30.svg)
+![eps-31.svg|450](/images/topics/electronic-properties-of-solids/eps-31.svg)
+![eps-32.svg|450](/images/topics/electronic-properties-of-solids/eps-32.svg)
+
   ![electronic_properties_of_solid_33.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_33.png)
 - Within the depletion layer, the ionised dopants are no longer balanced by carriers, and their charges set up a contact potential ( $\phi$ )
   
