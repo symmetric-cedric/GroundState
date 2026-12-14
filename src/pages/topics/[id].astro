@@ -36,6 +36,7 @@ const uses = topic.data.drawsOn.map((id) => g.byId.get(id)!);
   .crumb { margin: 0 0 14px; font-family: var(--mono); font-size: 13px; }
   h1 { margin: 0; font-weight: 800; font-size: clamp(36px, 6vw, 56px); line-height: 1.05; letter-spacing: -1.5px; }
   .teaser { margin: 14px 0 0; font-size: 20px; color: var(--text-2); }
+  .teaser + .prose { margin-top: 44px; }
   .panel { margin: 28px 0 36px; padding: 20px; border-radius: 14px; border: 1px solid rgba(180, 151, 255, 0.35); background: rgba(180, 151, 255, 0.06); }
   .panel .eyebrow { margin-bottom: 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
