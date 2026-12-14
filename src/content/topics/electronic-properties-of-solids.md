@@ -51,7 +51,7 @@ $$
 
 Thus all points in the lattice with the same distance $R$ from the origin represents degenerate energy levels
 
-![eps-3.png|300](/images/topics/electronic-properties-of-solids/eps-3.png)
+![eps-3.svg|300](/images/topics/electronic-properties-of-solids/eps-3.svg)
 <details>
 <summary>The energy of the highest occupied state is called the Fermi Energy $E_F$</summary>
 
@@ -120,7 +120,7 @@ $$N(E)=4π\left(\frac{2m_e}{h^2}\right)^{\frac{3}{2}}\times E^{\frac{1}{2}}$$
 
 Plotting this function provides insight into the distribution of energy levels
 
-![eps-4.png|450](/images/topics/electronic-properties-of-solids/eps-4.png)
+![eps-4.svg|450](/images/topics/electronic-properties-of-solids/eps-4.svg)
 
 **Fermi-Dirac distribution**
 
@@ -132,11 +132,11 @@ $$
 
 - At $0 K$, $P(E,T)$ is 1 for $E<E_{F}$, but 0 for $E > E_{F}$ and $\frac{1}{2}$ at $E = E_F$
 
-![electronic_properties_of_solid_5.png|250](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_5.png)
+![eps-5.svg|450](/images/topics/electronic-properties-of-solids/eps-5.svg)
 
 - With increasing temperature, the probability of electrons occupying energy levels of $E>E_F$ increases, resulting in a broadening of the distribution
   
-  ![electronic_properties_of_solid_6.png|250](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_6.png)
+  ![eps-6.svg|350](/images/topics/electronic-properties-of-solids/eps-6.svg)
 
 We can generalize the initial definition of Fermi Energy to temperatures beyond absolute zero
 
@@ -159,7 +159,7 @@ $$
 N_O(E,T)=N(E)\times P(E,T)
 $$
 
-![electronic_properties_of_solid_7.png|250](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_7.png)
+![eps-7.svg|350](/images/topics/electronic-properties-of-solids/eps-7.svg)
 
 - Often we approximate electrons are only excited from occupied states into unoccupied states within a range of $\sim 2k_{B}T$ from $E_F$
 
@@ -175,11 +175,11 @@ The conduction property of solid emerges as a result of an external electric fie
 
 - In the absence of an external field, the Fermi sphere exhibits symmetry since electrons move in random directions with random velocities, resulting in an average velocity over the sphere of 0. Consequently, there is no net conduction
 
-![electronic_properties_of_solid_8.png|250](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_8.png)
+![eps-8.svg|250](/images/topics/electronic-properties-of-solids/eps-8.svg)
 
 - The introduction of an external field induces an energy shift in electrons, moving them from states below $E_F$ in one direction to states above $E_F$ in another. This shift facilitates net electron motion (conduction) and gives rise to an asymmetric Fermi sphere
 
-![electronic_properties_of_solid_9.png|250](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_9.png)
+![eps-9.svg|250](/images/topics/electronic-properties-of-solids/eps-9.svg)
 
 - Notably, the effectiveness of this process relies on the presence of unoccupied states above $E_F$
 
