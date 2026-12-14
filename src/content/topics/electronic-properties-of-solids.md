@@ -266,54 +266,50 @@ The extra dimension allows for bonding and antibonding interactions to happen at
 
 Therefore there is a unique set of values in the range $-\frac{\pi}{a} \leq k_{x}, k_{y} \leq \frac{\pi}{a}$
 
-![eps-13.svg|450](/images/topics/electronic-properties-of-solids/eps-13.svg)
-
 - In the $s$ band, $\Gamma < X (=Y) < M$ (The opposite is true for the $p$ band)
 
-As $N(E)$ is proportional to the inverse slope of the bands
+As $N(E)$ is proportional to the inverse slope of the bands, steep bands (large overlap) correspond to a small $N(E)$, and flat bands (small overlap) correspond to a large $N(E)$
 
-- Steep bands (large overlap) correspond to a small $N(E)$, and flat bands (small overlap) correspond to a large $N(E)$
+![eps-13.svg|450](/images/topics/electronic-properties-of-solids/eps-13.svg)
   
 
 ### Nearly-Free Electron Theory
 
-![eps-14.svg|450](/images/topics/electronic-properties-of-solids/eps-14.svg)
-
-![eps-15.svg|450](/images/topics/electronic-properties-of-solids/eps-15.svg)
-
-
 As the name suggests, we employ the same solutions from the Free-Electron Theory to the Nearly-Free Electron Theory
-
-$$
-\Psi(x)=e^{ikx}
-$$
-
-- The corresponding energy is therefore given by
-
-$$
-E=\frac{\hbar^2}{2m_e}\times k^2
-$$
-
-We can express the wavefunction in terms of sine and cosine functions using Euler's theorem
 
 $$
 \Psi(x)=e^{ikx}=\cos(kx)+i \ \sin(kx)
 $$
 
-- Interesting phenomena arise when one consider the wavefunction at $k=\pm\frac{nπ}{a}$, where $n$ is an integer
+The corresponding energy is therefore given by
 
-![electronic_properties_of_solid_19.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_19.png)
+$$
+E=\frac{\hbar^2}{2m_e}\times k^2
+$$
+
+Interesting phenomena arise when one consider the wavefunction at $k=\pm\frac{nπ}{a}$, where $n$ is an integer
+
+![eps-14.svg|450](/images/topics/electronic-properties-of-solids/eps-14.svg)
 
 - At these k values, the cosine function has its maximum electron density at the atomic positions, whereas the sine function has zero electron density there
 
 We can then plot the energy against $k$
 
-![electronic_properties_of_solid_20.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_20.png)
+![eps-15.svg|450](/images/topics/electronic-properties-of-solids/eps-15.svg)
 
 - The dashed curve is the parabola given by $E=\frac{\hbar^2}{2m_e}\times k^2$ for electrons at constant potential
 - The effect of the periodic potential is given by the blue curve, where the splitting at $k=\pm\frac{nπ}{a}$ is the energy difference between the sine and cosine function
 
-![electronic_properties_of_solid_21.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_21.png)
+
+![eps-16.svg|450](/images/topics/electronic-properties-of-solids/eps-16.svg)
+![eps-17.svg|450](/images/topics/electronic-properties-of-solids/eps-17.svg)
+![eps-18.svg|450](/images/topics/electronic-properties-of-solids/eps-18.svg)
+![eps-19.svg|450](/images/topics/electronic-properties-of-solids/eps-19.svg)
+![eps-20.svg|450](/images/topics/electronic-properties-of-solids/eps-20.svg)
+![eps-21.svg|450](/images/topics/electronic-properties-of-solids/eps-21.svg)
+![eps-22.svg|450](/images/topics/electronic-properties-of-solids/eps-22.svg)
+![eps-23.svg|450](/images/topics/electronic-properties-of-solids/eps-23.svg)
+
 
 We can think of the energy gaps in this model as being due to the strong interference of some electron wave in the lattice
 
