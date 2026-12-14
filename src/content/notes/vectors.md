@@ -228,6 +228,7 @@ $$
 
 ---
 
+$$
 ||\overrightarrow{\text{vector}}||=\sqrt{\overrightarrow{\text{vector}} \ \ \bullet  \ \ \overrightarrow{\text{vector}}}
 $$
 
