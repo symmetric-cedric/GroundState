@@ -67,6 +67,27 @@ Markdown and $$maths$$ as usual…
 It becomes a "Derivation" card with a Show button. Clicking it slides the derivation open, and the electron in the card's
 icon jumps up a level. Cards can sit inside each other.
 
+**Sandwich derivations (result always visible):** add a line with just `---` inside the card, with an
+empty line above and below it. The steps above the line collapse; whatever is below it stays on show
+under the title, labelled "Result", and the button reads "Show steps".
+
+```markdown
+<details>
+<summary>Normalising the sine basis</summary>
+
+step 1…
+
+step 2…
+
+---
+
+$$
+\boxed{\braket{\sin(\omega x)|\sin(\omega x)}=T}
+$$
+
+</details>
+```
+
 A note file with nothing below its frontmatter counts as "not written yet": it appears dashed on the
 map and home page but gets no page. The empty notes in `src/content/notes/` are placeholders from the
 design; rename, delete or fill them in to match your real curriculum.

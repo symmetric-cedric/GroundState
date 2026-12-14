@@ -164,3 +164,28 @@ a.chip:hover { color: var(--text); border-color: var(--text); }
 .dv-inner .katex-display { background: var(--bg); }
 .derivation.flash { box-shadow: 0 0 0 6px color-mix(in srgb, var(--dv) 16%, transparent); }
 @media (max-width: 600px) { .dv-meta { display: none; } .derivation > summary { gap: 12px; padding: 14px; } }
+
+/* Sandwich cards: title on top, collapsible steps in the middle, result always visible at the bottom */
+.dv-sandwich {
+  --dv: var(--accent);
+  margin: 28px 0; border-radius: 16px; background: color-mix(in srgb, var(--dv) 5%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--dv) 28%, transparent);
+  transition: border-color 0.25s, box-shadow 0.5s;
+}
+.dv-sandwich:hover { border-color: color-mix(in srgb, var(--dv) 55%, transparent); }
+.dv-sandwich:has(> .derivation.flash) { box-shadow: 0 0 0 6px color-mix(in srgb, var(--dv) 16%, transparent); }
+.dv-sandwich > .derivation { margin: 0; border: 0; background: none; box-shadow: none; }
+.dv-sandwich > .derivation .dv-inner { padding-bottom: 18px; }
+.dv-result {
+  position: relative; margin: 0 18px; padding: 16px 4px 18px;
+  border-top: 1px solid color-mix(in srgb, var(--dv) 35%, transparent);
+}
+.dv-result-label {
+  display: block; margin-bottom: 4px; font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--dv);
+}
+.dv-result > :nth-child(2) { margin-top: 0; }
+.dv-result > :last-child { margin-bottom: 0; }
+.dv-result .katex-display { background: var(--bg); }
+@media (max-width: 600px) { .dv-result { margin: 0 14px; } }
+

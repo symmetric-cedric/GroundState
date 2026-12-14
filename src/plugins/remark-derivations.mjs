@@ -8,6 +8,10 @@
 //   </details>
 //
 // into an animated "derivation" card. The Markdown inside is processed as normal.
+//
+// Sandwich cards: put a line with just --- (with a blank line above and below) inside the
+// card. Everything above it is the hidden steps; everything below it is the result, which
+// stays visible under the card's title even when the steps are collapsed.
 const OPEN = /^<details\b[^>]*>\s*(?:<summary>([\s\S]*?)<\/summary>)?\s*$/i;
 const SUMMARY = /^<summary>([\s\S]*?)<\/summary>\s*$/i;
 const CLOSE = /^<\/details>\s*$/i;
@@ -28,12 +32,16 @@ function countMath(nodes) {
 }
 
 function card(title, body) {
-  const eqs = countMath(body);
+  // A top-level --- splits the steps from the always-visible result.
+  const cut = body.findIndex((n) => n.type === 'thematicBreak');
+  const steps = cut >= 0 ? body.slice(0, cut) : body;
+  const result = cut >= 0 ? body.slice(cut + 1) : [];
+  const eqs = countMath(steps);
   const icon = el('span', 'dv-icon', [el('span', 'dv-l1'), el('span', 'dv-l2'), el('span', 'dv-dot')], { ariaHidden: 'true' });
   const text = el('span', 'dv-text', [el('span', 'dv-kicker', [txt('Derivation')]), el('span', 'dv-title', [txt(title)])]);
   const meta = el('span', 'dv-meta', eqs > 1 ? [txt(`${eqs} equation${eqs === 1 ? '' : 's'}`)] : []);
-  const btn = el('span', 'dv-btn', [el('span', 'dv-show', [txt('Show')]), el('span', 'dv-hide', [txt('Hide')]), el('span', 'dv-chev', [txt('▾')], { ariaHidden: 'true' })]);
-  return {
+  const btn = el('span', 'dv-btn', [el('span', 'dv-show', [txt(result.length ? 'Show steps' : 'Show')]), el('span', 'dv-hide', [txt(result.length ? 'Hide steps' : 'Hide')]), el('span', 'dv-chev', [txt('▾')], { ariaHidden: 'true' })]);
+  const details = {
     type: 'derivation',
     data: { hName: 'details', hProperties: { className: ['derivation'] } },
     children: [
@@ -41,7 +49,23 @@ function card(title, body) {
       {
         type: 'derivationBody',
         data: { hName: 'div', hProperties: { className: ['dv-body'] } },
-        children: [{ type: 'derivationInner', data: { hName: 'div', hProperties: { className: ['dv-inner'] } }, children: body }],
+        children: [{ type: 'derivationInner', data: { hName: 'div', hProperties: { className: ['dv-inner'] } }, children: steps }],
+      },
+    ],
+  };
+  if (!result.length) return details;
+  return {
+    type: 'derivationSandwich',
+    data: { hName: 'div', hProperties: { className: ['dv-sandwich'] } },
+    children: [
+      details,
+      {
+        type: 'derivationResult',
+        data: { hName: 'div', hProperties: { className: ['dv-result'] } },
+        children: [
+          { type: 'derivationResultLabel', data: { hName: 'span', hProperties: { className: ['dv-result-label'] }, hChildren: [txt('Result')] }, children: [] },
+          ...result,
+        ],
       },
     ],
   };
