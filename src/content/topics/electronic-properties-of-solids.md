@@ -423,59 +423,20 @@ Since the effective mass is related to the curvature of the energy band, the eff
 - This is because electrons occupy states near the bottom of the conduction band, whereas holes represent missing electrons near the top of the valence band.
 - The curvature of these two bands is generally different, meaning that electrons and holes respond differently to an applied electric field and therefore have different effective masses
 
-
-
-
-![eps-17.svg|450](/images/topics/electronic-properties-of-solids/eps-17.svg)
-![eps-18.svg|450](/images/topics/electronic-properties-of-solids/eps-18.svg)
-![eps-19.svg|450](/images/topics/electronic-properties-of-solids/eps-19.svg)
-![eps-20.svg|450](/images/topics/electronic-properties-of-solids/eps-20.svg)
-![eps-21.svg|450](/images/topics/electronic-properties-of-solids/eps-21.svg)
-![eps-22.svg|450](/images/topics/electronic-properties-of-solids/eps-22.svg)
-![eps-23.svg|450](/images/topics/electronic-properties-of-solids/eps-23.svg)
-**Electron Motions**
-
-Drift motion of electrons due to an electric field can be described with Drude model
-
-$$
-v_d= \mu F \footnotesize\begin{cases}v_d & \text{drift velocity} \\ \mu & \text{mobility} \\ F & \text{electric field}\end{cases}
-$$
-
-- We can express $\mu$ as
-
-$$
-\mu=\frac{e\tau}{m^*_e}
-$$
-
-- $\tau$ is the average time between scattering
-- $v_d$ and mobility increase with lower effective mass
-
-Random motion due to thermal energy can be modelled using the kinetic theory of gases
-
-$$
-\text{KE}=\frac{1}{2}m_e^*v_t^2=\frac{3}{2}k_B T
-$$
-
-- Rearranging it gives us the expression for $v_t$
-
-$$
-v_t=\left(\frac{3k_B T}{m_e^*}\right)^{\frac{1}{2}}
-$$
-
 **Types of semiconductors**
 
 There are two types of semiconductors, intrinsic and extrinsic
 
-- The intrinsic semiconductor serves as the quintessential prototype in semiconductor physics, encapsulating all the essential characteristics inherent to this class of materials
-- In contrast, extrinsic semiconductors can be envisioned as augmented versions of intrinsic semiconductors. They share the core attributes of intrinsic semiconductors but come with additional elements
+1. The intrinsic semiconductor serves as the quintessential prototype in semiconductor physics, encapsulating all the essential characteristics inherent to this class of materials
+2. In contrast, extrinsic semiconductors can be envisioned as augmented versions of intrinsic semiconductors. They share the core attributes of intrinsic semiconductors but come with additional elements
 
 ### Intrinsic Semiconductor
 
 The properties of semiconductors are characterized by two bands
 
-![electronic_properties_of_solid_23.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_23.png)
+![eps-17.svg|450](/images/topics/electronic-properties-of-solids/eps-17.svg)
 
-- By convention, we define **$E_V =0$**, which gives rise to the relations
+By convention, we define **$E_V =0$**, which gives rise to the relations
 
 $$
 E_V = 0 \\ \ \\E_C=E_g \\ \ \\ E_f = \frac{E_g}{2}+\frac{3}{4}k_B T\ln\left(\frac{m_h^*}{m_e^*}\right)
@@ -484,7 +445,8 @@ $$
 - $E_f=\frac{E_g}{2}$ at $0K$ or when $m_h^*=m_e^*$
 - In general $E_f≈\frac{E_g}{2}$ at modest temperatures
 
-**Carrier Concentration**
+<details>
+<summary>Carrier Concentration</summary>
 
 The positive and negative charge carrier concentration are defined as
 
@@ -492,59 +454,61 @@ $$
 n=\frac{1}{V}\int_{E_g}^{\infty}N_C(E)P(E,T)dE \\ \ \\ p=\frac{1}{V}\int_{-\infty}^{0}N_V(E)\Big[1-P(E,T)\Big]dE
 $$
 
-- $N_C$ and $N_V$ are the density of states in the conduction and valence band respectively
+$N_C$ and $N_V$ are the density of states in the conduction and valence band respectively
 
 $$
 N_C = \frac{V}{2π^2}\left[\frac{2m_e^*}{\hbar^2}\right]^{\frac{3}{2}}(E-E_g)^{\frac{1}{2}} \\ \ \\ N_V = \frac{V}{2π^2}\left[\frac{2m_h^*}{\hbar^2}\right]^{\frac{3}{2}}(-E)^{\frac{1}{2}}
 $$
 
-- $P(E,T)$ and $\Big[1-P(E,T)\Big]$ are the probabilities that a state is occupied or unoccupied
+$P(E,T)$ and $\Big[1-P(E,T)\Big]$ are the probabilities that a state is occupied or unoccupied
 
 $$
 P(E,T)=\frac{1}{1+e^{\frac{E-E_f}{k_B T}}}
 $$
 
-- Since the band gap in semiconductor is large such that $|E_C-E_f|>>k_B T$ and $|E_V-E_f|>>k_B T$, we can approximate the probabilities to
+Since the band gap in semiconductor is large such that $|E_C-E_f|>>k_B T$ and $|E_V-E_f|>>k_B T$, we can approximate the probabilities to
 
 $$
 P(E,T)≈e^{-\frac{E-E_f}{k_B T}} \ \ \text{for } E\geq E_g \\ \ \\ 1-P(E,T)≈e^{\frac{E-E_f}{k_B T}} \ \ \text{for } E\leq 0
 $$
 
-- Putting it all together, the concentrations of charge carriers are given by
+Putting it all together, the concentrations of charge carriers are given by
+
+---
 
 $$
 n=2\left(\frac{m_e^*k_B T}{2π\hbar^2}\right)^{\frac{3}{2}}e^{\frac{E_f-E_g}{k_B T}} \\ \ \\ p=2\left(\frac{m_h^*k_B T}{2π\hbar^2}\right)^{\frac{3}{2}}e^{\frac{-E_f}{k_B T}}
 $$
 
-The charge carrier concentration increases with temperature
+</details>
 
-- One may think that simply by converting the previous expressions to logarithmic form will allow us to plot a straight line graph of $\ln(n)$ or $\ln(p)$ against $\frac{1}{T}$
-- Here $N_C$ and $N_V$ stand for the prefactors $2\left(\frac{m^*k_B T}{2π\hbar^2}\right)^{\frac{3}{2}}$ in front of the exponentials, called the effective densities of states
-
-$$
-\ln(n)=\frac{E_f-E_g}{k_B}\times\frac{1}{T}+\ln(N_C) \\ \ \\ \ln(p)=\frac{-E_f}{k_B}\times\frac{1}{T}+\ln(N_V)
-$$
-
-- However, the slope in both cases depends on $E_f$, which is a function of $T$, which will in turn make the plot non-linear
-- To get around this, we simply have to acknowledge that $n=p$ in intrinsic semiconductors and perform some algebraic manipulation
+The charge carrier concentration increases with temperature. One may think that simply by converting the previous expressions to logarithmic form will allow us to plot a straight line graph of $\ln(n)$ or $\ln(p)$ against $\frac{1}{T}$
 
 $$
-\boxed{\underbrace{n_i}_{\text{carrier concentration}}=n=p=\sqrt{np}=\underbrace{\sqrt{N_CN_V}}_{A}e^{\frac{-E_g}{2k_B T}}} \\ \ \\ \Downarrow \\ \ \\ \boxed{\ln(n_i)=\frac{-E_g}{2k_B}\times \frac{1}{T}+\ln(A)}
+\ln(n)=\frac{E_f-E_g}{k_B}\times\frac{1}{T}+\frac{3}{2}\ln\left[2\left(\frac{m_e^*k_B T}{2π\hbar^2}\right)\right] \\ \ \\ \ln(p)=\frac{-E_f}{k_B}\times\frac{1}{T}+\frac{3}{2}\ln\left[2\left(\frac{m_h^*k_B T}{2π\hbar^2}\right)\right]
+$$
+
+- However, the slope in both cases depends on $E_f$, which is a function of $T$, which will in turn make the plot non-linear.
+
+To get around this, we simply have to acknowledge that $n=p$ in intrinsic semiconductors and perform some algebraic manipulation
+
+$$
+\boxed{n_i=n=p=\sqrt{np}} \\ \ \\ \Downarrow \\ \ \\ \boxed{\ln(n_i)=\frac{-E_g}{2k_B}\times \frac{1}{T}+\ln(\text{constant})}
 $$
 
 - When we plot it out now, the graph will be essentially linear since the exponential term dominates over the weak $T^{\frac{3}{2}}$ dependence of $N_CN_V$
   
-  ![electronic_properties_of_solid_24.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_24.png)
+![eps-18.svg|450](/images/topics/electronic-properties-of-solids/eps-18.svg)
 
 ### Extrinsic Semiconductor
 
-Intrinsic carrier concentrations in semiconductors are too low to yield the current densities required for most practical applications
-
-- Orders of magnitude increases in concentration can be obtained by doping with electrically active impurities ( doping )
+Intrinsic carrier concentrations in semiconductors are too low to yield the current densities required for most practical applications. Orders of magnitude increases in concentration can be obtained by doping with electrically active impurities ( doping )
 
 There are two types of doping
 
-- n-type doping and p-type doping
+1. n-type doping
+2. p-type doping
+
 
 **n-type doping**
 
@@ -554,18 +518,20 @@ n-type doping happens by fitting an impurity atom which has one more valence ele
 
 When the impurity atom is electrically neutral, the extra electron is loosely attracted to it
 
+![eps-19.svg|450](/images/topics/electronic-properties-of-solids/eps-19.svg)
+
 - This is because this electron is not really functioning in a valence bond to hold the crystal together
 - Hence, its ionization energy is very small compared to those involved in bonding
 
 We can easily promote this extra electron to the conduction band
+
+![eps-20.svg|450](/images/topics/electronic-properties-of-solids/eps-20.svg)
 
 - Upon promoting the electron, the impurity atom will bear a positive charge
 - Since the positive ion left behind now has exactly the same number of electrons around it as the host atoms, no hole is formed
 - In other words, the charge carriers that arise from this phenomenon are all negatively charged
 
 We can model the behaviour of the electron using the Bohr model with two modifications
-
-![electronic_properties_of_solid_25.png|150](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_25.png)
 
 1. Including a dielectric constant ( $\epsilon$ ) of semiconductor
 
@@ -574,23 +540,16 @@ We can model the behaviour of the electron using the Bohr model with two modific
 
 2. We use effective mass of electron
 
-- This is because electrons behave as though they have a different mass in solids
-
 Upon making the modification, we will obtain
 
 $$
 {\footnotesize\text{Donor } \bf{ionization} \text{ energy}}\\ \boxed{E_d=\frac{m_e^*e^4}{32π^2\epsilon^2\epsilon_0^2\hbar^2}} \\ \ \\ {\footnotesize\text{Bohr radius}}\\ \boxed{a=\frac{4\pi\epsilon\epsilon_0\hbar^2}{m_e^* e^2}}
 $$
 
-The introduction of the donor level changes the behaviour of the semiconductor
-
-![electronic_properties_of_solid_26.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_26.png)
-
-- Increased temperature leads to ionisation of the impurity electrons and thermal excitation into the conduction band, which give rise to conductivity
 
 The carrier concentration varies with temperature
 
-![electronic_properties_of_solid_27.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_27.png)
+![eps-21.svg|450](/images/topics/electronic-properties-of-solids/eps-21.svg)
 
 - In the extrinsic regime, the increase in carrier concentration is due to thermal excitation from donor levels to conduction band
 
@@ -612,7 +571,7 @@ $$
 
 It turns out the Fermi energy also varies drastically with temperature
 
-![electronic_properties_of_solid_28.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_28.png)
+![eps-22.svg|450](/images/topics/electronic-properties-of-solids/eps-22.svg)
 
 - In the extrinsic regime, $E_f≈E_g-\frac{E_d}{2}$, halfway between the donor level and the conduction band
 - In the saturation regime, $E_f$ decreases
@@ -626,27 +585,18 @@ p-type doping happens by fitting an impurity atom which has one less valence ele
 
 When neutral, the impurity atom fails to fill up the bond structure in its neighbourhood
 
+![eps-23.svg|450](/images/topics/electronic-properties-of-solids/eps-23.svg)
+
 - Since the bonding within the lattice is very strong, completing the bond structure at the cost of a neighboring bond will only cost very little energy
 
 We can easily promote electrons from the valence band to the acceptor level
 
+![eps-24.svg|450](/images/topics/electronic-properties-of-solids/eps-24.svg)
+
 - Upon promoting the electron, the impurity atom will bear a negative charge. But since the anion is fixed in place, it cannot carry charges
 - In other words, the charge carriers that arise from this phenomenon are all positively charged holes from the valence band
 
-We can model the behaviour of the holes using the Bohr model with two modifications
-
-![electronic_properties_of_solid_29.png|150](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_29.png)
-
-1. Including a dielectric constant ( $\epsilon$ ) of semiconductor
-
-- We know that the orbits of the hole must span across a few lattice sites since the energy needed to promote an electron to the acceptor level will be comparable to that needed to the conduction band if it orbits close to the impurity atom
-- The effective electric field experienced by the hole from the impurity atom is therefore shielded and a dielectric constant of the medium is needed to account for it
-
-2. We use effective mass of hole
-
-- This is because holes behave as though they have a different mass in solids
-
-Upon making the modification, we will obtain
+We can model the behaviour of the holes using the Bohr model the same assumptions as before
 
 $$
 {\footnotesize\text{Acceptor } \bf{ionization} \text{ energy}}\\ \boxed{E_a=\frac{m_h^*e^4}{32π^2\epsilon^2\epsilon_0^2\hbar^2}} \\ \ \\ {\footnotesize\text{Bohr radius}}\\ \boxed{a=\frac{4\pi\epsilon\epsilon_0\hbar^2}{m_h^* e^2}}
@@ -654,15 +604,9 @@ $$
 
 - the ionization energy of the hole can be regarded as the energy needed to remove it by promoting an electron to fill it up
 
-The introduction of the acceptor level changes the behaviour of the semiconductor
-
-![electronic_properties_of_solid_30.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_30.png)
-
-- Increased temperature leads to promotion of the valence band electrons to the acceptor level, which give rise to conductivity
-
 The carrier concentration varies with temperature
 
-![electronic_properties_of_solid_27.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_27.png)
+![eps-25.svg|450](/images/topics/electronic-properties-of-solids/eps-25.svg)
 
 - In the extrinsic regime, the increase in carrier concentration is due to thermal excitation from valence band to acceptor levels
 
@@ -684,7 +628,7 @@ $$
 
 It turns out the Fermi energy also varies drastically with temperature
 
-![electronic_properties_of_solid_31.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_31.png)
+![eps-26.svg|450](/images/topics/electronic-properties-of-solids/eps-26.svg)
 
 - In the extrinsic regime, $E_f≈\frac{E_a}{2}$, halfway between the valence band and the acceptor level
 - In the saturation regime, $E_f$ increases
