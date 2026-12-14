@@ -229,40 +229,32 @@ $k=0$ and $k=\pm \frac{nπ}{a}$ are the two extremes, and we can in fact plot ou
 
 ![eps-9.svg|450](/images/topics/electronic-properties-of-solids/eps-9.svg)
 
+Due to the periodic nature of the lattice, we only need to plot $E(k)$ in that range to obtain all the information we need. By convention, the chosen range is $[-\frac{π}{a},+\frac{π}{a}]$ and is called the **first Brillouin zone**
+
 ![eps-10.svg|450](/images/topics/electronic-properties-of-solids/eps-10.svg)
+
+- $k$ here is introduced as a quantum number, so it is necessary to limit its value to $\frac{-π}{a}≤k<\frac{π}{a}$, so as not to duplicate crystal orbitals
+
+  
+We can see that there is region of energy values that do not have a corresponding orbital. We refer to that as the band gap
 
 ![eps-11.svg|450](/images/topics/electronic-properties-of-solids/eps-11.svg)
 
-![eps-12.svg|450](/images/topics/electronic-properties-of-solids/eps-12.svg)
-
-![eps-13.svg|450](/images/topics/electronic-properties-of-solids/eps-13.svg)
-
-![eps-14.svg|450](/images/topics/electronic-properties-of-solids/eps-14.svg)
-
-![eps-15.svg|450](/images/topics/electronic-properties-of-solids/eps-15.svg)
-
-- Due to the periodic nature of the lattice, we only need to plot $E(k)$ in that range to obtain all the information we need. By convention, the chosen range is $[-\frac{π}{a},+\frac{π}{a}]$ and is called the **first Brillouin zone**
-- Moreover, since $k$ here is introduced as a quantum number, it is necessary to limit its value to $\frac{-π}{a}≤k<\frac{π}{a}$, so as not to duplicate crystal orbitals
-
-![electronic_properties_of_solid_14.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_14.png)
-
-- We can see that there is region of energy values that do not have a corresponding orbital
-
-![electronic_properties_of_solid_15.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_15.png)
-
 - The range of $E(k)$ (band dispersion) depends on the strength of neighboring AO interactions ($\sigma > \pi$)
+  
+
+
+
 
 **Extension to Two Dimensions**
 
-In 2D, we have $k_x$ and $k_y$ and their values are independent of each other
-
-- The Bloch Function in 2D for this model is now
+In 2D, we have $k_x$ and $k_y$ and their values are independent of each other. The Bloch Function in 2D for this model is now
 
 $$
 \psi(x,y) = \sum_{r,s}\exp(irk_{x}a + isk_{y}a)\phi_{r,s}(x,y)
 $$
 
-- And the wavelength in terms of $k_{x}, k_{y}$ is
+And the wavelength in terms of $k_{x}, k_{y}$ is
 
 $$
 \lambda = \frac{2\pi}{|k|} = \frac{2\pi}{(k_{x}^{2} + k_{y}^{2})^{\frac{1}{2}}}
@@ -270,20 +262,25 @@ $$
 
 The extra dimension allows for bonding and antibonding interactions to happen at the same time
 
-![electronic_properties_of_solid_16.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_16.png)
+![eps-12.svg|450](/images/topics/electronic-properties-of-solids/eps-12.svg)
 
-- Therefore there is a unique set of values in the range $-\frac{\pi}{a} \leq k_{x}, k_{y} \leq \frac{\pi}{a}$
-  
-  ![electronic_properties_of_solid_17.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_17.png)
+Therefore there is a unique set of values in the range $-\frac{\pi}{a} \leq k_{x}, k_{y} \leq \frac{\pi}{a}$
+
+![eps-13.svg|450](/images/topics/electronic-properties-of-solids/eps-13.svg)
+
 - In the $s$ band, $\Gamma < X (=Y) < M$ (The opposite is true for the $p$ band)
 
 As $N(E)$ is proportional to the inverse slope of the bands
 
 - Steep bands (large overlap) correspond to a small $N(E)$, and flat bands (small overlap) correspond to a large $N(E)$
   
-  ![electronic_properties_of_solid_18.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_18.png)
 
 ### Nearly-Free Electron Theory
+
+![eps-14.svg|450](/images/topics/electronic-properties-of-solids/eps-14.svg)
+
+![eps-15.svg|450](/images/topics/electronic-properties-of-solids/eps-15.svg)
+
 
 As the name suggests, we employ the same solutions from the Free-Electron Theory to the Nearly-Free Electron Theory
 
