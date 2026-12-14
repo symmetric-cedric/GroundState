@@ -14,7 +14,7 @@ The Free Electron Theory provides a successful and simplified departure from the
 
 Building upon these assumptions, the model employs a hypothetical "particle in a box" scenario to represent the system. We envision a cubic macroscopic metal lump with a side length $L$ that defines the size of the box
   
-  ![eps-1.svg|400](/images/topics/electronic-properties-of-solids/eps-1.svg)
+  ![eps-1.svg|500](/images/topics/electronic-properties-of-solids/eps-1.svg)
 
 The independent electron assumption enables the calculation of wavefunctions and eigenvalues for one conduction electron, treating other electrons as if they were absent
 
@@ -51,7 +51,7 @@ $$
 
 Thus all points in the lattice with the same distance $R$ from the origin represents degenerate energy levels
 
-![eps-3.svg|300](/images/topics/electronic-properties-of-solids/eps-3.svg)
+![eps-3.svg|500](/images/topics/electronic-properties-of-solids/eps-3.svg)
 <details>
 <summary>The energy of the highest occupied state is called the Fermi Energy $E_F$</summary>
 
@@ -118,9 +118,6 @@ $$N(E)=4π\left(\frac{2m_e}{h^2}\right)^{\frac{3}{2}}\times E^{\frac{1}{2}}$$
 
 </details>
 
-Plotting this function provides insight into the distribution of energy levels
-
-![eps-4.svg|450](/images/topics/electronic-properties-of-solids/eps-4.svg)
 
 **Fermi-Dirac distribution**
 
@@ -131,43 +128,33 @@ P(E,T) = \frac{1}{1 + e^{\frac{E-E_{F}}{k_{B}T}}}
 $$
 
 - At $0 K$, $P(E,T)$ is 1 for $E<E_{F}$, but 0 for $E > E_{F}$ and $\frac{1}{2}$ at $E = E_F$
-
-![eps-5.svg|450](/images/topics/electronic-properties-of-solids/eps-5.svg)
-
 - With increasing temperature, the probability of electrons occupying energy levels of $E>E_F$ increases, resulting in a broadening of the distribution
-  
-  ![eps-6.svg|350](/images/topics/electronic-properties-of-solids/eps-6.svg)
 
-We can generalize the initial definition of Fermi Energy to temperatures beyond absolute zero
-
-- Formally, the Fermi-level, as defined by the Fermi-Dirac distribution, is the energy at which the probability of occupancy is $\frac{1}{2}$
-- This is a characteristic that holds true at any temperature
-
-The Fermi-Dirac distribution serves as the counterpart to the Boltzmann distribution, specifically tailored for fermions within a band of states
-
-- For $E-E_F >> k_{B}T$, $P(E,T)$ reduces to the classical Boltzmann distribution
-- This explains why the 'tail' of the distribution at elevated temperatures closely resembles the Boltzmann distribution
+> [!result]
+> We can generalize the initial definition of Fermi Energy to temperatures beyond absolute zero
+>
+> - Formally, the Fermi-level, as defined by the Fermi-Dirac distribution, is the energy at which the probability of occupancy is $\frac{1}{2}$. This is a characteristic that holds true at any temperature
+> - The Fermi-Dirac distribution serves as the counterpart to the Boltzmann distribution, specifically tailored for fermions within a band of states. For $E-E_F >> k_{B}T$, $P(E,T)$ reduces to the classical Boltzmann distribution. This explains why the 'tail' of the distribution at elevated temperatures closely resembles the Boltzmann distribution
 
 **Density of Occupied States**
 
 Having constructed how available energy levels are distributed and how electrons are distributed at different energy and temperature, we are now in a position to devise the density of occupied states $N_O(E,T)$
 
-- $N_O(E,T)$ is the number of occupied orbitals of energy $E$ at temperature $T$
-- Mathematically, it is defined as the product of the density of available states and the Fermi-Dirac distribution
-
 $$
 N_O(E,T)=N(E)\times P(E,T)
 $$
 
-![eps-7.svg|350](/images/topics/electronic-properties-of-solids/eps-7.svg)
+- $N_O(E,T)$ is the number of occupied orbitals of energy $E$ at temperature $T$
+- Mathematically, it is defined as the product of the density of available states and the Fermi-Dirac distribution
+
+
+![eps-4.svg|450](/images/topics/electronic-properties-of-solids/eps-4.svg)
 
 - Often we approximate electrons are only excited from occupied states into unoccupied states within a range of $\sim 2k_{B}T$ from $E_F$
 
 **Effect of an Electric Field on Occupancy of States**
 
-Recall that conduction fundamentally arises from the net movement of electrons
-
-- To delve into the electron motion, let's transition our viewpoint from $k$-space to velocity space
+Recall that conduction fundamentally arises from the net movement of electrons. To understand the electron motion, we shall transition our viewpoint from $k$-space to velocity space
 - However, given the indirect relationships ( $p = \hbar k$ ) and ( $p = mv$ ) between $k$ and velocity via momentum, this spatial shift is essentially a rescaling process
 - In simpler terms, there is no substantial qualitative distinction between the two spaces
 
@@ -175,31 +162,31 @@ The conduction property of solid emerges as a result of an external electric fie
 
 - In the absence of an external field, the Fermi sphere exhibits symmetry since electrons move in random directions with random velocities, resulting in an average velocity over the sphere of 0. Consequently, there is no net conduction
 
-![eps-8.svg|250](/images/topics/electronic-properties-of-solids/eps-8.svg)
+![eps-5.svg|450](/images/topics/electronic-properties-of-solids/eps-5.svg)
 
 - The introduction of an external field induces an energy shift in electrons, moving them from states below $E_F$ in one direction to states above $E_F$ in another. This shift facilitates net electron motion (conduction) and gives rise to an asymmetric Fermi sphere
-
-![eps-9.svg|250](/images/topics/electronic-properties-of-solids/eps-9.svg)
-
 - Notably, the effectiveness of this process relies on the presence of unoccupied states above $E_F$
 
-## Other Theories and Band Structure
+## From Periodic Potential to Band Structure
 
-In the following two models, we will adopt an assumption of a periodic potential described by the equation
+We will look into two other models that also attempt to describe electronic motion in solid, both of them assumes a periodic potential
 
 $$
-V = V_{0} + V_{1}\cos\left(\frac{2\pi x}{a}\right)\footnotesize\begin{cases}V_0 & \text{constant potential in Free-Electron theory} \\ V_1 & \text{amplitude of periodic potential} \\ a & \text{lattice spacing}\end{cases}
+V = V_{0} + V_{1}\cos\left(\frac{2\pi x}{a}\right)
 $$
 
-- The potential is at its minimum when in proximity to the nuclei, as illustrated in the figure below
-  
-  ![electronic_properties_of_solid_10.png|250](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_10.png)
+- $V_0$ is the constant potential in Free-Electron theory
+- $V_1$ is the amplitude of periodic potential
+- $a$ is the lattice spacing
+
+
+The potential is at its minimum when in proximity to the nuclei
+
+![eps-6.svg|450](/images/topics/electronic-properties-of-solids/eps-6.svg)
 
 **Bloch's Theorem**
 
-Since the potential is periodic, the solution to the differential equation must satisfy Bloch's theorem
-
-- Bloch's theorem states that solutions to the Schrödinger equation in a periodic potential can be expressed as plane waves modulated by periodic functions
+Bloch's theorem states that solutions to the Schrödinger equation in a periodic potential can be expressed as plane waves modulated by periodic functions
 
 $$
 \Psi_k(x)= e^{ikx} u(x)
@@ -210,21 +197,19 @@ $$
 
 ### Crystal-Orbital Theory
 
-We treat crystal orbitals using LCAO approach and uses translational symmetry (due to unit cells) of the lattice to simplify them
-
-- The atomic orbitals on each atom $\{\phi_{0}, \phi_{1}, \phi_{2}, \cdots \}$ now form the periodic part of the Bloch function, with atom $j$ sitting at $x=ja$
+We treat crystal orbitals using LCAO approach and uses translational symmetry (due to unit cells) of the lattice to simplify them. The atomic orbitals on each atom $\{\phi_{0}, \phi_{1}, \phi_{2}, \cdots \}$ now form the periodic part of the Bloch function, with atom $j$ sitting at $x=ja$
 
 $$
 \psi(x) = \sum_{j}e^{ikja}\phi_{j}(x)
 $$
 
-- Interesting phenomena arise when we consider the situation of $k=0$ and $k=\pm\frac{nπ}{a}$, where $n = 1,3,5,7,9\cdots$
+Interesting phenomena arise when we consider the situation of $k=0$ and $k=\pm\frac{nπ}{a}$, where $n = 1,3,5\cdots$
 
 $$
 \boxed{\psi(x,k=0) = \sum_{j}e^{i(0)ja}\phi_{j}(x)=\sum_{j}\phi_{j}(x)} \\ \ \\ \boxed{\psi\left(x,k=\pm\frac{nπ}{a}\right) = \sum_{j}e^{\pm inπj}\phi_{j}(x)=\sum_{j}(-1)^j\phi_{j}(x)}
 $$
 
-- Their difference will be apparent once we expand the summation
+Their difference will be apparent once we expand the summation
 
 $$
 \boxed{\psi(x,k=0) =\phi_{1}(x)+\phi_{2}(x)+\phi_{3}(x)+\phi_{4}(x)+\phi_{5}(x)+\phi_{6}(x)+\cdots} \\ \ \\ \boxed{\psi\left(x,k=\pm\frac{nπ}{a}\right) =-\phi_{1}(x)+\phi_{2}(x)-\phi_{3}(x)+\phi_{4}(x)-\phi_{5}(x)+\phi_{6}(x)+\cdots}
@@ -232,16 +217,29 @@ $$
 
 So far we have yet to specify which atomic orbital is used
 
-- Suppose $\phi_j(x)$ is the $1s$ orbital for the $j^{th}$ atom
+- Suppose $\phi_j(x)$ is the $1s$ orbital for the $j^{th}$ atom:
   
-  ![electronic_properties_of_solid_11.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_11.png)
+![eps-7.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+
 - Suppose $\phi_j(x)$ is the $2p_z$ orbital for the $j^{th}$ atom
   
-  ![electronic_properties_of_solid_12.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_12.png)
+![eps-8.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
 
 $k=0$ and $k=\pm \frac{nπ}{a}$ are the two extremes, and we can in fact plot out how energies vary with $k$ values
 
-![electronic_properties_of_solid_13.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_13.png)
+![eps-9.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+
+![eps-10.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+
+![eps-11.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+
+![eps-12.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+
+![eps-13.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+
+![eps-14.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
+
+![eps-15.svg|450](/images/topics/electronic-properties-of-solids/eps-7.svg)
 
 - Due to the periodic nature of the lattice, we only need to plot $E(k)$ in that range to obtain all the information we need. By convention, the chosen range is $[-\frac{π}{a},+\frac{π}{a}]$ and is called the **first Brillouin zone**
 - Moreover, since $k$ here is introduced as a quantum number, it is necessary to limit its value to $\frac{-π}{a}≤k<\frac{π}{a}$, so as not to duplicate crystal orbitals
