@@ -629,6 +629,8 @@ $$
 
 It turns out the Fermi energy also varies drastically with temperature
 
+![eps-25.svg|450](/images/topics/electronic-properties-of-solids/eps-25.svg)
+
 - In the extrinsic regime, $E_f≈\frac{E_a}{2}$, halfway between the valence band and the acceptor level
 - In the saturation regime, $E_f$ increases
 - In the intrinsic regime, $E_f = \frac{E_g}{2}+\frac{3}{4}k_B T\ln\left(\frac{m_h^*}{m_e^*}\right)$
@@ -673,52 +675,45 @@ $$
 An interesting phenomenon arises when we connect a p-type semiconductor to an n-type semiconductor
 
 - When they are separated, they have different Fermi energy because they clearly have different concentration of conduction band electrons
-  
-![eps-25.svg|450](/images/topics/electronic-properties-of-solids/eps-25.svg)
+
+![eps-26.svg|450](/images/topics/electronic-properties-of-solids/eps-26.svg)
 
 - Upon contact, the diffusion of carriers in the junction eliminates the holes and conduction electrons in that region, leading to a depletion layer with virtually no carriers
 
-
-![eps-26.svg|450](/images/topics/electronic-properties-of-solids/eps-26.svg)
 ![eps-27.svg|450](/images/topics/electronic-properties-of-solids/eps-27.svg)
-![eps-28.svg|450](/images/topics/electronic-properties-of-solids/eps-28.svg)
-![eps-29.svg|450](/images/topics/electronic-properties-of-solids/eps-29.svg)
-![eps-30.svg|450](/images/topics/electronic-properties-of-solids/eps-30.svg)
-![eps-31.svg|450](/images/topics/electronic-properties-of-solids/eps-31.svg)
-![eps-32.svg|450](/images/topics/electronic-properties-of-solids/eps-32.svg)
 
-  ![electronic_properties_of_solid_33.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_33.png)
 - Within the depletion layer, the ionised dopants are no longer balanced by carriers, and their charges set up a contact potential ( $\phi$ )
+
+![eps-28.svg|450](/images/topics/electronic-properties-of-solids/eps-28.svg)
   
-  ![electronic_properties_of_solid_34.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_34.png)
 - Since Fermi energy is the same as free energy, they are aligned at equilibrium
 
 Depending on the external voltage applied, the electronic motion, and hence the current, will differ greatly
 
 **1. No bias ( equilibrium )**
 
-![electronic_properties_of_solid_35.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_35.png)
+![eps-29.svg|450](/images/topics/electronic-properties-of-solids/eps-29.svg)
 
 - $I_{\text{diffusion}}$ is the current due to electrons (with sufficient energy) diffusing from n to p region
 - $I_{\text{drift}}$ is the current due to the few electrons in the p region being swept to the n region by the built-in electric field in the junction
 
 **2. Forward bias ( n-side made negative )**
 
-![electronic_properties_of_solid_36.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_36.png)
+![eps-30.svg|450](/images/topics/electronic-properties-of-solids/eps-30.svg)
 
 - Voltage difference is reduced ( $\phi-V$ )
 - More electrons diffuse from n to p region with net flow of electrons
 
 **3. Reverse bias ( n-side made positive )**
 
-![electronic_properties_of_solid_37.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_37.png)
+![eps-31.svg|450](/images/topics/electronic-properties-of-solids/eps-31.svg)
 
 - Voltage difference is increased ( $\phi+V$ )
 - Fewer electrons diffuse from n to p region, so only the small drift current remains
 
 We are now in a position to plot out how the current changes with applied voltage
 
-![electronic_properties_of_solid_38.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_38.png)
+![eps-32.svg|450](/images/topics/electronic-properties-of-solids/eps-32.svg)
 
 - The current in the forward bias domain is given by
 
