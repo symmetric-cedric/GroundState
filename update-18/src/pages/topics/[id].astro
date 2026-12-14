@@ -1,0 +1,44 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { level, VIOLET } from '../../data/levels';
+import { getGraph, noteUrl, isWritten } from '../../lib/graph';
+
+export async function getStaticPaths() {
+  const g = await getGraph();
+  return g.topics.map((t) => ({ params: { id: t.id }, props: { id: t.id } }));
+}
+const g = await getGraph();
+const topic = g.topics.find((t) => t.id === Astro.props.id)!;
+const { Content } = await render(topic);
+const uses = topic.data.drawsOn.map((id) => g.byId.get(id)!);
+---
+<Base title={topic.data.title} description={topic.data.teaser} active="topics" accent={VIOLET}>
+  <article class="wrap art">
+    <p class="crumb"><a href="/topics/">Spectral lines</a></p>
+    <h1 class="display">{topic.data.title}</h1>
+    <p class="teaser">{topic.data.teaser}</p>
+    {uses.length > 0 && (
+      <div class="panel" data-pagefind-ignore>
+        <p class="eyebrow" style={`color: ${VIOLET}`}>Draws on</p>
+        <div class="chips">
+          {uses.map((n) => isWritten(n)
+            ? <a class="chip" href={noteUrl(n.id)}><span class="dot" style={`background: ${level(n.data.level).color}`} />{n.data.title}</a>
+            : <span class="chip planned"><span class="dot" style={`background: ${level(n.data.level).color}`} />{n.data.title}</span>)}
+        </div>
+      </div>
+    )}
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+<style>
+  .art { max-width: 840px; padding-top: 48px; padding-bottom: 80px; }
+  .crumb { margin: 0 0 14px; font-family: var(--mono); font-size: 13px; }
+  h1 { margin: 0; font-weight: 800; font-size: clamp(36px, 6vw, 56px); line-height: 1.05; letter-spacing: -1.5px; }
+  .teaser { margin: 14px 0 0; font-size: 20px; color: var(--text-2); }
+  .teaser + .prose { margin-top: 44px; }
+  .panel { margin: 28px 0 36px; padding: 20px; border-radius: 14px; border: 1px solid rgba(180, 151, 255, 0.35); background: rgba(180, 151, 255, 0.06); }
+  .panel .eyebrow { margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+</style>
