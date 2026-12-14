@@ -300,17 +300,6 @@ We can then plot the energy against $k$
 - The dashed curve is the parabola given by $E=\frac{\hbar^2}{2m_e}\times k^2$ for electrons at constant potential
 - The effect of the periodic potential is given by the blue curve, where the splitting at $k=\pm\frac{nπ}{a}$ is the energy difference between the sine and cosine function
 
-
-![eps-16.svg|450](/images/topics/electronic-properties-of-solids/eps-16.svg)
-![eps-17.svg|450](/images/topics/electronic-properties-of-solids/eps-17.svg)
-![eps-18.svg|450](/images/topics/electronic-properties-of-solids/eps-18.svg)
-![eps-19.svg|450](/images/topics/electronic-properties-of-solids/eps-19.svg)
-![eps-20.svg|450](/images/topics/electronic-properties-of-solids/eps-20.svg)
-![eps-21.svg|450](/images/topics/electronic-properties-of-solids/eps-21.svg)
-![eps-22.svg|450](/images/topics/electronic-properties-of-solids/eps-22.svg)
-![eps-23.svg|450](/images/topics/electronic-properties-of-solids/eps-23.svg)
-
-
 We can think of the energy gaps in this model as being due to the strong interference of some electron wave in the lattice
 
 - In fact, the corresponding wavelengths are those that satisfy the Bragg condition for diffraction of electrons by the lattice
@@ -356,34 +345,29 @@ Crystal Orbital Theory states that different LCAO are differentiated by differen
 
 ## Semiconductors
 
-Electrical conductivity arises from partially filled band
-
-- This is because electrons can move into unoccupied levels under influence of electric field, which results in net motion of charge
-- This allows us to categorize solids into three different types based on their band structures
+Electrical conductivity arises from partially filled band. This is because electrons can move into unoccupied levels under influence of electric field, which results in net motion of charge. We can therefore categorize solids into three different types based on their band structures
   
-  ![electronic_properties_of_solid_22.png|350](/images/topics/electronic-properties-of-solids/electronic_properties_of_solid_22.png)
+![eps-16.svg|450](/images/topics/electronic-properties-of-solids/eps-16.svg)
 
 One way to differentiate conductors from semiconductors is to examine how their conductivity change with temperature
 
-- A conductor's conductivity decreases with increasing temperature, as thermal vibrations (phonons) lead to an increase in scattering from ion cores and reduces electron mobility
+- A conductor's conductivity decreases with increasing temperature, as thermal vibrations in the lattice (phonons) lead to an increase in scattering from ion cores and reduces electron mobility
 - A semiconductor's conductivity increases exponentially with temperature due to promotion of electrons into empty band
 
 **Optical Properties**
 
-$$
-\boxed{E = \hbar\omega = h\nu = \frac{hc}{\lambda}}
-$$
+Photons with less energy than the band gap (wavelength longer than $\frac{hc}{E_g}$) cannot excite electrons into the conduction band, so they pass through the solid
 
-- Photons with less energy than the band gap (wavelength longer than $\frac{hc}{E_g}$) cannot excite electrons into the conduction band, so they pass through the solid
-
-The threshold for absorption is a method of determining $E_{g}$.
-
-- Note: $E(\text{eV}) = \frac{1240}{\lambda(\text{nm})}$ .
+- Photons with energy equal to or greater than the band gap can generally be absorbed, as the high density of states within the conduction band forms a near-continuous spectrum of available energy levels.
+- The threshold for absorption is a method of determining $E_{g}$.
 
 There are two types of band gaps with regards to optical excitation
 
-- Direct band gaps emerge when the maximum of the valence band and the minimum of the conduction band have the same $k$ value, which causes transition by light absorption and emission to be efficient
-- Indirect band gaps emerge when the maximum of the valence band and the minimum of the conduction band have the different $k$ value, so an optical transition requires a change in momentum / $k$, which has to come from absorbing or emitting a phonon. This makes light absorption / emission inefficient
+![eps-33.svg|450](/images/topics/electronic-properties-of-solids/eps-33.svg)
+
+1. Direct band gaps refers to those where the maximum of the valence band and the minimum of the conduction band have the same $k$ value
+2. Indirect band gaps refers to those where the maximum of the valence band and the minimum of the conduction band have the same $k$ value. Because the electron's momentum must change during the transition, a photon alone isn't enough—a phonon (lattice vibration) or defect must also be absorbed or emitted to conserve momentum.
+
 
 **Mechanism**
 
@@ -391,30 +375,64 @@ Conduction within semiconductors happens either via positive charge carrier or n
 
 - The negative charge carriers are the electrons, while the positive charge carriers are the vacant sites ( holes )
 - Total current is sum of electron and hole currents
-- Moreover, the conductivity is given by
+
+
+The total conductivity is given by
 
 $$
-\sigma=n|e|\mu_e+p|e|\mu_h\footnotesize\begin{cases}\sigma & \text{conductivity} \\ n & \text{concentration of electrons in conduction band} \\ p & \text{concentration of holes in valence band} \\ \mu_e & \text{mobility of electron} \\ \mu_h & \text{mobility of hole}\end{cases}
+\sigma=n|e|\mu_e+p|e|\mu_h
 $$
+
+- $n$ is the concentration of electrons in conduction band
+- $p$ is the concentration of holes in valence band
+- $\mu_e$ is the mobility of electron
+- $\mu_h$ is the mobility of hole
 
 **Effective Mass**
 
-Electrons in solids behave as though they have a different mass to that of a free electron
-
-- We therefore define an effective mass for both electrons ( $m_e^*$ ) and holes ( $m_h^*$ )
+Electrons in solids behave as though they have a different mass to that of a free electron. We therefore define an effective mass for both electrons ( $m_e^*$ ) and holes ( $m_h^*$ )
 - Effective masses of metals are similar to free electron mass but are very different for semiconductors
 
-Effective mass has a huge implication on the energy levels $E$, which in turns affects the density of states $N(E)$
+<details>
+<summary>The effective mass can be derived using Newton's Second Law</summary>
 
-- Larger $m^*$ results in less curved $E(k)$, which means the energy goes up more slowly as k increases
+$$F=m^*a=\frac{\mathrm{d}p}{\mathrm{d}t}$$
 
-$$
-E=\frac{\hbar^2 k^2}{2m^*} \\ \ \\ \Downarrow \\ \ \\ m^* = \hbar^2 \left(\frac{d^2 E}{d k^2}\right)^{-1}
-$$
+In quantum mechanics, momentum is related to the wavevector ($p=\hbar k)
 
-- Since $N(E)\propto (m^*)^{\frac{3}{2}}E^{\frac{1}{2}}$, the density of states increases with increasing $m^*$, just as flat bands give a large $N(E)$
-- Specifically, the size of $m_e^*$ and $m_h^*$ affects the conduction band and valence band respectively
+$$m^*\frac{\mathrm{d}v}{\mathrm{d}t}=\hbar\frac{\mathrm{d}k}{\mathrm{d}t}$$
 
+Use the quantum mechanical velocity
+
+$$m^*\left(\frac{1}{\hbar}\frac{\mathrm{d}E}{\mathrm{d}k}\right)=\hbar\frac{\mathrm{d}k}{\mathrm{d}t}$$
+
+Differentiate with respect to time
+
+$$m^*\left(\frac{1}{\hbar}\frac{\mathrm{d}^2E}{\mathrm{d}k^2}\frac{\mathrm{d}k}{\mathrm{d}t}\right)=\hbar\frac{\mathrm{d}k}{\mathrm{d}t}$$
+
+Rearranging it gives us
+
+---
+
+$$m=\hbar^2\cdot\left(\mathrm{d}^2E}{\mathrm{d}k^2\right)^{-1}$$
+
+</details>
+
+Since the effective mass is related to the curvature of the energy band, the effective mass of an electron is not necessarily the same as that of a hole. 
+
+- This is because electrons occupy states near the bottom of the conduction band, whereas holes represent missing electrons near the top of the valence band.
+- The curvature of these two bands is generally different, meaning that electrons and holes respond differently to an applied electric field and therefore have different effective masses
+
+
+
+
+![eps-17.svg|450](/images/topics/electronic-properties-of-solids/eps-17.svg)
+![eps-18.svg|450](/images/topics/electronic-properties-of-solids/eps-18.svg)
+![eps-19.svg|450](/images/topics/electronic-properties-of-solids/eps-19.svg)
+![eps-20.svg|450](/images/topics/electronic-properties-of-solids/eps-20.svg)
+![eps-21.svg|450](/images/topics/electronic-properties-of-solids/eps-21.svg)
+![eps-22.svg|450](/images/topics/electronic-properties-of-solids/eps-22.svg)
+![eps-23.svg|450](/images/topics/electronic-properties-of-solids/eps-23.svg)
 **Electron Motions**
 
 Drift motion of electrons due to an electric field can be described with Drude model
