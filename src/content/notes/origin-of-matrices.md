@@ -10,15 +10,15 @@ prerequisites:
 
 A transformation in linear algebra can be likened to functions in the sense that they both take an input and produce an output. In the context of linear algebra, both the input and output are vectors.
 
-![matrix-1.svg|300](/images/notes/matrices/matrix-1.svg)
+![matrix-1.svg|500](/images/notes/matrices/matrix-1.svg)
 
 To understand the transformation as a whole, we need to consider how every possible input vector maps to the corresponding output vector
 
-![matrix-2.svg|300](/images/notes/matrices/matrix-2.svg)
+![matrix-2.svg|500](/images/notes/matrices/matrix-2.svg)
 
 Since all possible input vectors span the entire space, observing how they transform is equivalent to understanding the transformation of the entire space itself
 
-![matrix-3.svg|300](/images/notes/matrices/matrix-3.svg)
+![matrix-3.svg|500](/images/notes/matrices/matrix-3.svg)
 
 ### Linearity
 
@@ -26,11 +26,11 @@ Arbitrary transformations can get very complicated and hard to predict, so we wi
 
 1. **Additivity**: The transformation of the sum of two vectors is equal to the sum of their transformations.
 
-![matrix-4.svg|300](/images/notes/matrices/matrix-4.svg)
+![matrix-4.svg|500](/images/notes/matrices/matrix-4.svg)
 
 2. **Homogeneity (or Scalar Multiplication)**: The transformation of a scalar multiple of a vector is equal to the scalar multiple of the transformation of that vector.
 
-![matrix-5.svg|300](/images/notes/matrices/matrix-5.svg)
+![matrix-5.svg|500](/images/notes/matrices/matrix-5.svg)
 
 In simple terms, a linear transformation preserves vector addition and scalar multiplication, the two fundamental properties of vectors.
 
@@ -73,12 +73,13 @@ Hence, the transformation of the vector depends solely on the transformation of 
 
 $$
 \overrightarrow{V_{\tiny\text{transformed}}}=\bm{v_{1}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 1}\end{matrix}}+\bm{v_{2}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 2}\end{matrix}}+\bm{v_{3}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 3}\end{matrix}}+\cdots
-\end{array}
 $$
+
+</details>
 
 Geometrically, this means that during a linear transformation, all vectors, including the basis vectors, experience the same type of change. Therefore, any output vector can be obtained by applying the same linear combination to the transformed basis vectors.
 
-![matrix-6.svg|300](/images/notes/matrices/matrix-6.svg)
+![matrix-6.svg|500](/images/notes/matrices/matrix-6.svg)
 
 The fact that the set of components of the transformed vector is identical to that of the original vector means that the effect of a linear transformation can be fully described by how it transforms the basis vectors
 
@@ -96,7 +97,7 @@ $$
 
 A matrix can be viewed as a collection of transformed basis vectors, encapsulating all the necessary information to perform a linear transformation.
 
-![matrix-7.svg|300](/images/notes/matrices/matrix-7.svg))
+![matrix-7.svg|500](/images/notes/matrices/matrix-7.svg)
 
 - In this sense, a matrix acts as the operator for linear transformations.
 
