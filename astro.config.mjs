@@ -9,7 +9,7 @@ import remarkDerivations from './src/plugins/remark-derivations.mjs';
 
 export default defineConfig({
   // The site's public address. Change it when you add your own domain.
-  site: 'https://ground-state-chemistry.cedricpoon310.workers.dev',
+  site: 'https://groundstate-chemistry.com',
   trailingSlash: 'ignore',
   markdown: {
     processor: unified({
