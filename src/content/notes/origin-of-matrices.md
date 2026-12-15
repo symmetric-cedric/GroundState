@@ -103,8 +103,57 @@ A matrix can be viewed as a collection of transformed basis vectors, encapsulati
 
 ### Matrix-Vector Multiplication
 
-We can readily derive a general expression for how a matrix transforms a vector, a process known as matrix-vector multiplication. To execute this operation, it's essential to know the components of the transformed basis vectors and the input vector in the original basis.
+We can readily derive a general expression for how a matrix transforms a vector, a process known as matrix-vector multiplication. 
 
+<details>
+<summary>To execute this operation, it's essential to know the components of the transformed basis vectors and the input vector in the original basis.</summary>
+
+$$\mathrm{\Big[\overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 1}\end{matrix}} \ , \ \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 2}\end{matrix}} \ , \ \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 3}\end{matrix}} \ , \ \cdots\Big]\overrightarrow{V}=\overrightarrow{V_{\tiny\text{transformed}}}}$$
+
+Expressing the transformed vector as a linear combination of the transformed basis
+
+$$\mathrm{\Big[\overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 1}\end{matrix}} \ , \ \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 2}\end{matrix}} \ , \ \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 3}\end{matrix}} \ , \ \cdots\Big]\overrightarrow{V}=\bm{v_{1}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 1}\end{matrix}}+\bm{v_{2}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 2}\end{matrix}}+\bm{v_{3}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 3}\end{matrix}}+\cdots}$$
+
+We can then write out all the vectors in their column form
+
+$$
+\left[
+\begin{bmatrix}\Omega_{11} \\ \Omega_{21} \\ \Omega_{31} \\ \vdots \end{bmatrix} \ , \
+\begin{bmatrix}\Omega_{12} \\ \Omega_{22} \\ \Omega_{32} \\ \vdots\end{bmatrix} \ , \
+\begin{bmatrix}\Omega_{13} \\ \Omega_{23} \\ \Omega_{33} \\ \vdots\end{bmatrix}
+\cdots \right]
+\begin{bmatrix}v_{1} \\ v_{2} \\ v_{3} \\ \vdots\end{bmatrix}
+=
+v_1\begin{bmatrix}\Omega_{11} \\ \Omega_{21} \\ \Omega_{31} \\ \vdots \end{bmatrix}
++
+v_2 \begin{bmatrix}\Omega_{12} \\ \Omega_{22} \\ \Omega_{32} \\ \vdots\end{bmatrix}
++
+v_3 \begin{bmatrix}\Omega_{13} \\ \Omega_{23} \\ \Omega_{33} \\ \vdots\end{bmatrix}
++ \cdots
+$$
+
+As a convention, we leave out the inner brackets
+
+---
+
+$$
+\begin{bmatrix}
+\Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots \\
+\Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots \\
+\Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots \\
+\vdots & \vdots & \vdots
+\end{bmatrix}
+\begin{bmatrix}v_{1} \\ v_{2} \\ v_{3} \\ \vdots\end{bmatrix}
+=
+v_1\begin{bmatrix}\Omega_{11} \\ \Omega_{21} \\ \Omega_{31} \\ \vdots \end{bmatrix}
++
+v_2 \begin{bmatrix}\Omega_{12} \\ \Omega_{22} \\ \Omega_{32} \\ \vdots\end{bmatrix}
++
+v_3 \begin{bmatrix}\Omega_{13} \\ \Omega_{23} \\ \Omega_{33} \\ \vdots\end{bmatrix}
++ \cdots
+$$
+
+</details>
 
 Therefore the computation of matrix-vector multiplication can be reduced to scalar multiplication, something we are already familiar with
 
@@ -116,9 +165,7 @@ $$
 
 ### Dimension of a Vector Space
 
-The dimension of a vector space is defined as the number of basis vectors required to span the entire space.
-
-Consider a vector in an $n$-dimensional space. It can be expressed as a linear combination of $n$ basis vectors
+The dimension of a vector space is defined as the number of basis vectors required to span the entire space. Consider a vector in an $n$-dimensional space. It can be expressed as a linear combination of $n$ basis vectors
 
 $$
 \vec{V}=\underbrace{\bm{v_{1}} \overrightarrow{\scriptsize\text{ basis 1 }}+\bm{v_{2}} \overrightarrow{\scriptsize\text{ basis 2 }}+\bm{v_{3}} \overrightarrow{\scriptsize\text{ basis 3 }}+\cdots+\bm{v_{n}} \overrightarrow{\scriptsize\text{ basis n }}}_{\text{n basis vectors} \ \rightarrow \ \text{n-dimensions}}
@@ -140,69 +187,46 @@ $$
 
 When performing a linear transformation, the dimensions of the input and output vectors are determined by the dimension of the transformation matrix.
 
-**The number of columns of the matrix represents the dimension of the input space**
+c
+>Suppose we want to describe the transformation of $\vec{V}$, a vector of dimension $n$; we then describe how every basis vector transforms. The corresponding matrix will thus contain $n$ columns, each representing a transformed basis vector
+>
+>$$\left[ \underbrace{\overrightarrow{\scriptsize\begin{matrix}\text{transformed}\\\ \text{basis 1}\end{matrix}} \ \ \ \ \overrightarrow{\scriptsize\begin{matrix}\text{transformed}\\\ \text{basis 2}\end{matrix}} \ \ \ \ \overrightarrow{\scriptsize\begin{matrix}\text{transformed}\\\ \text{basis 3}\end{matrix}} \ \ \ \ \cdots\quad \overrightarrow{\scriptsize\begin{matrix}\text{transformed}\\\ \text{basis n}\end{matrix}}}_{\text{n columns} }\right]$$
+>- Hence, the number of columns of a matrix corresponds to the dimension of the input vector
 
-- Suppose we want to describe the transformation of $\vec{V}$, a vector of dimension $n$; we then describe how every basis vector transforms
-- The corresponding matrix will thus contain $n$ columns, each representing a transformed basis vector
-
-$$
-\left[ \underbrace{\overrightarrow{\scriptsize\begin{matrix}\text{transformed}\\\ \text{basis 1}\end{matrix}} \ \ \ \ \overrightarrow{\scriptsize\begin{matrix}\text{transformed}\\\ \text{basis 2}\end{matrix}} \ \ \ \ \overrightarrow{\scriptsize\begin{matrix}\text{transformed}\\\ \text{basis 3}\end{matrix}} \ \ \ \ \cdots\quad \overrightarrow{\scriptsize\begin{matrix}\text{transformed}\\\ \text{basis n}\end{matrix}}}_{\text{n columns} }\right]
-$$
-
-- Hence, the number of columns of a matrix corresponds to the dimension of the input vector
-
-**The number of rows of the matrix represents the dimension of the output space**
-
-- The transformed vector is given by a linear combination of the transformed basis set
-
-$$
-\overrightarrow{V_{\tiny\text{transformed}}}
-=\bm{v_{1}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 1}\end{matrix}}+\bm{v_{2}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 2}\end{matrix}}+\bm{v_{3}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 3}\end{matrix}}+\cdots+\bm{v_{n}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis n}\end{matrix}}
-$$
-
-- The dimension of the transformed vector thus depends on the dimension of the transformed basis vectors. Suppose the basis vectors are represented by columns of $m$ entries, then the transformed vector will be of dimension $m$ as well.
-
-$$
-\overrightarrow{V_{\tiny\text{transformed}}}
-=\bm{v_{1}} \begin{bmatrix} \Omega_{11} \\ \Omega_{21} \\ \Omega_{31}\\ : \\ \Omega_{m1} \end{bmatrix}+\bm{v_{2}} \begin{bmatrix} \Omega_{12} \\ \Omega_{22} \\ \Omega_{32}\\ : \\ \Omega_{m2} \end{bmatrix}+\bm{v_{3}} \begin{bmatrix} \Omega_{13} \\ \Omega_{23} \\ \Omega_{33}\\ : \\ \Omega_{m3} \end{bmatrix}+\cdots+\bm{v_{n}} \begin{bmatrix} \Omega_{1n} \\ \Omega_{2n} \\ \Omega_{3n}\\ : \\ \Omega_{mn} \end{bmatrix}
-$$
-
-- The corresponding matrix will thus contain $m$ rows
-
-$$
-\begin{rcases}\left[ \begin{bmatrix} \Omega_{11} \\\ \Omega_{21} \\\ \Omega_{31}\\\ \vdots \\ \Omega_{m1} \end{bmatrix} \ \begin{bmatrix} \Omega_{12} \\\ \Omega_{22} \\\ \Omega_{32}\\\ \vdots \\ \Omega_{m2} \end{bmatrix} \ \begin{bmatrix} \Omega_{13} \\\ \Omega_{23} \\\ \Omega_{33}\\\ \vdots \\ \Omega_{m3} \end{bmatrix} \ \cdots \begin{bmatrix} \Omega_{1n} \\ \Omega_{2n} \\ \Omega_{3n}\\ \vdots \\ \Omega_{mn} \end{bmatrix} \right]\end{rcases} m \text{ rows}
-$$
-
-- Hence, the number of rows of a matrix corresponds to the dimension of the output vector
+> [!note]
+>The transformed vector is given by a linear combination of the transformed basis set
+>$$ \overrightarrow{V_{\tiny\text{transformed}}} =\bm{v_{1}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 1}\end{matrix}}+\bm{v_{2}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 2}\end{matrix}}+\bm{v_{3}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis 3}\end{matrix}}+\cdots+\bm{v_{n}} \overrightarrow{\tiny\begin{matrix}\text{transformed}\\ \text{basis n}\end{matrix}}$$
+>
+> The dimension of the transformed vector thus depends on the dimension of the transformed basis vectors. Suppose the basis vectors are represented by columns of $m$ entries, then the transformed vector will be of dimension $m$ as well.
+>$$\overrightarrow{V_{\tiny\text{transformed}}} =\bm{v_{1}} \begin{bmatrix} \Omega_{11} \\ \Omega_{21} \\ \Omega_{31}\\ : \\ \Omega_{m1} \end{bmatrix}+\bm{v_{2}} \begin{bmatrix} \Omega_{12} \\ \Omega_{22} \\ \Omega_{32}\\ : \\ \Omega_{m2} \end{bmatrix}+\bm{v_{3}} \begin{bmatrix} \Omega_{13} \\ \Omega_{23} \\ \Omega_{33}\\ : \\ \Omega_{m3} \end{bmatrix}+\cdots+\bm{v_{n}} \begin{bmatrix} \Omega_{1n} \\ \Omega_{2n} \\ \Omega_{3n}\\ : \\ \Omega_{mn} \end{bmatrix}$$
+>
+> The corresponding matrix will thus contain $m$ rows
+>
+> $$\begin{rcases}\left[ \begin{bmatrix} \Omega_{11} \\\ \Omega_{21} \\\ \Omega_{31}\\\ \vdots \\ \Omega_{m1} \end{bmatrix} \ \begin{bmatrix} \Omega_{12} \\\ \Omega_{22} \\\ \Omega_{32}\\\ \vdots \\ \Omega_{m2} \end{bmatrix} \ \begin{bmatrix} \Omega_{13} \\\ \Omega_{23} \\\ \Omega_{33}\\\ \vdots \\ \Omega_{m3} \end{bmatrix} \ \cdots \begin{bmatrix} \Omega_{1n} \\ \Omega_{2n} \\ \Omega_{3n}\\ \vdots \\ \Omega_{mn} \end{bmatrix} \right]\end{rcases} m \text{ rows}$$
+>
+>- Hence, the number of rows of a matrix corresponds to the dimension of the output vector
 
 ### The Shape of a Matrix
 
 Linear transformations can change the dimension of vectors, meaning the dimension of the input vector and the dimension of the output vector can differ. This behaviour depends on the dimensions of the transformation matrix, which determines how vectors are transformed from one space to another.
 
 
-**More Columns than Rows ($n > m$):**
+When there are more columns than rows in a matrix, it means that the dimension of the input space is greater than that of the dimension of the output space
 
-$$
-\texttt{Dimension of Input Space is}>\texttt{Dimension of Output Space }
-$$
+![matrix-8.svg|500](/images/notes/matrices/matrix-8.svg)
 
 - In other words, the transformation squishes space into a lower dimension
 
 
-**More Rows than Columns ($n < m$):**
+When there are more rows than columns in a matrix,it means that the dimension of the input space is smaller than that of the dimension of the output space
 
-$$
-\texttt{Dimension of Input Space is}<\texttt{Dimension of Output Space }
-$$
+![matrix-9.svg|500](/images/notes/matrices/matrix-9.svg)
 
 - In other words, the transformation elevates the vector space into a higher dimension
 
+When there are the same number of rows and columns in a matrix, the dimension of the input space is the same as that of the output space
 
-**Equal Number of Columns and Rows ($n = m$):**
-
-$$
-\texttt{Dimension of Input Space is}=\texttt{Dimension of Output Space }
-$$
+![matrix-10.svg|500](/images/notes/matrices/matrix-10.svg)
 
 - In other words, the transformation preserves the dimensionality of space
 
@@ -212,18 +236,15 @@ Once we understand how the shape of a matrix relates to the dimensionality of th
 
 > [!result]
 > For matrix-vector multiplication to be possible, the dimension of the input vector must match the number of columns in the matrix.
-
-**Matrix Notation**
+> ![matrix-11.svg|500](/images/notes/matrices/matrix-11.svg)
 
 A matrix with $m$ rows and $n$ columns is denoted as an $m\times n$ matrix. Each element in the matrix is represented by $\Omega_{ij}$, where $i$ is the row index and $j$ is the column index.
 
 ## Composite Matrix
 
-In many situations, we encounter the need to perform a series of successive linear transformations. The fundamental principle remains constant: the final transformation can be determined by tracking the set of basis vectors.
+In many situations, we encounter the need to perform a series of successive linear transformations. The fundamental principle remains constant: the final transformation can be determined by tracking the set of basis vectors. The intuitive approach to compute the final position of a vector involves multiplying the vector by the corresponding matrices one by one, in a nested fashion
 
-The traditional approach to compute the final position of a vector involves multiplying the vector by the corresponding matrices one by one, in a nested fashion:
-
-![origin_of_matrices_9.gif|600](/images/notes/origin-of-matrices/origin_of_matrices_9.gif)
+![matrix-12.svg|500](/images/notes/matrices/matrix-12.svg)
 
 - However, this method can become tedious and cumbersome, especially when dealing with numerous transformation steps.
 - A more efficient approach is to find the overall effect of the successive transformations using a composite matrix.
@@ -234,7 +255,7 @@ $$
 \widehat{\text{Composite Matrix}} \ \vec{V} = \overrightarrow{V^{(\text{overall})}_{\text{transformed}}}
 $$
 
-- Since multiplying the vector by the composite matrix has the same effect as multiplying it by a series of individual matrices, we can establish the following equality:
+Since multiplying the vector by the composite matrix has the same effect as multiplying it by a series of individual matrices, we can establish the following equality
 
 $$
 \widehat{\text{Composite Matrix}} = \cdots \widehat{\text{Matrix 4}} \ \ \widehat{\text{Matrix 3}} \ \ \widehat{\text{Matrix 2}} \ \ \widehat{\text{Matrix 1}}
@@ -247,57 +268,194 @@ $$
 To understand matrix multiplication, let's delve into the transformation of basis vectors in each step
 
 $$
-\underbrace{\begin{bmatrix} 😭_{11} & 😭_{12} & 😭_{13} & \cdots \\\ 😭_{21} & 😭_{22} & 😭_{23} & \cdots \\\ 😭_{31} & 😭_{32} & 😭_{33} & \cdots \\\ : & : &  : \end{bmatrix}}_{\text{second transformation}} \underbrace{\begin{bmatrix} 🙏_{11} & 🙏_{12} & 🙏_{13} & \cdots \\\ 🙏_{21} & 🙏_{22} & 🙏_{23} & \cdots \\\ 🙏_{31} & 🙏_{32} & 🙏_{33} & \cdots \\\  : &  : &  : \end{bmatrix}}_{\text{first transformation}}=\underbrace{\begin{bmatrix} 💀_{11} & 💀_{12} & 💀_{13} & \cdots \\\ 💀_{21} & 💀_{22} & 💀_{23} & \cdots \\\ 💀_{31} & 💀_{32} & 💀_{33} & \cdots \\\ : & : & : \end{bmatrix}}_{\text{overall transformation}}
+\underbrace{
+\begin{bmatrix}
+\clubsuit_{11} & \clubsuit_{12} & \clubsuit_{13} & \cdots \\
+\clubsuit_{21} & \clubsuit_{22} & \clubsuit_{23} & \cdots \\
+\clubsuit_{31} & \clubsuit_{32} & \clubsuit_{33} & \cdots \\
+\vdots & \vdots & \vdots & \ddots
+\end{bmatrix}
+}_{\text{Second transformation}}
+\underbrace{
+\begin{bmatrix}
+\heartsuit_{11} & \heartsuit_{12} & \heartsuit_{13} & \cdots \\
+\heartsuit_{21} & \heartsuit_{22} & \heartsuit_{23} & \cdots \\
+\heartsuit_{31} & \heartsuit_{32} & \heartsuit_{33} & \cdots \\
+\vdots & \vdots & \vdots & \ddots
+\end{bmatrix}
+}_{\text{First transformation}}
+=
+\underbrace{
+\begin{bmatrix}
+\diamondsuit_{11} & \diamondsuit_{12} & \diamondsuit_{13} & \cdots \\
+\diamondsuit_{21} & \diamondsuit_{22} & \diamondsuit_{23} & \cdots \\
+\diamondsuit_{31} & \diamondsuit_{32} & \diamondsuit_{33} & \cdots \\
+\vdots & \vdots & \vdots & \ddots
+\end{bmatrix}
+}_{\text{Overall transformation}}.
 $$
 
 Recall that the columns of a matrix represent the transformed basis vectors. Therefore, the columns of the composite matrix represent the final transformed basis vectors
 
 $$
-\overrightarrow{\scriptsize\begin{matrix}\text{final}\\\ \text{transformed}\\\ \text{basis 1}\end{matrix}}=\begin{bmatrix} 💀_{11} \\\ 💀_{21} \\\ 💀_{31}\\\ : \end{bmatrix} \ \ \ \ \ \ \ \ \ \overrightarrow{\scriptsize\begin{matrix}\text{final}\\\ \text{transformed}\\\ \text{basis 2}\end{matrix}}=\begin{bmatrix} 💀_{12} \\\ 💀_{22} \\\ 💀_{32}\\\ : \end{bmatrix} \ \ \ \ \ \ \ \ \ \overrightarrow{\scriptsize\begin{matrix}\text{final}\\\ \text{transformed}\\\ \text{basis 3}\end{matrix}}=\begin{bmatrix} 💀_{13} \\\ 💀_{23} \\\ 💀_{33}\\\ : \end{bmatrix} \quad \cdots \, \cdots
+\overrightarrow{\scriptsize\begin{matrix}\text{final}\\\text{transformed}\\\text{basis 1}\end{matrix}}
+=
+\begin{bmatrix}
+\diamondsuit_{11}\\
+\diamondsuit_{21}\\
+\diamondsuit_{31}\\
+\vdots
+\end{bmatrix}
+\qquad
+\overrightarrow{\scriptsize\begin{matrix}\text{final}\\\text{transformed}\\\text{basis 2}\end{matrix}}
+=
+\begin{bmatrix}
+\diamondsuit_{12}\\
+\diamondsuit_{22}\\
+\diamondsuit_{32}\\
+\vdots
+\end{bmatrix}
+\qquad
+\overrightarrow{\scriptsize\begin{matrix}\text{final}\\\text{transformed}\\\text{basis 3}\end{matrix}}
+=
+\begin{bmatrix}
+\diamondsuit_{13}\\
+\diamondsuit_{23}\\
+\diamondsuit_{33}\\
+\vdots
+\end{bmatrix}
+\quad \cdots
 $$
 
 Thus, to find the final transformed basis vectors, we determine how the basis vectors change after each transformation. This can be expressed through matrix-vector multiplication by applying the second transformation to the initially transformed basis vectors.
 
-![origin_of_matrices_10.gif|400](/images/notes/origin-of-matrices/origin_of_matrices_10.gif)
-
-Therefore the computation of matrix-matrix multiplication can be reduced to matrix-vector multiplication, something we are already familiar with
-
-![origin_of_matrices_11.gif|700](/images/notes/origin-of-matrices/origin_of_matrices_11.gif)
-
-Take out your pen and paper and re-derive the expression for matrix-matrix multiplication provided above. Understanding the derivation will clarify the process, so there’s no need to memorize it.
-
 <details>
-<summary>The general expression for matrix-matrix multiplication</summary>
+<summary>We shall focus on the journey of a given basis set and see how it transforms over the course of each operation</summary>
+
+$$\overrightarrow{\begin{matrix}\text{original}\\\text{basis }i\end{matrix}}=
+\begin{bmatrix}0\\\vdots\\0\\1\\0\\\vdots\\0\end{bmatrix}$$
+
+Applying the first transformation
 
 $$
-\small\begin{bmatrix} 😭_{11} & 😭_{12} & 😭_{13} & \cdots \\\ 😭_{21} & 😭_{22} & 😭_{23} & \cdots \\\ 😭_{31} & 😭_{32} & 😭_{33} & \cdots \\\ : & : &  : \end{bmatrix}\begin{bmatrix} 🙏_{11} & 🙏_{12} & 🙏_{13} & \cdots \\\ 🙏_{21} & 🙏_{22} & 🙏_{23} & \cdots \\\ 🙏_{31} & 🙏_{32} & 🙏_{33} & \cdots \\\  : &  : &  : \end{bmatrix}=\scriptsize\begin{bmatrix}\sum\limits_i😭_{1i}🙏_{i1} &\sum\limits_i😭_{1i}🙏_{i2} & \sum\limits_i😭_{1i}🙏_{i3} & \cdots \\ \sum\limits_i😭_{2i}🙏_{i1} &\sum\limits_i😭_{2i}🙏_{i2} & \sum\limits_i😭_{2i}🙏_{i3} & \cdots\\ \sum\limits_i😭_{3i}🙏_{i1} &\sum\limits_i😭_{3i}🙏_{i2} & \sum\limits_i😭_{3i}🙏_{i3} & \cdots \\ : & :  & : \end{bmatrix}
+\overrightarrow{\begin{matrix}\text{initial}\\\text{transformed}\\\text{basis }i\end{matrix}}
+=
+\begin{bmatrix}
+\heartsuit_{11} & \heartsuit_{12} & \cdots & \heartsuit_{1i} & \cdots\\
+\heartsuit_{21} & \heartsuit_{22} & \cdots & \heartsuit_{2i} & \cdots\\
+\heartsuit_{31} & \heartsuit_{32} & \cdots & \heartsuit_{3i} & \cdots\\
+\heartsuit_{41} & \heartsuit_{42} & \cdots & \heartsuit_{4i} & \cdots\\
+\vdots & \vdots &  & \vdots & 
+\end{bmatrix}
+\begin{bmatrix}
+0\\
+\vdots\\
+1\\
+\vdots
+\\ 0
+\end{bmatrix}
+=
+\begin{bmatrix}
+\heartsuit_{1i}\\
+\heartsuit_{2i}\\
+\heartsuit_{3i}\\
+\heartsuit_{4i}\\
+\vdots
+\end{bmatrix}
+$$
+
+Applying the second transformation
+
+$$
+\overrightarrow{\begin{matrix}\text{final}\\\text{transformed}\\\text{basis }i\end{matrix}}
+=
+\begin{bmatrix}
+\clubsuit_{11} & \clubsuit_{12} & \clubsuit_{13} & \cdots\\
+\clubsuit_{21} & \clubsuit_{22} & \clubsuit_{23} & \cdots\\
+\clubsuit_{31} & \clubsuit_{32} & \clubsuit_{33} & \cdots\\
+\vdots & \vdots & \vdots & \ddots
+\end{bmatrix}
+\begin{bmatrix}
+\heartsuit_{1i}\\
+\heartsuit_{2i}\\
+\heartsuit_{3i}\\
+\vdots
+\end{bmatrix}
+$$
+
+---
+
+$$
+\overrightarrow{
+\begin{matrix}
+\text{final}\\
+\text{transformed}\\
+\text{basis }i
+\end{matrix}}
+=
+\begin{bmatrix}
+\sum\limits_{k}\clubsuit_{1k}\heartsuit_{ki}\\
+\sum\limits_{k}\clubsuit_{2k}\heartsuit_{ki}\\
+\sum\limits_{k}\clubsuit_{3k}\heartsuit_{ki}\\
+\vdots
+\end{bmatrix}
 $$
 
 </details>
 
+Therefore the computation of matrix-matrix multiplication can be reduced to matrix-vector multiplication, something we are already familiar with. The general expression for matrix-matrix multiplication is given as
+
+$$
+\small
+\begin{bmatrix}
+\clubsuit_{11} & \clubsuit_{12} & \clubsuit_{13} & \cdots \\
+\clubsuit_{21} & \clubsuit_{22} & \clubsuit_{23} & \cdots \\
+\clubsuit_{31} & \clubsuit_{32} & \clubsuit_{33} & \cdots \\
+\vdots & \vdots & \vdots & \ddots
+\end{bmatrix}
+\begin{bmatrix}
+\heartsuit_{11} & \heartsuit_{12} & \heartsuit_{13} & \cdots \\
+\heartsuit_{21} & \heartsuit_{22} & \heartsuit_{23} & \cdots \\
+\heartsuit_{31} & \heartsuit_{32} & \heartsuit_{33} & \cdots \\
+\vdots & \vdots & \vdots & \ddots
+\end{bmatrix}
+=
+\scriptsize
+\begin{bmatrix}
+\sum\limits_i \clubsuit_{1i}\heartsuit_{i1} &
+\sum\limits_i \clubsuit_{1i}\heartsuit_{i2} &
+\sum\limits_i \clubsuit_{1i}\heartsuit_{i3} & \cdots \\
+\sum\limits_i \clubsuit_{2i}\heartsuit_{i1} &
+\sum\limits_i \clubsuit_{2i}\heartsuit_{i2} &
+\sum\limits_i \clubsuit_{2i}\heartsuit_{i3} & \cdots \\
+\sum\limits_i \clubsuit_{3i}\heartsuit_{i1} &
+\sum\limits_i \clubsuit_{3i}\heartsuit_{i2} &
+\sum\limits_i \clubsuit_{3i}\heartsuit_{i3} & \cdots \\
+\vdots & \vdots & \vdots & \ddots
+\end{bmatrix}
+$$
+
 ### Complications of the Multiplication
 
-The sequence of transformations determines the final result because each step modifies the space or vectors, affecting subsequent steps.
+The sequence of transformations determines the final result because each step modifies the space or vectors, affecting subsequent steps. Each transformation changes the vectors it is applied to, and subsequent transformations operate on these altered vectors. The intermediate state produced by the first transformation becomes the input for the next, making the final result sensitive to the order of operations.
 
-- Each transformation changes the vectors it is applied to, and subsequent transformations operate on these altered vectors.
-- The intermediate state produced by the first transformation becomes the input for the next, making the final result sensitive to the order of operations.
+![matrix-13.svg|500](/images/notes/matrices/matrix-13.svg)
+
 - In other words, matrix-matrix multiplication is non-commutative ( i.e. $\hat{\clubsuit}\hat{\spadesuit}≠\hat{\spadesuit}\hat{\clubsuit}$)
 
-Not all matrix multiplications are allowed due to specific dimensional constraints imposed by the matrices involved.
+Matrix multiplication can be viewed as a series of matrix-vector multiplications.Therefore, the constraints that apply to matrix-vector multiplication also apply to matrix multiplication. 
 
-- **Matrix multiplication can be viewed as a series of matrix-vector multiplications.** Therefore, the constraints that apply to matrix-vector multiplication also apply to matrix multiplication.
+![matrix-14.svg|500](/images/notes/matrices/matrix-14.svg)
+
 - Consequently, matrix-matrix multiplication is only possible when the number of columns in the matrix on the left is equal to the number of rows in the matrix on the right
 
-We can predict the dimension of a composite matrix by examining the dimensions of the matrices being multiplied.
+We can predict the dimension of a composite matrix by examining the dimensions of the matrices being multiplied. The composite matrix will have the same number of columns as the dimension of the input vector and the same number of rows as the dimension of the output vector. Specifically, the matrix on the right dictates the number of columns in the composite matrix, while the matrix on the left determines the number of rows.
 
-- The composite matrix will have the same number of columns as the dimension of the input vector and the same number of rows as the dimension of the output vector.
-- Specifically, the matrix on the right dictates the number of columns in the composite matrix, while the matrix on the left determines the number of rows.
 
-To determine if matrix multiplication is allowed and to predict the dimensions of the resulting composite matrix, use the following mnemonic:
-
-$$
-\underbrace{\text{Matrix 😭}}_{😭_{\text{row}} \times 😭_{\text{column}}} \ \  \times  \ \ \underbrace{\text{Matrix 🙏}}_{🙏_{\text{row}} \times 🙏_{\text{column}}}
-$$
-
-- If $😭_{\text{columns}} = 🙏_{\text{rows}}$, then matrix multiplication is permitted.
-- When matrix multiplication is allowed, the composite matrix will have dimensions $😭_{\text{rows}} \times 🙏_{\text{columns}}$.
+>[!result]
+>To determine if matrix multiplication is allowed and to predict the dimensions of the resulting composite matrix, use the following mnemonic:
+>
+>$$\underbrace{\text{Matrix } \clubsuit}_{m\times n} \quad \times \quad \underbrace{\text{Matrix } \heartsuit}_{p\times q}$$
+>
+> - Matrix multiplication is defined if and only if the number of columns of the first matrix equals the number of rows of the second matrix ($n \, = \, p$)
+> - The composite matrix has the dimensions of the outer dimensions ($m\times q$)
