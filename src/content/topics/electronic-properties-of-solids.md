@@ -494,7 +494,7 @@ $$
 To get around this, we simply have to acknowledge that $n=p$ in intrinsic semiconductors and perform some algebraic manipulation
 
 $$
-\boxed{n_i=n=p=\sqrt{np}} \\ \ \\ \Downarrow \\ \ \\ \boxed{\ln(n_i)=\frac{-E_g}{2k_B}\times \frac{1}{T}+\ln(\text{N_CN_V})}
+\boxed{n_i=n=p=\sqrt{np}} \\ \ \\ \Downarrow \\ \ \\ \boxed{\ln(n_i)=\frac{-E_g}{2k_B}\times \frac{1}{T}+\ln({N_CN_V})}
 $$
 
 - When we plot it out now, the graph will be essentially linear since the exponential term dominates over the weak $T^{\frac{3}{2}}$ dependence of $N_CN_V$
