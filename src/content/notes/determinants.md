@@ -10,8 +10,7 @@ prerequisites:
 
 Linear transformations are mathematical operations that change vectors and affect the space in which these vectors exist. To understand how space changes during a linear transformation, we need a parameter that quantifies the distortion or warping of the space.
 
-- One commonly used and intuitive parameter is the scaling factor of the $n$-dimensional space on which the transformation is applied.
-- This scaling factor represents how much the space expands or contracts in different directions.
+One commonly used and intuitive parameter is the scaling factor of the $n$-dimensional space on which the transformation is applied. This scaling factor represents how much the space expands or contracts in different directions.
 
 To determine the scaling factor of space caused by a linear transformation, we introduce a function called the determinant:
 
@@ -28,9 +27,7 @@ $$
 \scriptsize\begin{vmatrix} \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots \\ \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots \\ \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots \\ : & : & : \end{vmatrix}
 $$
 
-Note that determinants are defined only for linear transformations that do not result in a change in dimension.
-
-- This is because the scaling factor of orientation and volume across different dimensions does not have a meaningful interpretation.
+Note that determinants are defined only for linear transformations that do not result in a change in dimension. This is because the scaling factor of orientation and volume across different dimensions does not have a meaningful interpretation.
 - Hence, only linear transformations characterised by square matrices can have a corresponding determinant.
 
 ### Sign and Magnitude
@@ -39,16 +36,15 @@ The scaling factor of space encompasses two important aspects: magnitude and sig
 
 **Magnitude**
 
-![determinant_1.gif](/images/notes/determinants/determinant_1.gif)
+The magnitude of the scaling factor indicates the change in the size of space. Specifically, it represents the ratio between the original volume of the space and the volume of the transformed space.
 
-- The magnitude of the scaling factor indicates the change in the size of space.
-- Specifically, it represents the ratio between the original volume of the space and the volume of the transformed space.
+![determinant-1.svg](/images/notes/determinants/determinant-1.svg)
 
 **Sign**
 
 The sign of the scaling factor reflects changes in the orientation of space. Altering the orientation of space is akin to transforming it into its mirror image. Regardless of the dimension of the space, there are only two possible configurations for the orientation:
 
-![determinant_2.gif](/images/notes/determinants/determinant_2.gif)
+![determinant-2.svg](/images/notes/determinants/determinant-2.svg)
 
 - Positive Orientation: Preserves the original orientation.
 - Negative Orientation: Results in a mirror image of the original orientation.
