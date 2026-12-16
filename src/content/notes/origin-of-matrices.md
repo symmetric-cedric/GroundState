@@ -187,7 +187,7 @@ $$
 
 When performing a linear transformation, the dimensions of the input and output vectors are determined by the dimension of the transformation matrix.
 
-c
+> [!note]
 >Suppose we want to describe the transformation of $\vec{V}$, a vector of dimension $n$; we then describe how every basis vector transforms. The corresponding matrix will thus contain $n$ columns, each representing a transformed basis vector
 >
 >$$\left[ \underbrace{\overrightarrow{\scriptsize\begin{matrix}\text{transformed}\\\ \text{basis 1}\end{matrix}} \ \ \ \ \overrightarrow{\scriptsize\begin{matrix}\text{transformed}\\\ \text{basis 2}\end{matrix}} \ \ \ \ \overrightarrow{\scriptsize\begin{matrix}\text{transformed}\\\ \text{basis 3}\end{matrix}} \ \ \ \ \cdots\quad \overrightarrow{\scriptsize\begin{matrix}\text{transformed}\\\ \text{basis n}\end{matrix}}}_{\text{n columns} }\right]$$
@@ -265,7 +265,7 @@ $$
 
 ### Matrix-Matrix Multiplication
 
-To understand matrix multiplication, let's focus on the transformation of basis vectors in each step
+To understand matrix multiplication, let's delve into the transformation of basis vectors in each step
 
 $$
 \underbrace{
@@ -332,7 +332,10 @@ Thus, to find the final transformed basis vectors, we determine how the basis ve
 <details>
 <summary>We shall focus on the journey of a given basis set and see how it transforms over the course of each operation</summary>
 
-$$\overrightarrow{\begin{matrix}\text{original}\\\text{basis }i\end{matrix}}=\begin{bmatrix}0\\\vdots\\0\\1\\0\\\vdots\\0\end{bmatrix}$$
+$$
+\overrightarrow{\begin{matrix}\text{original}\\\text{basis }i\end{matrix}}=
+\begin{bmatrix}0\\\vdots\\0\\1\\0\\\vdots\\0\end{bmatrix}
+$$
 
 Applying the first transformation
 
