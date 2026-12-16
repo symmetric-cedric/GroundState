@@ -53,22 +53,22 @@ Transformations that result in mirror images have a negative scaling factor, whi
 
 ## Fundamental Properties of Determinants
 
-Before deriving an expression for the determinant, it's essential to grasp its defining characteristics, many of which can be intuitively understood through geometry. Three key points to keep in mind are:
+Before deriving an expression for the determinant, it's essential to grasp its defining characteristics, many of which can be intuitively understood through geometry. Two key points to keep in mind are:
 
 1. Each column in a matrix represents a transformed basis vector.
 
-$$
-\begin{vmatrix} \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots \\ \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots \\ \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots \\ : & : & : \end{vmatrix} \equiv \small\left|\begin{bmatrix} \Omega_{11} \\ \Omega_{21} \\ \Omega_{31}\\ \Omega_{41} \\ : \end{bmatrix} \ \begin{bmatrix} \Omega_{12} \\ \Omega_{22} \\ \Omega_{32}\\ \Omega_{42} \\ : \end{bmatrix} \ \begin{bmatrix} \Omega_{13} \\ \Omega_{23} \\ \Omega_{33}\\ \Omega_{43}\\ : \end{bmatrix} \cdots  \right| \equiv \left|\overrightarrow{\tiny\begin{matrix} \text{transformed}\\ \text{basis 1}\end{matrix}} \quad \quad \overrightarrow{\tiny\begin{matrix} \text{transformed}\\ \text{basis 2}\end{matrix}} \quad \quad \overrightarrow{\tiny\begin{matrix} \text{transformed}\\ \text{basis 3}\end{matrix}} \quad \cdots\right|
-$$
+![determinant-3.svg](/images/notes/determinants/determinant-3.svg)
 
-2. Each transformed basis vector defines a side of the parallelotope
-3. The magnitude of the determinant is the volume of the parallelotope formed by the transformed basis vectors.
+2. Each transformed basis vector defines a side of the parallelotope, and its volume is the magnitude of the determinant.
+
+![determinant-4.svg](/images/notes/determinants/determinant-4.svg)
+   
 
 ### Column Scaling
 
 When you scale a side of a parallelotope by a constant, its volume will also be scaled by the same amount
 
-![determinant_3.gif|300](/images/notes/determinants/determinant_3.gif)
+![determinant-5.svg](/images/notes/determinants/determinant-5.svg)
 
 Therefore, when you scale all the entries in a single column of a determinant by a constant factor, the determinant will also be scaled by the same factor
 
@@ -80,13 +80,13 @@ $$
 
 Shearing refers to a transformation that slants the shape of an n-dimensional parallelotope while preserving its volume.
 
-![determinant_4.gif|300](/images/notes/determinants/determinant_4.gif)
+![determinant-6.svg](/images/notes/determinants/determinant-6.svg)
 
 - In this transformation, one or more of the faces of the parallelotope are displaced along directions parallel to other faces, resulting in a skewed but volume-preserving deformation.
 
 Shearing can be achieved by adding a vector in the direction of one of the basis vectors that defines the parallelotope to another basis vector within the matrix
 
-![determinant_5.gif|300](/images/notes/determinants/determinant_5.gif)
+![determinant-7.svg](/images/notes/determinants/determinant-7.svg)
 
 Since the parallelotope and its sheared counterpart have the same volume, their corresponding determinants should also yield the same value.
 
@@ -98,7 +98,7 @@ $$
 
 When we distort or move a parallel side of a parallelotope by the same amount, the resulting volume remains unchanged because the overall "base" area and the height of the parallelotope stay constant.
 
-![determinant_6.gif|200](/images/notes/determinants/determinant_6.gif)
+![determinant-8.svg](/images/notes/determinants/determinant-8.svg)
 
 This distortion can be achieved if the vector defining the side of the parallelotope is broken down into a sum of vectors.
 
