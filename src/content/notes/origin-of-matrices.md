@@ -265,7 +265,7 @@ $$
 
 ### Matrix-Matrix Multiplication
 
-To understand matrix multiplication, let's delve into the transformation of basis vectors in each step
+To understand matrix multiplication, let's focus on the transformation of basis vectors in each step
 
 $$
 \underbrace{
@@ -332,8 +332,7 @@ Thus, to find the final transformed basis vectors, we determine how the basis ve
 <details>
 <summary>We shall focus on the journey of a given basis set and see how it transforms over the course of each operation</summary>
 
-$$\overrightarrow{\begin{matrix}\text{original}\\\text{basis }i\end{matrix}}=
-\begin{bmatrix}0\\\vdots\\0\\1\\0\\\vdots\\0\end{bmatrix}$$
+$$\overrightarrow{\begin{matrix}\text{original}\\\text{basis }i\end{matrix}}=\begin{bmatrix}0\\\vdots\\0\\1\\0\\\vdots\\0\end{bmatrix}$$
 
 Applying the first transformation
 
