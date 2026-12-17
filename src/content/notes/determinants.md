@@ -102,11 +102,9 @@ When we distort or move a parallel side of a parallelotope by the same amount, t
 
 This distortion can be achieved if the vector defining the side of the parallelotope is broken down into a sum of vectors.
 
-![determinant_7.png|400](/images/notes/determinants/determinant_7.png)
+![determinant-9.svg](/images/notes/determinants/determinant-9.svg)
 
 The volume of a parallelotope, where one of its sides is defined by the sum of two vectors, is equal to the sum of the volumes of the parallelotopes formed by each of those individual vectors.
-
-![determinant_8.png|400](/images/notes/determinants/determinant_8.png)
 
 Expressing this in terms of determinants, when one of the columns (a transformed basis vector) can be written as a sum of two other vectors, the determinant can also be written as a sum of two determinants
 
@@ -121,7 +119,7 @@ The order of the vectors that define the parallelotope is crucial because it det
 - If you swap the positions of two arrows, it's like flipping the shape over to its mirror image.
 - The arrangement of these basis vectors determines whether a transformation will convert the parallelotope into its mirror image.
 
-![determinant_9.png|400](/images/notes/determinants/determinant_9.png)
+![determinant-10.svg](/images/notes/determinants/determinant-10.svg)
 
 - Specifically, when two basis vectors in the determinant are swapped, the parallelotope undergoes a mirror image transformation.
 
@@ -135,8 +133,7 @@ $$
 
 ## Constructing the Determinant
 
-After understanding the properties that make the determinant unique, we can construct a mathematical expression to compute it. To simplify the determinant's expression, remember that its columns represent the transformed basis vectors
-
+After understanding the properties that make the determinant unique, we can construct a mathematical expression to compute it.
 $$
 \footnotesize\begin{vmatrix} \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots &\Omega_{1i} & \cdots\\ \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots &\Omega_{2i} & \cdots\\ \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots &\Omega_{3i} & \cdots \\ \Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots &\Omega_{4i} & \cdots\\ : & : & : & & :\end{vmatrix}
 $$
@@ -182,21 +179,36 @@ $$
 
 Using the **Column of Sums** property of determinants, we can split the determinant into multiple determinants, effectively subdividing the $n$-dimensional volume:
 
-![determinant_10.gif|700](/images/notes/determinants/determinant_10.gif)
+$$
+\scriptsize\begin{vmatrix} \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots &\Omega_{1i} & \cdots\\ \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots &\Omega_{2i} & \cdots\\ \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots &\Omega_{3i} & \cdots \\ \Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots &\Omega_{4i} & \cdots\\ : & : & : & & :\end{vmatrix}
+=
+\scriptsize\begin{vmatrix} \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots & \Omega_{1i} & \cdots\\ \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots & 0 & \cdots\\ \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots & 0 & \cdots \\ \Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots & 0 & \cdots\\ : & : & : & & :\end{vmatrix}
++
+\scriptsize\begin{vmatrix} \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots & 0 & \cdots\\ \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots & \Omega_{2i} & \cdots\\ \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots & 0 & \cdots \\ \Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots & 0 & \cdots\\ : & : & : & & :\end{vmatrix}
++
+\scriptsize\begin{vmatrix} \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots & 0 & \cdots\\ \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots & 0 & \cdots\\ \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots & \Omega_{3i} & \cdots \\ \Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots & 0 & \cdots\\ : & : & : & & :\end{vmatrix}
++\cdots
+$$
 
 Using the **Column Scaling** property, we can extract coefficients from each determinant:
 
-![determinant_11.gif|700](/images/notes/determinants/determinant_11.gif)
+$$
+\scriptsize\begin{vmatrix} \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots &\Omega_{1i} & \cdots\\ \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots &\Omega_{2i} & \cdots\\ \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots &\Omega_{3i} & \cdots \\ \Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots &\Omega_{4i} & \cdots\\ : & : & : & & :\end{vmatrix}
+=
+\Omega_{1i}
+\scriptsize\begin{vmatrix} \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots & 1 & \cdots\\ \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots & 0 & \cdots\\ \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots & 0 & \cdots \\ \Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots & 0 & \cdots\\ : & : & : & & :\end{vmatrix}
++
+\Omega_{2i}\scriptsize\begin{vmatrix} \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots & 0 & \cdots\\ \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots & 1 & \cdots\\ \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots & 0 & \cdots \\ \Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots & 0 & \cdots\\ : & : & : & & :\end{vmatrix}
++
+\Omega_{3i}\scriptsize\begin{vmatrix} \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots & 0 & \cdots\\ \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots & 0 & \cdots\\ \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots & 1 & \cdots \\ \Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots & 0 & \cdots\\ : & : & : & & :\end{vmatrix}
++\cdots
+$$
 
 Using the **Invariance Under Shearing** property, we can simplify each determinant by turning the other entries in those rows to zero.
 
-![determinant_12.gif|700](/images/notes/determinants/determinant_12.gif)
+![determinant-11.svg](/images/notes/determinants/determinant-11.svg)
 
-Although we can express the total volume of a parallelotope as a sum of other parallelotopes, we must consider their orientations.
-
-- Half of the fragmented parallelotopes may lie in the positive space, while the other half are in the negative space.
-- Adding parallelotopes from different spaces directly is not feasible. To perform the addition, we need to ensure all fragmented parallelotopes are aligned within the positive space.
-- This involves rearranging their orientations by aligning the normalized vectors to the corresponding columns:
+Although we can express the total volume of a parallelotope as a sum of other parallelotopes, we must consider their orientations. Half of the fragmented parallelotopes may lie in the positive space, while the other half are in the negative space. Adding parallelotopes from different spaces directly is not feasible. To perform the addition, we need to ensure all fragmented parallelotopes are aligned within the positive space. This involves rearranging their orientations by aligning the normalized vectors to the corresponding columns:
 
 $$
 \footnotesize
@@ -263,9 +275,7 @@ $$
 
 The simplification of the determinant not only streamlines the expression but also offers valuable insights into the geometric structure of the problem. Examining the determinant expression reveals that each fragmented determinant can be decomposed into two distinct parts:
 
-$$
-\tiny\pm\Omega_{1i}\left|\color{#FF6060} \begin{bmatrix} 1 \\ 0 \\ 0 \\ 0 \\ : \end{bmatrix}\color{#0090FF}\begin{bmatrix} 0 \\ \Omega_{21} \\ \Omega_{31}\\ \Omega_{41}\\: \end{bmatrix}  \begin{bmatrix} 0 \\ \Omega_{22} \\ \Omega_{32} \\ \Omega_{42}\\: \end{bmatrix}  \begin{bmatrix} 0 \\ \Omega_{23} \\ \Omega_{33}\\ \Omega_{43}\\: \end{bmatrix} \color{currentcolor}\cdots\right|\mp\Omega_{2i}\left|\color{#0090FF}\begin{bmatrix} \Omega_{11} \\ 0 \\ \Omega_{31}\\ \Omega_{41}\\: \end{bmatrix} \color{#FF6060} \begin{bmatrix} 0 \\ 1 \\ 0 \\ 0 \\: \end{bmatrix} \color{#0090FF} \begin{bmatrix} \Omega_{12} \\ 0 \\ \Omega_{32} \\ \Omega_{42}\\: \end{bmatrix} \begin{bmatrix} \Omega_{13} \\ 0 \\ \Omega_{33}\\ \Omega_{43}\\: \end{bmatrix} \color{currentcolor}\cdots\right|\pm\Omega_{3i}\left|\color{#0090FF}\begin{bmatrix} \Omega_{11} \\ \Omega_{21} \\ 0 \\ \Omega_{41}\\: \end{bmatrix} \begin{bmatrix} \Omega_{12} \\ \Omega_{22} \\ 0 \\ \Omega_{42}\\: \end{bmatrix} \color{#FF6060} \begin{bmatrix} 0 \\ 0 \\ 1 \\ 0\\: \end{bmatrix} \color{#0090FF} \begin{bmatrix} \Omega_{13} \\ \Omega_{23} \\ 0\\ \Omega_{43}\\: \end{bmatrix} \color{currentcolor}\cdots\right|\mp\Omega_{4i}\left|\color{#0090FF}\begin{bmatrix} \Omega_{11} \\ \Omega_{21} \\ \Omega_{31} \\ 0\\: \end{bmatrix} \begin{bmatrix} \Omega_{12} \\ \Omega_{22} \\ \Omega_{32} \\ 0\\: \end{bmatrix} \begin{bmatrix} \Omega_{13} \\ \Omega_{23} \\ \Omega_{33}\\ 0\\: \end{bmatrix} \color{#FF6060} \begin{bmatrix} 0 \\ 0 \\ 0 \\ 1\\: \end{bmatrix}\color{currentcolor}\cdots\right|\pm\cdots
-$$
+![determinant-12.svg](/images/notes/determinants/determinant-12.svg)
 
 The group of vectors without a component in one of the basis directions forms a parallelotope of dimension $n-1$. The remaining normalized vector, which has a component only in the specific basis direction, is orthogonal to this $(n-1)$-dimensional parallelotope.
 
@@ -280,120 +290,11 @@ $$
 
 This equivalence means that the $n$-dimensional determinants can be expressed in terms of $(n-1)$-dimensional determinants.
 
-$$
-\tiny\begin{array}{rl}
-\begin{vmatrix} \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots &\Omega_{1i} & \cdots\\ \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots &\Omega_{2i} & \cdots\\ \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots &\Omega_{3i} & \cdots\\ \Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots &\Omega_{4i} & \cdots\\ : & : & : & & :\end{vmatrix}
-&=\pm\Omega_{1i}
-  \begin{vmatrix}
-  1 & 0 & 0 & 0 & \cdots \\
-  0 & \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots \\
-  0 & \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots \\
-0 & \Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots \\
-  : & : & : & :
-  \end{vmatrix}
-  \mp\Omega_{2i}
-  \begin{vmatrix}
-  \Omega_{11} & 0 & \Omega_{12} & \Omega_{13} & \cdots  \\
-  0 & 1 & 0 & 0 & \cdots \\
-  \Omega_{31} & 0 & \Omega_{32} & \Omega_{33} & \cdots \\
-\Omega_{41} & 0 & \Omega_{42} & \Omega_{43} & \cdots \\
-  : & : & : & :
-  \end{vmatrix}
-  \pm\Omega_{3i}
-  \begin{vmatrix}
-  \Omega_{11} & \Omega_{12} & 0 & \Omega_{13} & \cdots \\
-  \Omega_{21} & \Omega_{22} & 0 & \Omega_{23} & \cdots \\
-  0 & 0 & 1 & 0 & \cdots \\
-\Omega_{41} & \Omega_{42} & 0 & \Omega_{43} & \cdots \\
-  : & : & : & :
-  \end{vmatrix}
-\mp\Omega_{4i}
-  \begin{vmatrix}
-  \Omega_{11} & \Omega_{12} & \Omega_{13} & 0 &\cdots  \\
-  \Omega_{21} & \Omega_{22} & \Omega_{23} & 0 & \cdots \\
-  \Omega_{31} & \Omega_{32} & \Omega_{33} & 0 &\cdots \\
-0 & 0 & 0 & 1 & \cdots \\
-  : & : & : & :
-  \end{vmatrix}
-  \pm \cdots
-\\
-\\\\
-&= \pm\Omega_{1i}
-  \begin{vmatrix}
-  \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots \\
-  \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots \\
-\Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots \\
-  : & : & :
-  \end{vmatrix}
-  \mp\Omega_{2i}
-  \begin{vmatrix}
-  \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots  \\
-  \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots \\
-\Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots \\
-  : & : & :
-  \end{vmatrix}
-  \pm\Omega_{3i}
-  \begin{vmatrix}
-  \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots \\
-  \Omega_{21} & \Omega_{22} & \Omega_{23} & \cdots \\
-\Omega_{41} & \Omega_{42} & \Omega_{43} & \cdots \\
-  : & : & :
-  \end{vmatrix}
-\mp\Omega_{4i}
-  \begin{vmatrix}
-  \Omega_{11} & \Omega_{12} & \Omega_{13} & \cdots  \\
-  \Omega_{21} & \Omega_{22} & \Omega_{23} &  \cdots \\
-  \Omega_{31} & \Omega_{32} & \Omega_{33} & \cdots \\
-  : & : & :
-  \end{vmatrix}
-  \pm \cdots
-
-\end{array}
-$$
+![determinant-13.svg](/images/notes/determinants/determinant-13.svg)
 
 This recursive process may initially seem endless, but it converges because the determinant dimensions decrease progressively:
 
-$$
-\scriptsize\text{n-dimensional determinant}
-
-  \\
-
-  \Downarrow
-
-  \\
-
-  \text{(n – 1)-dimensional determinant}
-
-  \\
-
-  \Downarrow
-
-  \\
-
-  \text{(n – 2)-dimensional determinant}
-
-  \\
-
-  \Downarrow
-
-  \\
-  : \\ :
-\\
-\text{3-dimensional determinant}
-
-  \\
-
-  \Downarrow
-
-  \\
-
-  \text{2-dimensional determinant}
-
-  \\
-
-  \Downarrow \\
-\text{1-dimensional determinant}
-$$
+![determinant-14.svg](/images/notes/determinants/determinant-14.svg)
 
 - Regardless of the starting point, any determinant can be expressed in terms of $1$-dimensional determinants.
 
@@ -405,9 +306,9 @@ A $1$-dimensional determinant represents the oriented $1$-dimensional volume. Fo
 > $$
 > \det([\Omega_{ij}]) = \Omega_{ij}
 > $$
-
-- A $1$-dimensional determinant involves only a single vector and has a single entry.
-- This entry reflects the oriented length of the vector, so the determinant's value is equal to this entry.
+>
+>- A $1$-dimensional determinant involves only a single vector and has a single entry.
+>- This entry reflects the oriented length of the vector, so the determinant's value is equal to this entry.
 
 By defining $1$-dimensional determinants in this way, we can build up to higher-dimensional determinants, capturing the oriented volumes of $n$-dimensional parallelotopes recursively.
 
