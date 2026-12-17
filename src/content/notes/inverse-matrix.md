@@ -8,25 +8,19 @@ prerequisites:
 
 ## Defining Features of Inverse Matrices
 
-To establish an expression for computing the inverse of matrices, it is crucial to gain an understanding of their fundamental properties
-
-- By defining the inverse of a matrix as one that undoes its transformation, several immediate properties naturally emerge
+By defining the inverse of a matrix as one that undoes its transformation, several immediate properties naturally emerge
 
 ### Cancellation Property
 
-Since the transformation caused by the inverse matrix cancels the effect of the original matrix, their composite matrix will have the effect of doing nothing
+Since the transformation caused by the inverse matrix cancels the effect of the original matrix, their composite matrix ($\hat{I}$) will have the effect of doing nothing
 
-$$
-\hat{\Omega}^{-1}\hat{\Omega}= \ \text{Matrix That Does Nothing}
-$$
+![inverse-matrix-1.svg](/images/notes/inverse-matrices/inverse-matrix-1.svg)
 
-- A matrix that performs no transformation has its columns as the original basis vectors. We refer to this matrix as the identity matrix, $\hat{I}$
+A matrix that performs no transformation has its columns as the original basis vectors. We refer to this matrix as the identity matrix, $\hat{I}$
 
-$$
-\hat{I}= \left[ \overrightarrow{\scriptsize\begin{matrix}\text{original}\\ \text{basis 1}\end{matrix}} \ \ \ \ \overrightarrow{\scriptsize\begin{matrix}\text{original}\\ \text{basis 2}\end{matrix}} \ \ \ \ \overrightarrow{\scriptsize\begin{matrix}\text{original}\\ \text{basis 3}\end{matrix}} \ \ \ \ \cdots \right] =\begin{bmatrix} 1 & 0 & 0 & \cdots \\ 0 & 1 & 0 & \cdots \\ 0 & 0 & 1 & \cdots \\ : & : & : \end{bmatrix}
-$$
+![inverse-matrix-2.svg](/images/notes/inverse-matrices/inverse-matrix-2.svg)
 
-- The definition of the inverse matrix can therefore be summarized as
+The definition of the inverse matrix can therefore be summarized as
 
 $$
 \hat{\Omega}^{-1}\hat{\Omega}=\hat{I}
@@ -40,18 +34,15 @@ $$
 \hat{\Omega}\hat{I}=\hat{I}\hat{\Omega}=\hat{\Omega}
 $$
 
-- This is because the identity matrix does not perform any transformation, so the overall effect is just the other matrix
+This is because the identity matrix does not perform any transformation, so the overall effect is just the other matrix
 
 ### The Inverse of a Composite Matrix
 
 The inverse of a composite matrix is the product of the inverse matrices in reverse order
 
-$$
-\Big(\hat{A}\hat{B}\Big)^{-1}=\Big(\hat{B}^{-1}\hat{A}^{-1}\Big)
-$$
+![inverse-matrix-3.svg](/images/notes/inverse-matrices/inverse-matrix-3.svg)
 
-- Reversing the order of the inverse matrices corresponds to reversing the effect of the transformations
-  - We can rationalize this as reversing the effect of linear transform from the last transformation to the first
+Reversing the order of the inverse matrices corresponds to reversing the effect of the transformations. We can rationalize this as reversing the effect of linear transform from the last transformation to the first
 
 ### The Inverse of an Inverse
 
@@ -75,37 +66,26 @@ $$
 
 ### Square Matrices and Inverses
 
-Only square matrices have inverses
+We have shown that $\hat{\Omega}\hat{\Omega}^{-1}$ and $\hat{\Omega}^{-1}\hat{\Omega}$ are both valid matrix multiplications. A product is only defined when the number of columns of the left matrix matches the number of rows of the right matrix, so this fixes the shape of $\hat{\Omega}^{-1}$ relative to $\hat{\Omega}$. Moreover, both products give the same matrix, $\hat{I}$, so they must also be the same size, which is only possible if every row count and column count involved is equal.
 
-- We have shown that $\hat{\Omega}\hat{\Omega}^{-1}$ and $\hat{\Omega}^{-1}\hat{\Omega}$ are both valid matrix multiplications, which is only possible when
+![inverse-matrix-4.svg](/images/notes/inverse-matrices/inverse-matrix-4.svg)
 
-$$
-\boxed{\hat{\Omega}_{\text{column}}=\hat{\Omega}_{\text{row}}^{-1}} \ \ \ \ \text{and} \ \ \ \ \boxed{\hat{\Omega}_{\text{column}}^{-1}=\hat{\Omega}_{\text{row}}}
-$$
-
-- Moreover, both $\hat{\Omega}\hat{\Omega}^{-1}$ and $\hat{\Omega}^{-1}\hat{\Omega}$ produce the same matrix, $\hat{I}$, which means the dimensions of the two composite matrices are the same
-
-$$
-\boxed{\hat{\Omega}_{\text{row}}=\hat{\Omega}_{\text{row}}^{-1}}  \ \ \ \ \text{and} \ \ \ \ \boxed{\hat{\Omega}_{\text{column}}=\hat{\Omega}_{\text{column}}^{-1}}
-$$
-
-- This means that $\Omega_{\text{row}}=\Omega_{\text{column}}=\Omega_{\text{row}}^{-1}=\Omega_{\text{column}}^{-1}$
 - In other words, only square matrices can have inverses
 
 ### Determinant and Inverses
 
+When the determinant of a matrix is zero, the associated transformation compresses the space into a smaller dimension
+  
+![inverse-matrix-5.svg](/images/notes/inverse-matrices/inverse-matrix-5.svg)
+  
+In these cases, the transformation collapses multiple distinct input vectors into the same output vector. To reverse such a transformation, an inverse matrix would need to produce multiple output vectors for a single input vector. 
+
+![inverse-matrix-6.svg](/images/notes/inverse-matrices/inverse-matrix-6.svg)
+
+However, allowing multiple output vectors violates the fundamental properties of linear transformations, rendering these types of transformations ineligible for inverses
+
 > [!result]
 > Only square matrices with a non-zero determinant have inverses; those with a determinant of zero do not.
-
-- When the determinant of a square matrix is zero, the associated transformation compresses the space into a smaller dimension
-  
-  ![linear_transformation_18.png|330](/images/notes/inverse-matrix/linear_transformation_18.png)
-- In these cases, the transformation collapses multiple distinct input vectors into the same output vector
-  
-  ![linear_transformation_19.png|340](/images/notes/inverse-matrix/linear_transformation_19.png)
-- To reverse such a transformation, an inverse matrix would need to produce multiple output vectors for a single input vector. However, allowing multiple output vectors violates the fundamental properties of linear transformations, rendering these types of transformations ineligible for inverses
-  
-  ![linear_transformation_20.png|270](/images/notes/inverse-matrix/linear_transformation_20.png)
 
 ## Constructing the Inverse Matrix
 
