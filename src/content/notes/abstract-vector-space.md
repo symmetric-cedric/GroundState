@@ -1,7 +1,7 @@
 ---
 title: Abstract Vector Spaces
 level: 1
-order: 6
+order: 7
 prerequisites:
   - inverse-matrix
 ---
