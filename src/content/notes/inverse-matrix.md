@@ -1,7 +1,7 @@
 ---
 title: Inverse Matrix
 level: 1
-order: 4
+order: 5
 prerequisites:
   - determinants
 ---
