@@ -1,7 +1,7 @@
 ---
 title: Fourier Analysis
 level: 1
-order: 7
+order: 8
 prerequisites:
   - abstract-vector-space
 ---
