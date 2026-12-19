@@ -13,9 +13,11 @@ So far a matrix has been an array of column vectors, with each column recording 
 
 Take the shape rule to its extreme: $n$ input dimensions and $1$ output dimension
 
-$$\begin{bmatrix}
+$$
+\begin{bmatrix}
 \Omega_1 & \Omega_2 & \Omega_3 & \cdots & \Omega_n
-\end{bmatrix}$$
+\end{bmatrix}
+$$
 
 - The matrix has $n$ columns, one per input basis vector
 - The matrix has $1$ row, because the output space has a single dimension
