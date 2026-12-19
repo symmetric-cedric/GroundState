@@ -1,7 +1,7 @@
 ---
 title: Determinants
 level: 1
-order: 3
+order: 4
 prerequisites:
   - origin-of-matrices
 ---
