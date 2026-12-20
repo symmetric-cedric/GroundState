@@ -2,14 +2,12 @@
 title: Row Vectors and Dot Product
 level: 1
 order: 3
-prerequisites: []
+prerequisites: [origin-of-matrices]
 ---
 
 ## Row Vectors
 
 So far a matrix has been an array of column vectors, with each column recording where one basis vector lands. Rows have only appeared as a count, the number of output dimensions. This section gives rows a meaning of their own.
-
-### The Extreme Case: Many Inputs, One Output
 
 Take the shape rule to its extreme: $n$ input dimensions and $1$ output dimension
 
@@ -24,13 +22,11 @@ $$
 
 The output space is a number line, so the transformation collapses the entire input space onto a line
 
-![matrix-15.svg|500](/images/notes/matrices/matrix-15.svg)
+![row-and-dot-1.svg|500](/images/notes/row-and-dot/row-and-dot-1.svg)
 
 The columns still record where the basis vectors land. On a number line, a landing place is a single number, so each column is a column vector with just one entry. Written side by side, these one-entry columns form a row vector
 
-A row vector is not a new kind of object. It is the smallest possible matrix and corresponds to transformations that turn vectors into a numbers
-
-Applying a row vector uses the matrix-vector multiplication we already have: a weighted sum of the columns, where each column is now a single number
+A row vector is not a new kind of object. It is simply the smallest possible matrix and corresponds to transformations that turn vectors into a numbers. As such, they still uses the matrix-vector multiplication we already have
 
 $$
 \begin{bmatrix} \Omega_1 & \Omega_2 & \cdots & \Omega_n \end{bmatrix}
@@ -38,17 +34,167 @@ $$
 = v_1 \Omega_1 + v_2 \Omega_2 + \cdots + v_n \Omega_n
 $$
 
-### Collapsing Space Is Projecting It
+### Collapsing Space is Projection
 
 There is a second way to collapse a space onto a number line
 
-![matrix-16.svg|500](/images/notes/matrices/matrix-16.svg)
+![row-and-dot-2.svg|500](/images/notes/row-and-dot/row-and-dot-2.svg)
 
-1. Lay the number line inside the input space, through the origin, pointing in some direction
-2. Project every point perpendicularly onto it. Each point drops straight onto the line, like a shadow
-3. Read off where the shadow falls
+1. Lay the number line inside the input space, passing through the origin. This is the line the space will collapse onto
+2. Shine light onto the line from directly above it, so the light travels perpendicular to the line. Every point casts a shadow onto the line. Its shadow lands where a perpendicular from the point meets the line
+3. Read off the number where each shadow falls. That number is where the point lands
 
-Every point on a line (or plane) perpendicular to the number line casts its shadow on the same spot, so they all get the same reading. This is exactly the kind of collapse a row vector performs.
+All the points that differ only by a vector perpendicular to the number line cast their shadow on the same spot, so they all get the same reading. Each such set of points is a flat slice of the input space at right angles to the number line, and a row vector collapses each slice to a single number
+
+![row-and-dot-3.svg|500](/images/notes/row-and-dot/row-and-dot-3.svg)
+
+Projection is a linear transformation, because shadows add and scale along with their vectors
+
+![row-and-dot-4.svg|500](/images/notes/row-and-dot/row-and-dot-4.svg)
+
+- The shadow of $\vec{v}+\vec{w}$ is the shadow of $\vec{v}$ plus the shadow of $\vec{w}$
+- Stretching a vector stretches its shadow by the same factor
+
+So projecting onto a number line is itself a row vector, and its entries are the readings of the basis vectors' shadows
+
+To find those entries, lay the line along an arrow $\vec{u}$ of length $1$, with coordinates $u_1, u_2, \cdots, u_n$
+
+- The shadow of $\vec{u}$ on the $k$-th axis is $u_k$, because that is what a coordinate is
+- The shadow of one arrow of length $1$ on another depends only on the angle between them, so the shadow of the $k$-th basis vector on $\vec{u}$ is also $u_k$
+
+![row-and-dot-4.svg|500](/images/notes/row-and-dot/row-and-dot-4.svg)
+
+So projecting onto an arrow of length $1$ is the row vector built from that arrow's own coordinates
+
+$$
+\begin{bmatrix} u_1 & u_2 & \cdots & u_n \end{bmatrix}\vec{v} = \text{length of the shadow of } \vec{v} \text{ on } \vec{u}
+$$
+
+#### Reaching Every Row Vector
+
+Scaling and adding basis vectors let us reach every vector. Can projection reach every row vector in the same way?
+
+Not on its own. Projection only produces rows built from arrows of length $1$, that is, rows whose entries satisfy $u_1^2 + u_2^2 + \cdots + u_n^2 = 1$. A row such as $\begin{bmatrix} 2u_1 & 2u_2 & \cdots & 2u_n \end{bmatrix}$ collapses space onto the same line in the same way, but every reading comes out doubled. No projection does that
+
+Two ingredients are enough to reach every row vector
+
+1. **A direction:** an arrow of length $1$ that picks the number line and projects onto it
+2. **A scale:** a number that stretches every reading by the same factor
+
+Any row vector splits into these two. Write the arrow built from its entries as its length times an arrow of length $1$
+
+$$
+\vec{\Omega} = \begin{bmatrix} \Omega_1 \\ \Omega_2 \\ \vdots \\ \Omega_n \end{bmatrix} = |\vec{\Omega}|\,\vec{u}
+\qquad
+|\vec{\Omega}| = \sqrt{\Omega_1^2 + \Omega_2^2 + \cdots + \Omega_n^2}
+$$
+
+Then the row is the row of $\vec{u}$ stretched by $|\vec{\Omega}|$. Stretching a row stretches every output, as you can see from $v_1\Omega_1 + v_2\Omega_2 + \cdots + v_n\Omega_n$. So applying the row means
+
+1. Project $\vec{v}$ onto the line along $\vec{\Omega}$ and measure its shadow (negative when the shadow falls behind the origin)
+2. Stretch the reading by $|\vec{\Omega}|$
+
+![row-and-dot-5.svg|500](/images/notes/row-and-dot/row-and-dot-5.svg)
+
+The arrow $\vec{\Omega}$ carries both ingredients: its direction picks the number line, and its length picks the stretch. Its entries are exactly the entries of the row, so a row vector is an arrow laid on its side
+
+#### The Dot Product
+
+Each reading is the length of $\vec{\Omega}$ times the length of the shadow of $\vec{v}$ on it. We call this the **dot product** of $\vec{\Omega}$ and $\vec{v}$
+
+$$
+\boxed{
+\vec{\Omega}\cdot\vec{v}
+= \begin{bmatrix} \Omega_1 & \Omega_2 & \cdots & \Omega_n \end{bmatrix}\vec{v}
+= \Omega_1 v_1 + \Omega_2 v_2 + \cdots + \Omega_n v_n
+= |\vec{\Omega}| \times \left(\text{length of the shadow of } \vec{v} \text{ on } \vec{\Omega}\right)
+}
+$$
+
+- The dot product is negative when the shadow falls behind the origin
+- The dot product is zero exactly when $\vec{v}$ is perpendicular to $\vec{\Omega}$, since then the shadow is a single point at the origin
+- This picture relies on an orthonormal basis, our default. The shadow of the $k$-th basis vector reads $u_k$ only because the axes are perpendicular and each basis vector has length $1$
+
+
+
+
+
+
+
+
+
+
+
+### Collapsing Space is Projection
+
+
+
+
+
+
+
+
+There is a second way to collapse a space onto a number line
+
+![row-and-dot-2.svg|500](/images/notes/row-and-dot/row-and-dot-2.svg)
+
+1. Lay the number line inside the input space, passing through the origin. This is the line the space will collapse onto
+2. Shine light onto the line from directly above it, so the light travels perpendicular to the line. Every point casts a shadow onto the line. Its shadow lands where a perpendicular from the point meets the line
+3. Read off the number where each shadow falls. That number is where the point lands
+
+All the points that differ only by a vector perpendicular to the number line cast their shadow on the same spot, so they all get the same reading. Each such set of points is a flat slice of the input space at right angles to the number line, and a row vector collapses each slice to a single number.
+
+![row-and-dot-3.svg|500](/images/notes/row-and-dot/row-and-dot-3.svg)
+
+Which direction should the line point in? Projection is a linear transformation onto a number line, since shadows add and scale along with their vectors. So it is a row vector, and its entries are the readings of the basis vectors' shadows
+
+Lay the line along an arrow of unit length $\hat{u}$, with coordinates $u_1, u_2, \cdots, u_n$
+
+- The shadow of $\hat{u}$ on the $k$-th axis is its coordinate $u_k$
+- The shadow of one unit arrow on another depends only on the angle between them, so the shadow of the $k$-th basis vector on $\hat{u}$ is also $u_k$
+
+So projecting onto a unit arrow is exactly the row vector built from that arrow's coordinates
+
+$$
+\begin{bmatrix} u_1 & u_2 & \cdots & u_n \end{bmatrix}\vec{v} = \text{length of the shadow of } \vec{v} \text{ on } \hat{u}
+$$
+
+A general row vector need not have length $1$. Write the arrow built from its entries as a length times a unit arrow
+
+$$
+\vec{\Omega} = \begin{bmatrix} \Omega_1 \\ \Omega_2 \\ \vdots \\ \Omega_n \end{bmatrix} = |\vec{\Omega}|\,\hat{u}
+$$
+
+Then the row is the unit row stretched by $|\vec{\Omega}|$, and since stretching a row stretches every output, applying it means
+
+1. Project $\vec{v}$ onto the line along $\vec{\Omega}$ and measure the shadow (negative when it falls behind the origin)
+2. Stretch the reading by the length of $\vec{\Omega}$
+
+This reading is the **dot product**
+
+$$
+\boxed{
+\begin{bmatrix} \Omega_1 & \Omega_2 & \cdots & \Omega_n \end{bmatrix}\vec{v}
+= \vec{\Omega}\cdot\vec{v}
+= |\vec{\Omega}| \times \left(\text{length of the shadow of } \vec{v} \text{ on } \vec{\Omega}\right)
+}
+$$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Which direction, and how should the readings be marked? Lay the line along the arrow built from the same numbers as the row, written as a column
 
